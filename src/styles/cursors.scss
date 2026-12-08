@@ -1,0 +1,82 @@
+/* ============================================================
+   Example Journal 专属指针
+   默认：哥特箭形（尖端为热点）
+   链接/按钮：星环
+   文本：羽毛笔 I-beam
+   三种主题分别取色，通过 CSS 变量切换
+   ============================================================ */
+
+:root {
+  --cursor-default: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%0A%3Cpath%20d%3D%22M4%203%20L4%2021.5%20L9.1%2016.4%20L12.3%2025.4%20L16.4%2023.7%20L13.3%2014.9%20L21%2014.9%20Z%22%20fill%3D%22%230B0817%22%20fill-opacity%3D%22.93%22%20stroke%3D%22%23C9A96E%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M6.4%206.4%20L6.4%2017.8%22%20stroke%3D%22%23F3D99B%22%20stroke-width%3D%22.7%22%20opacity%3D%22.6%22%2F%3E%0A%3Cpath%20d%3D%22M16.4%2021.7%20L18.2%2023.7%20L16.4%2025.7%20L14.6%2023.7%20Z%22%20fill%3D%22%239B8BCB%22%20stroke%3D%22%230B0817%22%20stroke-width%3D%22.6%22%2F%3E%0A%3C%2Fsvg%3E") 4 3, auto;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%0A%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.3%22%20fill%3D%22%230B0817%22%20fill-opacity%3D%22.76%22%20stroke%3D%22%23C9A96E%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Cpath%20d%3D%22M12%204.7%20L13.5%2010.5%20L19.3%2012%20L13.5%2013.5%20L12%2019.3%20L10.5%2013.5%20L4.7%2012%20L10.5%2010.5%20Z%22%20fill%3D%22%239B8BCB%22%20opacity%3D%22.96%22%2F%3E%0A%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.4%22%20fill%3D%22%23F3D99B%22%2F%3E%0A%3C%2Fsvg%3E") 12 12, pointer;
+  --cursor-text: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2232%22%20viewBox%3D%220%200%2016%2032%22%3E%0A%3Cpath%20d%3D%22M8%207%20L8%2025%22%20stroke%3D%22%230B0817%22%20stroke-width%3D%224%22%20opacity%3D%22.6%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M8%207%20L8%2025%22%20stroke%3D%22%23C9A96E%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M8%202%20L10.8%206.2%20L8%2010.4%20L5.2%206.2%20Z%22%20fill%3D%22%23C9A96E%22%20stroke%3D%22%230B0817%22%20stroke-width%3D%22.7%22%2F%3E%0A%3Cpath%20d%3D%22M8%2021.6%20L10.8%2025.8%20L8%2030%20L5.2%2025.8%20Z%22%20fill%3D%22%23C9A96E%22%20stroke%3D%22%230B0817%22%20stroke-width%3D%22.7%22%2F%3E%0A%3C%2Fsvg%3E") 8 16, text;
+}
+
+html[data-theme="gold"],
+body[data-theme="gold"] {
+  --cursor-default: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%0A%3Cpath%20d%3D%22M4%203%20L4%2021.5%20L9.1%2016.4%20L12.3%2025.4%20L16.4%2023.7%20L13.3%2014.9%20L21%2014.9%20Z%22%20fill%3D%22%23110C06%22%20fill-opacity%3D%22.93%22%20stroke%3D%22%23E8C987%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M6.4%206.4%20L6.4%2017.8%22%20stroke%3D%22%23FFF0C8%22%20stroke-width%3D%22.7%22%20opacity%3D%22.6%22%2F%3E%0A%3Cpath%20d%3D%22M16.4%2021.7%20L18.2%2023.7%20L16.4%2025.7%20L14.6%2023.7%20Z%22%20fill%3D%22%23B8893F%22%20stroke%3D%22%23110C06%22%20stroke-width%3D%22.6%22%2F%3E%0A%3C%2Fsvg%3E") 4 3, auto;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%0A%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.3%22%20fill%3D%22%23110C06%22%20fill-opacity%3D%22.76%22%20stroke%3D%22%23E8C987%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Cpath%20d%3D%22M12%204.7%20L13.5%2010.5%20L19.3%2012%20L13.5%2013.5%20L12%2019.3%20L10.5%2013.5%20L4.7%2012%20L10.5%2010.5%20Z%22%20fill%3D%22%23B8893F%22%20opacity%3D%22.96%22%2F%3E%0A%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.4%22%20fill%3D%22%23FFF0C8%22%2F%3E%0A%3C%2Fsvg%3E") 12 12, pointer;
+  --cursor-text: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2232%22%20viewBox%3D%220%200%2016%2032%22%3E%0A%3Cpath%20d%3D%22M8%207%20L8%2025%22%20stroke%3D%22%23110C06%22%20stroke-width%3D%224%22%20opacity%3D%22.6%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M8%207%20L8%2025%22%20stroke%3D%22%23E8C987%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M8%202%20L10.8%206.2%20L8%2010.4%20L5.2%206.2%20Z%22%20fill%3D%22%23E8C987%22%20stroke%3D%22%23110C06%22%20stroke-width%3D%22.7%22%2F%3E%0A%3Cpath%20d%3D%22M8%2021.6%20L10.8%2025.8%20L8%2030%20L5.2%2025.8%20Z%22%20fill%3D%22%23E8C987%22%20stroke%3D%22%23110C06%22%20stroke-width%3D%22.7%22%2F%3E%0A%3C%2Fsvg%3E") 8 16, text;
+}
+
+html[data-theme="bloodmoon"],
+body[data-theme="bloodmoon"] {
+  --cursor-default: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%0A%3Cpath%20d%3D%22M4%203%20L4%2021.5%20L9.1%2016.4%20L12.3%2025.4%20L16.4%2023.7%20L13.3%2014.9%20L21%2014.9%20Z%22%20fill%3D%22%231A0A0A%22%20fill-opacity%3D%22.93%22%20stroke%3D%22%23E8A040%22%20stroke-width%3D%221.25%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M6.4%206.4%20L6.4%2017.8%22%20stroke%3D%22%23FFD080%22%20stroke-width%3D%22.7%22%20opacity%3D%22.6%22%2F%3E%0A%3Cpath%20d%3D%22M16.4%2021.7%20L18.2%2023.7%20L16.4%2025.7%20L14.6%2023.7%20Z%22%20fill%3D%22%23C0452B%22%20stroke%3D%22%231A0A0A%22%20stroke-width%3D%22.6%22%2F%3E%0A%3C%2Fsvg%3E") 4 3, auto;
+  --cursor-pointer: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%3E%0A%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228.3%22%20fill%3D%22%231A0A0A%22%20fill-opacity%3D%22.76%22%20stroke%3D%22%23E8A040%22%20stroke-width%3D%221.2%22%2F%3E%0A%3Cpath%20d%3D%22M12%204.7%20L13.5%2010.5%20L19.3%2012%20L13.5%2013.5%20L12%2019.3%20L10.5%2013.5%20L4.7%2012%20L10.5%2010.5%20Z%22%20fill%3D%22%23C0452B%22%20opacity%3D%22.96%22%2F%3E%0A%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221.4%22%20fill%3D%22%23FFD080%22%2F%3E%0A%3C%2Fsvg%3E") 12 12, pointer;
+  --cursor-text: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2232%22%20viewBox%3D%220%200%2016%2032%22%3E%0A%3Cpath%20d%3D%22M8%207%20L8%2025%22%20stroke%3D%22%231A0A0A%22%20stroke-width%3D%224%22%20opacity%3D%22.6%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M8%207%20L8%2025%22%20stroke%3D%22%23E8A040%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Cpath%20d%3D%22M8%202%20L10.8%206.2%20L8%2010.4%20L5.2%206.2%20Z%22%20fill%3D%22%23E8A040%22%20stroke%3D%22%231A0A0A%22%20stroke-width%3D%22.7%22%2F%3E%0A%3Cpath%20d%3D%22M8%2021.6%20L10.8%2025.8%20L8%2030%20L5.2%2025.8%20Z%22%20fill%3D%22%23E8A040%22%20stroke%3D%22%231A0A0A%22%20stroke-width%3D%22.7%22%2F%3E%0A%3C%2Fsvg%3E") 8 16, text;
+}
+
+html, body { cursor: var(--cursor-default); }
+
+a[href],
+area[href],
+button,
+summary,
+label,
+select,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"],
+input[type="color"],
+input[type="file"],
+[role="button"],
+[role="link"],
+[role="tab"],
+[role="menuitem"],
+[data-view-link],
+[data-theme-choice],
+[onclick],
+.is-clickable,
+.gallery-item.is-clickable,
+.gallery-item.is-clickable .gallery-frame,
+.gallery-item.is-clickable .gallery-zoom,
+.wiki-link:not(.is-unresolved) {
+  cursor: var(--cursor-pointer) !important;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="number"],
+textarea,
+[contenteditable=""],
+[contenteditable="true"],
+.about-body,
+.md-body,
+.markdown-body {
+  cursor: var(--cursor-text) !important;
+}
+
+.wiki-link.is-unresolved {
+  cursor: help !important;
+}
+
+:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed !important;
+}

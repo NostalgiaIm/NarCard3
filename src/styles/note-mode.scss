@@ -1,0 +1,792 @@
+/* ============================================================
+   Note Mode · 共享阅读增强层
+   ------------------------------------------------------------
+   这一层被两处共同引用：
+     - src/pages/index.astro          单页主框架（.md-body）
+     - src/layouts/BaseLayout.astro   独立 Markdown 文章页（.markdown-body）
+   只做「新增」：标题锚点、双链、关联笔记、反向链接、
+   提示块图标、SPA 左侧目录与阅读面板。
+   原有视觉规则保持不动，避免影响已经完成的页面。
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1) 标题锚点
+   ------------------------------------------------------------ */
+.md-body :is(h1, h2, h3, h4),
+.markdown-body :is(h1, h2, h3, h4) {
+  scroll-margin-top: 96px;
+}
+
+.heading-anchor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15em;
+  height: 1.15em;
+  margin-left: 0.32em;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--gold, #c9a96e);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.48em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  vertical-align: middle;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-0.08em);
+  transition: opacity 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+
+:is(h1, h2, h3, h4):hover > .heading-anchor,
+.heading-anchor:focus-visible {
+  opacity: 0.9;
+}
+
+.heading-anchor:hover,
+.heading-anchor:focus-visible {
+  color: var(--gold-bright, #f3d99b);
+  background: rgba(201, 169, 110, 0.12);
+  outline: none;
+}
+
+/* 触屏没有 hover：把锚点常驻显示 */
+@media (hover: none) {
+  .heading-anchor { opacity: 0.55; }
+}
+
+/* ------------------------------------------------------------
+   2) 双链 [[...]]
+   ------------------------------------------------------------ */
+.wiki-link {
+  position: relative;
+  color: var(--gold-bright, #f3d99b);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(201, 169, 110, 0.55);
+  padding-bottom: 0.04em;
+  transition: color 0.25s ease, border-color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.wiki-link:hover,
+.wiki-link:focus-visible {
+  color: #fff2cf;
+  border-bottom-color: var(--gold-bright, #f3d99b);
+  text-shadow: 0 0 14px rgba(243, 217, 155, 0.4);
+  outline: none;
+}
+
+.wiki-link::after {
+  content: '↗';
+  display: inline-block;
+  margin-left: 0.18em;
+  font-size: 0.62em;
+  vertical-align: 0.35em;
+  opacity: 0.62;
+}
+
+.wiki-link.is-unresolved {
+  color: var(--text-faint, #a89dbf);
+  border-bottom-style: dotted;
+  border-bottom-color: rgba(168, 157, 191, 0.45);
+  cursor: help;
+}
+
+.wiki-link.is-unresolved::after { content: '∅'; opacity: 0.5; }
+
+/* 悬停预览卡 */
+.wiki-pop {
+  position: fixed;
+  z-index: 13000;
+  width: min(360px, calc(100vw - 32px));
+  padding: 16px 18px 15px;
+  border: 1px solid var(--border-gold, rgba(201, 169, 110, 0.32));
+  border-radius: 8px;
+  background:
+    linear-gradient(160deg, rgba(29, 24, 48, 0.98), rgba(9, 6, 18, 0.99));
+  box-shadow:
+    0 26px 60px rgba(0, 0, 0, 0.66),
+    0 0 30px rgba(201, 169, 110, 0.08);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+}
+
+.wiki-pop.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.wiki-pop-kicker {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-sharp, serif);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold, #c9a96e);
+}
+
+.wiki-pop-title {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-gothic, serif);
+  font-size: 22px;
+  line-height: 1.24;
+  color: var(--text-soft, #f3eefb);
+}
+
+.wiki-pop-excerpt {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-dim, #d8d1e8);
+}
+
+.wiki-pop-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-family: var(--font-mono, monospace);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--text-faint, #a89dbf);
+}
+
+/* ------------------------------------------------------------
+   3) 提示块：补上图标、标题与新的 summary 类型
+   ------------------------------------------------------------ */
+.md-body .md-callout {
+  padding-left: 62px;
+}
+
+.md-body .md-callout::before {
+  content: '✦';
+  position: absolute;
+  left: 22px;
+  top: 21px;
+  width: 20px;
+  font-size: 17px;
+  line-height: 1;
+  text-align: center;
+  color: #b9a9e8;
+}
+
+.md-body .md-callout-title {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-sharp, serif);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #cbbcff;
+}
+
+.md-body .md-callout-content {
+  color: var(--text-soft, #f3eefb);
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.md-body .md-callout-content p {
+  margin-bottom: 0.65em;
+  color: var(--text-soft, #f3eefb);
+}
+
+.md-body .md-callout-content p:last-child,
+.md-body .md-callout-content ul:last-child,
+.md-body .md-callout-content ol:last-child {
+  margin-bottom: 0;
+}
+
+.md-body .md-callout.md-summary {
+  border-left-color: #6f5cae;
+  background:
+    linear-gradient(135deg, rgba(48, 39, 82, 0.97) 0%, rgba(24, 19, 40, 0.99) 58%, rgba(11, 8, 19, 1) 100%);
+}
+
+.md-body .md-callout.md-summary::before { content: '✦'; color: #cbbcff; }
+.md-body .md-callout.md-summary .md-callout-title { color: #cbbcff; }
+
+.md-body .md-callout.md-tip {
+  border-left-color: var(--gold, #c9a96e);
+  background:
+    linear-gradient(135deg, rgba(58, 46, 26, 0.97) 0%, rgba(29, 22, 13, 0.99) 58%, rgba(12, 9, 6, 1) 100%);
+}
+
+.md-body .md-callout.md-tip::before { content: '☞'; color: var(--gold-bright, #f3d99b); }
+.md-body .md-callout.md-tip .md-callout-title { color: var(--gold-bright, #f3d99b); }
+
+.md-body .md-callout.md-warn {
+  border-left-color: #d2832e;
+  background:
+    linear-gradient(135deg, rgba(66, 42, 20, 0.97) 0%, rgba(33, 21, 12, 0.99) 58%, rgba(13, 9, 6, 1) 100%);
+}
+
+.md-body .md-callout.md-warn::before { content: '⚠'; color: #f0ab58; }
+.md-body .md-callout.md-warn .md-callout-title { color: #f0ab58; }
+
+.md-body .md-callout.md-danger {
+  border-left-color: #c43a2e;
+  background:
+    linear-gradient(135deg, rgba(68, 23, 23, 0.97) 0%, rgba(34, 13, 13, 0.99) 58%, rgba(13, 6, 6, 1) 100%);
+}
+
+.md-body .md-callout.md-danger::before { content: '☠'; color: #ef8474; }
+.md-body .md-callout.md-danger .md-callout-title { color: #ef8474; }
+
+.md-body .md-callout.md-quote {
+  border-left-color: rgba(201, 169, 110, 0.55);
+  background:
+    linear-gradient(135deg, rgba(40, 33, 24, 0.94) 0%, rgba(23, 18, 13, 0.98) 60%, rgba(11, 8, 6, 1) 100%);
+}
+
+.md-body .md-callout.md-quote::before { content: '❝'; color: var(--gold, #c9a96e); }
+.md-body .md-callout.md-quote .md-callout-title { color: var(--gold, #c9a96e); }
+.md-body .md-callout.md-quote .md-callout-content { font-family: var(--font-serif, serif); font-style: italic; }
+
+/* ------------------------------------------------------------
+   4) 关联笔记 / 反向链接
+   ------------------------------------------------------------ */
+.note-appendix {
+  margin-top: 72px;
+  padding-top: 34px;
+  border-top: 1px solid var(--border-gold, rgba(201, 169, 110, 0.28));
+}
+
+.note-appendix-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  font-family: var(--font-sharp, serif);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold, #c9a96e);
+}
+
+.note-appendix-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-gold, rgba(201, 169, 110, 0.28)), transparent);
+}
+
+.note-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.note-related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-height: 132px;
+  padding: 18px 16px 15px;
+  border: 1px solid var(--border-soft, rgba(74, 63, 107, 0.3));
+  border-radius: 5px;
+  background:
+    linear-gradient(160deg, rgba(33, 27, 54, 0.72), rgba(11, 8, 23, 0.9));
+  color: var(--text, #e8e4f0);
+  text-decoration: none;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.note-related-card:hover,
+.note-related-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--border-gold, rgba(201, 169, 110, 0.5));
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+  outline: none;
+}
+
+.note-related-meta {
+  font-family: var(--font-mono, monospace);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--text-faint, #a89dbf);
+}
+
+.note-related-title {
+  font-family: var(--font-gothic, serif);
+  font-size: 21px;
+  line-height: 1.24;
+  color: var(--gold-bright, #f3d99b);
+}
+
+.note-related-excerpt {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-dim, #d8d1e8);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.note-related-arrow {
+  margin-top: auto;
+  font-family: var(--font-sharp, serif);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-faint, #a89dbf);
+}
+
+.note-backlinks {
+  margin-top: 34px;
+}
+
+.note-backlinks-list {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* 抵消 .md-body / .markdown-body 对 ul/li 的星号与缩进覆盖 */
+.md-body .note-backlinks-list,
+.markdown-body .note-backlinks-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.md-body .note-backlinks-list > li,
+.markdown-body .note-backlinks-list > li {
+  margin-bottom: 0;
+}
+
+.md-body .note-backlinks-list > li::before,
+.markdown-body .note-backlinks-list > li::before {
+  content: none;
+  display: none;
+}
+
+.note-backlinks-list a {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-left: 2px solid var(--border-gold, rgba(201, 169, 110, 0.28));
+  background: rgba(20, 16, 31, 0.42);
+  color: var(--text-dim, #d8d1e8);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.note-backlinks-list a:hover,
+.note-backlinks-list a:focus-visible {
+  color: var(--gold-bright, #f3d99b);
+  border-left-color: var(--gold, #c9a96e);
+  background: rgba(29, 24, 48, 0.66);
+  outline: none;
+}
+
+.note-backlinks-date {
+  margin-left: auto;
+  font-family: var(--font-mono, monospace);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  color: var(--text-faint, #a89dbf);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .note-related-grid { grid-template-columns: 1fr; }
+  .note-related-card { min-height: 0; }
+}
+
+/* ------------------------------------------------------------
+   5) 文内 #标签
+   ------------------------------------------------------------ */
+.tag-jump {
+  color: var(--gold, #c9a96e);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(201, 169, 110, 0.5);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.tag-jump:hover,
+.tag-jump:focus-visible {
+  color: var(--gold-bright, #f3d99b);
+  border-bottom-color: var(--gold-bright, #f3d99b);
+  outline: none;
+}
+
+/* 从文内 #标签 跳到折叠项时，短暂点亮目标块 */
+.tag-fold.is-flash {
+  border-color: var(--gold, #c9a96e);
+  box-shadow:
+    0 0 0 1px rgba(201, 169, 110, 0.4),
+    0 0 34px rgba(201, 169, 110, 0.18);
+  animation: tag-flash 0.7s ease 2;
+}
+
+@keyframes tag-flash {
+  0%, 100% { background-color: rgba(24, 19, 40, 0.74); }
+  50% { background-color: rgba(201, 169, 110, 0.12); }
+}
+
+/* ------------------------------------------------------------
+   6) SPA 阅读面板：让正文从粒子背景里浮出来
+   ------------------------------------------------------------ */
+.view[data-view='article'] .md-body.is-note-panel {
+  position: relative;
+  padding: 48px 50px 56px;
+  border: 1px solid var(--border-gold, rgba(201, 169, 110, 0.26));
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgba(11, 8, 23, 0.78) 0%, rgba(9, 6, 18, 0.92) 100%);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(3px);
+}
+
+.view[data-view='article'] .md-body.is-note-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-gold, rgba(201, 169, 110, 0.4)), transparent);
+  pointer-events: none;
+}
+
+body.note-focus .view[data-view='article'] .md-body.is-note-panel {
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+body.note-focus .view[data-view='article'] .md-body.is-note-panel::before { display: none; }
+
+@media (max-width: 1099px) {
+  .view[data-view='article'] .md-body.is-note-panel {
+    padding: 40px 42px 48px;
+  }
+}
+
+@media (max-width: 720px) {
+  .view[data-view='article'] .md-body.is-note-panel {
+    padding: 28px 30px 36px 20px;
+    border-radius: 4px;
+  }
+}
+
+/* ------------------------------------------------------------
+   7) SPA 左侧目录
+   ------------------------------------------------------------ */
+.spa-note-rail {
+  --rail-mode: wide;
+  position: sticky;
+  top: 108px;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  width: 100%;
+  max-height: calc(100vh - 152px);
+  margin: 0;
+  padding: 20px 18px 16px;
+  border: 1px solid var(--border-gold, rgba(201, 169, 110, 0.26));
+  border-radius: 6px;
+  background:
+    linear-gradient(170deg, rgba(24, 19, 40, 0.94), rgba(9, 6, 18, 0.96));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.46);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-8px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+}
+
+body.is-note-article .spa-note-rail[data-ready='1'] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+body.is-note-article .spa-note-rail.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-10px);
+  pointer-events: none;
+}
+
+body.note-focus .spa-note-rail { display: none !important; }
+
+.spa-rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 13px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-soft, rgba(201, 169, 110, 0.16));
+}
+
+.spa-rail-title {
+  font-family: var(--font-sharp, serif);
+  font-size: 10.5px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold, #c9a96e);
+}
+
+.spa-rail-filter {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 3px 9px;
+  border: 1px solid var(--border-soft, rgba(201, 169, 110, 0.2));
+  border-radius: 999px;
+  background: none;
+  color: var(--text-faint, #a89dbf);
+  font-family: var(--font-sharp, serif);
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.spa-rail-filter:hover,
+.spa-rail-filter:focus-visible {
+  color: var(--gold-bright, #f3d99b);
+  border-color: var(--gold, #c9a96e);
+  background: rgba(201, 169, 110, 0.08);
+  outline: none;
+}
+
+/* 默认只列二级标题；需要时再展开三级小节，避免目录变成一堵字墙。 */
+.spa-note-rail:not(.show-subs) .spa-rail-list li.depth-3 {
+  display: none;
+}
+
+.spa-rail-close {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--border-soft, rgba(201, 169, 110, 0.2));
+  border-radius: 50%;
+  background: none;
+  color: var(--text-dim, #d8d1e8);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.spa-rail-nav {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 169, 110, 0.3) transparent;
+}
+
+.spa-rail-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spa-rail-list li { margin: 0; }
+
+.spa-rail-list a {
+  display: block;
+  padding: 7px 12px 7px 14px;
+  border-left: 1px solid transparent;
+  color: var(--text-dim, #d8d1e8);
+  font-family: var(--font-body, serif);
+  font-size: 13px;
+  line-height: 1.55;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  transition: color 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.spa-rail-list li.depth-3 a {
+  padding-left: 26px;
+  font-size: 12px;
+  color: var(--text-faint, #a89dbf);
+}
+
+.spa-rail-list a:hover,
+.spa-rail-list a:focus-visible {
+  color: var(--gold-bright, #f3d99b);
+  border-left-color: var(--gold, #c9a96e);
+  background: rgba(201, 169, 110, 0.06);
+  outline: none;
+}
+
+.spa-rail-list a.is-active {
+  color: var(--gold-bright, #f3d99b);
+  border-left-color: var(--gold, #c9a96e);
+  background: linear-gradient(90deg, rgba(201, 169, 110, 0.12), transparent);
+}
+
+.spa-rail-foot {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-soft, rgba(201, 169, 110, 0.14));
+  text-align: center;
+}
+
+.spa-rail-foot button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-faint, #a89dbf);
+  font-family: var(--font-sharp, serif);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.spa-rail-foot button:hover { color: var(--gold, #c9a96e); }
+
+.spa-rail-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 69;
+  background: rgba(7, 5, 15, 0.74);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+
+.spa-rail-backdrop.is-open { opacity: 1; visibility: visible; }
+
+@media (max-width: 1439px) {
+  .spa-rail-backdrop { z-index: 11001; }
+  .spa-note-rail {
+    --rail-mode: narrow;
+    position: fixed;
+    top: 82px;
+    left: 16px;
+    right: auto;
+    width: min(420px, calc(100vw - 32px));
+    max-height: calc(100vh - 140px);
+    height: auto;
+    z-index: 11002;
+    padding: 20px 20px 16px;
+  }
+  .spa-rail-close { display: inline-flex; }
+  body.is-note-article .spa-note-rail[data-ready='1'] {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+  }
+  body.is-note-article .spa-note-rail[data-ready='1'].is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+@media (min-width: 1440px) {
+  .spa-rail-backdrop { display: none !important; }
+}
+
+/* ------------------------------------------------------------
+   8) 独立文章页的关联笔记（服务端渲染）
+   ------------------------------------------------------------ */
+.note-related-block {
+  width: min(760px, 100%);
+  margin: 64px auto 0;
+}
+
+/* 宽屏给目录更多呼吸空间；正文宽度保持 916px 不变。 */
+@media (min-width: 1600px) {
+  .spa-rail-list a {
+    font-size: 13.5px;
+  }
+
+  .spa-rail-list li.depth-3 a {
+    font-size: 12.5px;
+  }
+}
+
+/* ------------------------------------------------------------
+   9) 减少动态
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .heading-anchor,
+  .wiki-pop,
+  .spa-note-rail,
+  .note-related-card {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------
+   10) 主题：阅读面板 / 目录 / 关联卡跟随配色
+   ------------------------------------------------------------ */
+body[data-theme='gold'] .view[data-view='article'] .md-body.is-note-panel {
+  background: linear-gradient(180deg, rgba(20, 14, 7, 0.82) 0%, rgba(11, 8, 4, 0.94) 100%);
+}
+
+body[data-theme='gold'] .spa-note-rail {
+  background: linear-gradient(170deg, rgba(38, 28, 15, 0.94), rgba(11, 8, 4, 0.96));
+}
+
+body[data-theme='gold'] .wiki-pop {
+  background: linear-gradient(160deg, rgba(36, 26, 14, 0.98), rgba(11, 8, 4, 0.99));
+}
+
+body[data-theme='gold'] .note-related-card {
+  background: linear-gradient(160deg, rgba(48, 35, 18, 0.72), rgba(11, 8, 4, 0.9));
+}
+
+body[data-theme='gold'] .note-backlinks-list a {
+  background: rgba(28, 20, 11, 0.42);
+}
+
+body[data-theme='gold'] .note-backlinks-list a:hover,
+body[data-theme='gold'] .note-backlinks-list a:focus-visible {
+  background: rgba(45, 33, 17, 0.66);
+}
+
+body[data-theme='bloodmoon'] .view[data-view='article'] .md-body.is-note-panel {
+  background: linear-gradient(180deg, rgba(22, 10, 10, 0.84) 0%, rgba(13, 6, 5, 0.94) 100%);
+}
+
+body[data-theme='bloodmoon'] .spa-note-rail {
+  background: linear-gradient(170deg, rgba(40, 16, 14, 0.94), rgba(12, 5, 4, 0.96));
+}
+
+body[data-theme='bloodmoon'] .wiki-pop {
+  background: linear-gradient(160deg, rgba(38, 15, 13, 0.98), rgba(12, 5, 4, 0.99));
+}
+
+body[data-theme='bloodmoon'] .note-related-card {
+  background: linear-gradient(160deg, rgba(50, 19, 16, 0.72), rgba(14, 6, 5, 0.9));
+}
+
+body[data-theme='bloodmoon'] .note-backlinks-list a {
+  background: rgba(32, 13, 13, 0.42);
+}
+
+body[data-theme='bloodmoon'] .note-backlinks-list a:hover,
+body[data-theme='bloodmoon'] .note-backlinks-list a:focus-visible {
+  background: rgba(52, 20, 18, 0.66);
+}

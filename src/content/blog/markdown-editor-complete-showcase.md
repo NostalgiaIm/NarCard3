@@ -10,10 +10,9 @@ featured: true
 
 <p class="drop-cap">这不是一篇只列语法名称的清单，而是一份可以直接阅读、复制和修改的完整样稿。它覆盖 NarCard 编辑器能够生成的主要 Markdown 内容，并展示这些内容进入示例网站后的实际主题效果。</p>
 
-<div class="callout callout-note">
-  <strong class="callout-title">阅读提示</strong>
-  <p>页面右下角可以切换默认暗夜主题与血月主题。本文中的标题、表格、代码、提示块和公式会随整站配色一起变化。</p>
-</div>
+> [!note] 阅读提示
+>
+> 页面右下角可以切换紫夜、鎏金与血月三套主题。本文中的标题、表格、代码、提示块和公式会随整站配色一起变化。
 
 ## 一、编辑器能完成什么
 
@@ -165,37 +164,43 @@ featured: true
 
 ---
 
-## 八、四类提示块
+## 八、新版提示块系统
 
-编辑器的提示块按钮能够插入 `note`、`tip`、`warning` 和 `danger` 四类内容。下面是它们在站点主题中的最终效果。
+新版主题使用统一的 `nc-callout` 结构：3px 类型色页边线、菱形印章、深色类型底与默认常亮光晕。浏览器编辑器提供最常用的 `note`、`tip`、`warning`、`danger` 四类；桌面编辑器与主题系统完整支持 13 种类型和常用别名。
 
-<div class="callout callout-note">
-  <strong class="callout-title">Note · 注记</strong>
-  <p>补充上下文、定义或不会打断阅读节奏的信息。</p>
-</div>
+> [!note] Note · 注记
+>
+> 补充上下文、定义或不会打断阅读节奏的信息。
 
-<div class="callout callout-tip">
-  <strong class="callout-title">Tip · 技巧</strong>
-  <p>给出更快捷的写法、推荐配置或可以立即采用的建议。</p>
-</div>
+> [!abstract] Abstract · 摘要
+>
+> 用问题、路径和结论快速压缩一篇长文；`summary` 与 `tldr` 会映射到这一类型。
 
-<div class="callout callout-warning">
-  <strong class="callout-title">Warning · 警告</strong>
-  <p>说明兼容性、数据覆盖、外部资源或操作顺序方面的风险。</p>
-</div>
+> [!tip] Tip · 技巧
+>
+> 给出更快捷的写法、推荐配置或可以立即采用的建议。
 
-<div class="callout callout-danger">
-  <strong class="callout-title">Caution · 危险</strong>
-  <p>用于可能造成内容丢失、发布错误或不可逆结果的关键提醒。</p>
-</div>
+> [!success] Success · 构建通过
+>
+> 表示任务已完成、检查已通过，适合放置明确的正向结果。
 
-编辑器中输入的源码形式如下；导入站点时会转换成对应的主题组件：
+> [!warning] Warning · 警告
+>
+> 说明兼容性、数据覆盖、外部资源或操作顺序方面的风险。
+
+> [!danger] Danger · 危险
+>
+> 用于可能造成内容丢失、发布错误或不可逆结果的关键提醒。
+
+站点文章可以直接使用 Obsidian 风格语法；编辑器在预览或导入时会转换成同一套主题结构：
 
 ```markdown
-::: tip TIP
-先在右侧预览确认效果，再写入主站。
-:::
+> [!tip] 先预览再写入
+>
+> 在右侧确认代码、公式与提示块效果，再保存到主站。
 ```
+
+完整的 13 种类型、折叠与嵌套效果可在 [Callout Atelier](/callouts/) 中查看。
 
 ---
 
@@ -456,10 +461,9 @@ draft: false
 6. 运行 `npm run check` 与 `npm run build`。
 7. 桌面版可以在确认后调用 Git 工作流发布项目。
 
-<div class="callout callout-warning">
-  <strong class="callout-title">发布前检查</strong>
-  <p>确认封面版权、外部链接、公式语法、移动端表格宽度和代码中的敏感信息。构建产物不应进入 Git 提交。</p>
-</div>
+> [!warning] 发布前检查
+>
+> 确认封面版权、外部链接、公式语法、移动端表格宽度和代码中的敏感信息。构建产物不应进入 Git 提交。
 
 ## 十五、可复制的最小文章模板
 

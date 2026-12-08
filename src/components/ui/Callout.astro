@@ -1,4 +1,6 @@
 ---
+import { calloutTypes } from '../../content/callouts';
+
 interface Props {
   type?: 'note' | 'tip' | 'warning';
   label?: string;
@@ -6,11 +8,25 @@ interface Props {
 
 const {
   type = 'note',
-  label = type.charAt(0).toUpperCase() + type.slice(1),
+  label,
 } = Astro.props;
+
+const meta = calloutTypes.find((item) => item.key === type) ?? calloutTypes[0];
+const showTitle = Boolean(label && label !== meta.label);
 ---
 
-<div class={`callout ${type}`}>
-  <div class="callout-label">{label}</div>
-  <slot />
+<!-- 新版 nc-callout；样式来自 src/styles/callouts.scss -->
+<div class={`nc-callout nc--${meta.key}`} role="note" aria-label={meta.label}>
+  <div class="nc-head">
+    <span class="nc-sigil" aria-hidden="true">
+      <svg viewBox="0 0 24 24" set:html={meta.icon}></svg>
+    </span>
+    <span class="nc-head-text">
+      <span class="nc-kicker">{meta.label}</span>
+      {showTitle && <span class="nc-title">{label}</span>}
+    </span>
+  </div>
+  <div class="nc-body">
+    <slot />
+  </div>
 </div>

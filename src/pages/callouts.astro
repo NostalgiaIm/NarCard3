@@ -1,0 +1,427 @@
+---
+import Callout from '../components/callouts/Callout.astro';
+import { calloutTypes } from '../content/callouts';
+import '../styles/global.scss';
+import '../styles/callouts.scss';
+import '../styles/callout-lab.scss';
+import '../styles/cursors.scss';
+
+const get = (key: string) => calloutTypes.find((type) => type.key === key)!;
+
+const note = get('note');
+const tip = get('tip');
+const warning = get('warning');
+
+const typesWithIndex = calloutTypes.map((type, index) => ({
+  ...type,
+  index: String(index + 1).padStart(2, '0'),
+  aliasesText: type.aliases && type.aliases.length ? type.aliases.join(' · ') : '—',
+}));
+
+const codeSnippet = `<div class="nc-callout nc--warning">
+  <div class="nc-head">
+    <span class="nc-sigil" aria-hidden="true">…</span>
+    <span class="nc-head-text">
+      <span class="nc-kicker">Warning</span>
+      <span class="nc-title">易错点</span>
+    </span>
+  </div>
+  <div class="nc-body">
+    <p>正文可以放 <strong>强调</strong>、<code>行内代码</code> 与公式。</p>
+  </div>
+</div>`;
+
+const foldSnippet = `<details class="nc-callout nc--tip" open>
+  <summary class="nc-head">
+    …类型印章 / 类型名 / 标题…
+    <span class="nc-fold" aria-hidden="true">…</span>
+  </summary>
+  <div class="nc-body"><p>可折叠的正文。</p></div>
+</details>`;
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN" style="color-scheme: dark;">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Callout Atelier — Example Journal</title>
+  <meta name="description" content="Obsidian 风格的 Example Journal callout 样式预览：13 种类型、3 种 finishes、折叠与嵌套状态。" />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Grenze:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script is:inline defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <style is:inline>
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: #090712;
+      color: #f5f1fb;
+    }
+  </style>
+</head>
+<body class="callout-lab">
+  <header class="lab-bar">
+    <div class="lab-bar-inner">
+      <a class="lab-brand" href="/">
+        <span class="lab-brand-mark">❦</span>
+        Example Journal
+      </a>
+      <span class="lab-divider">/</span>
+      <span class="lab-crumb">Callout Atelier</span>
+      <div class="lab-tools">
+        <button class="lab-btn" id="labThemeBtn" type="button" aria-pressed="false" title="切换预览主题">
+          <span class="lab-btn-icon" data-icon>☾</span>
+          <span data-label>Bloodmoon</span>
+        </button>
+        <button class="lab-btn" id="labDensityBtn" type="button" aria-pressed="false" title="切换整体密度">
+          Density · Comfortable
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="lab">
+    <section class="lab-hero">
+      <span class="lab-kicker">Type Specimen · MMXXVI</span>
+      <h1>Callout <em>Atelier</em></h1>
+      <p class="lab-lede">
+        Obsidian 的结构，换成 Example Journal 的材质：默认边界发光、深色类型底、3px 页边线、菱形印章、
+        Cinzel 小字与衬线标题。正文已接入；这一页保留为样式实验台。
+      </p>
+      <div class="lab-meta">
+        <span>13 types</span>
+        <span>3 finishes</span>
+        <span>fold + nested</span>
+        <span>2 themes</span>
+        <span class="lab-badge">Live · 已接入</span>
+      </div>
+    </section>
+
+    <nav class="lab-jump" aria-label="预览页导航">
+      <a href="#set">01 · Full Set</a>
+      <a href="#anatomy">02 · Anatomy</a>
+      <a href="#states">03 · States</a>
+      <a href="#themes">04 · Themes</a>
+      <a href="#usage">05 · Usage</a>
+    </nav>
+
+    <!-- ============================================
+         01 · 全套类型
+         ============================================ -->
+    <section class="lab-section" id="set">
+      <header class="lab-section-head">
+        <span class="lab-section-num">01</span>
+        <div>
+          <h2>The Full Set</h2>
+          <p>
+            13 种 Obsidian 默认类型，统一使用同一套盒体结构。颜色只由
+            <code>--nc-accent</code> 决定，图标、标题与正文的层级保持一致。
+          </p>
+        </div>
+      </header>
+
+      <div class="lab-grid">
+        {typesWithIndex.map((type) => (
+          <article class="lab-card">
+            <div class="lab-card-head">
+              <span class="lab-card-index">{type.index}</span>
+              <span class="lab-card-name">{type.label}</span>
+              <span class="lab-card-note">{type.note}</span>
+            </div>
+            <Callout type={type} />
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- ============================================
+         02 · Anatomy
+         ============================================ -->
+    <section class="lab-section" id="anatomy">
+      <header class="lab-section-head">
+        <span class="lab-section-num">02</span>
+        <div>
+          <h2>Anatomy</h2>
+          <p>
+            和旧版最大的区别：不再用一整列红色图标条，而是把印章、类型名与标题放回
+            同一行，让头部像一行手稿题签，而不是一个标签页。
+          </p>
+        </div>
+      </header>
+
+      <div class="lab-anatomy">
+        <div class="lab-anatomy-stage">
+          <Callout type={warning} collapsible={true} open={true} />
+        </div>
+
+        <ol class="lab-anatomy-list">
+          <li>
+            <span class="lab-anatomy-num">01</span>
+            <strong>Seal · 菱形印章</strong>
+            <p>28px 方框旋转 45°，图标再转回正向；像一枚压在页边的蜡印。</p>
+          </li>
+          <li>
+            <span class="lab-anatomy-num">02</span>
+            <strong>Type · 类型名</strong>
+            <p>Cinzel 9px，0.26em 字距，全部大写；颜色与左边线一致。</p>
+          </li>
+          <li>
+            <span class="lab-anatomy-num">03</span>
+            <strong>Title · 自定义标题</strong>
+            <p>衬线斜体，承接 Obsidian 的 <code>[!type] title</code>，用「·」与类型名分隔。</p>
+          </li>
+          <li>
+            <span class="lab-anatomy-num">04</span>
+            <strong>Body · 正文</strong>
+            <p>17px / 1.85；正文优先，强调色、行内代码、公式都只做轻微染色。</p>
+          </li>
+          <li>
+            <span class="lab-anatomy-num">05</span>
+            <strong>Fold · 折叠箭头</strong>
+            <p>仅 <code>&lt;details&gt;</code> 版本出现；右侧箭头在展开时旋转 180°。</p>
+          </li>
+          <li>
+            <span class="lab-anatomy-num">06</span>
+            <strong>Edge · 边缘</strong>
+            <p>3px 类型色左边线 + 1px 低透明度外框 + 7px 圆角，克制但有存在感。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================
+         03 · States & finishes
+         ============================================ -->
+    <section class="lab-section" id="states">
+      <header class="lab-section-head">
+        <span class="lab-section-num">03</span>
+        <div>
+          <h2>States &amp; Finishes</h2>
+          <p>
+            同一套结构可以在三种 finishes 之间切换；折叠与嵌套都不需要新组件，
+            只换外壳。
+          </p>
+        </div>
+      </header>
+
+      <div class="lab-state-grid">
+        <div class="lab-state">
+          <span class="lab-state-label">Default · Illuminated</span>
+          <Callout type={warning} />
+        </div>
+        <div class="lab-state">
+          <span class="lab-state-label">Minimal · Marginalia</span>
+          <Callout type={warning} variant="minimal" />
+        </div>
+        <div class="lab-state">
+          <span class="lab-state-label">Compact</span>
+          <Callout type={warning} variant="compact" />
+        </div>
+      </div>
+
+      <div class="lab-state-grid">
+        <div class="lab-state">
+          <span class="lab-state-label">Fold · Open</span>
+          <Callout type={tip} collapsible={true} open={true} title="可折叠的提示" />
+        </div>
+        <div class="lab-state">
+          <span class="lab-state-label">Fold · Closed</span>
+          <Callout type={tip} collapsible={true} open={false} title="折叠状态" />
+        </div>
+        <div class="lab-state">
+          <span class="lab-state-label">Nested</span>
+          <Callout type={note} title="外层笔记">
+            <p>外层是一条 note，里面再嵌一条 tip。嵌套层会自动缩小内边距与字号。</p>
+            <Callout type={tip} title="内层提示">
+              <p>内层提示仍然保留自己的类型色、印章与左侧边线。</p>
+            </Callout>
+          </Callout>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         04 · Themes
+         ============================================ -->
+    <section class="lab-section" id="themes">
+      <header class="lab-section-head">
+        <span class="lab-section-num">04</span>
+        <div>
+          <h2>Themes</h2>
+          <p>
+            默认的夜曲紫与血月暖红并排。类型色不因为主题而失去语义，只把金 / 橙 / 红
+            往暖处推一点。
+          </p>
+        </div>
+      </header>
+
+      <div class="lab-theme-grid">
+        <div class="lab-theme-panel">
+          <span class="lab-theme-name">Example Journal · default</span>
+          <Callout type={note} />
+          <Callout type={tip} />
+          <Callout type={warning} />
+        </div>
+        <div class="lab-theme-panel lab-bloodmoon">
+          <span class="lab-theme-name">Bloodmoon · warm shift</span>
+          <Callout type={note} />
+          <Callout type={tip} />
+          <Callout type={warning} />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         05 · Usage
+         ============================================ -->
+    <section class="lab-section" id="usage">
+      <header class="lab-section-head">
+        <span class="lab-section-num">05</span>
+        <div>
+          <h2>Usage</h2>
+          <p>
+            这套样式已经接入 SPA 文章与 Markdown 页；这一页保留为对照、调参与验收。
+            正文里的旧 <code>.callout</code> 会在客户端升级成同一套 <code>nc-callout</code>。
+          </p>
+        </div>
+      </header>
+
+      <div class="lab-usage">
+        <div>
+          <p class="lab-code-caption">HTML · non-collapsible</p>
+          <pre class="lab-code"><code>{codeSnippet}</code></pre>
+          <p class="lab-code-caption" style="margin-top: 22px;">HTML · collapsible</p>
+          <pre class="lab-code"><code>{foldSnippet}</code></pre>
+        </div>
+
+        <div>
+          <p class="lab-usage-note">
+            别名表沿用 Obsidian 的习惯：<code>summary</code> 落到 abstract，
+            <code>caution</code> 落到 warning，<code>error</code> 落到 danger。
+            接入后，正文里的 <code>[!summary]</code> 会自动变成对应类型。
+          </p>
+          <div class="lab-table-wrap">
+            <table class="lab-table">
+              <thead>
+                <tr>
+                  <th>Class</th>
+                  <th>Aliases</th>
+                  <th>Use</th>
+                </tr>
+              </thead>
+              <tbody>
+                {typesWithIndex.map((type) => (
+                  <tr>
+                    <td>.nc--{type.key}</td>
+                    <td>{type.aliasesText}</td>
+                    <td>{type.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="lab-footer">
+      <div class="lab-footer-sigil" aria-hidden="true">❦</div>
+      <p>Live in the archive. Words unchanged; boxes rebuilt.</p>
+      <a href="/">← Back to the archive</a>
+    </footer>
+  </main>
+
+  <script is:inline>
+    (function () {
+      var body = document.body;
+      var themeBtn = document.getElementById('labThemeBtn');
+      var densityBtn = document.getElementById('labDensityBtn');
+      var lab = document.querySelector('.lab');
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var isBlood = body.getAttribute('data-theme') === 'bloodmoon';
+          if (isBlood) body.removeAttribute('data-theme');
+          else body.setAttribute('data-theme', 'bloodmoon');
+          themeBtn.setAttribute('aria-pressed', isBlood ? 'false' : 'true');
+          var icon = themeBtn.querySelector('[data-icon]');
+          var label = themeBtn.querySelector('[data-label]');
+          if (icon) icon.textContent = isBlood ? '☾' : '☀';
+          if (label) label.textContent = isBlood ? 'Bloodmoon' : 'Example Journal';
+        });
+      }
+
+      if (densityBtn && lab) {
+        densityBtn.addEventListener('click', function () {
+          var compact = lab.getAttribute('data-density') === 'compact';
+          if (compact) lab.removeAttribute('data-density');
+          else lab.setAttribute('data-density', 'compact');
+          densityBtn.setAttribute('aria-pressed', compact ? 'false' : 'true');
+          densityBtn.textContent = compact ? 'Density · Comfortable' : 'Density · Compact';
+        });
+      }
+    })();
+  </script>
+
+  <script is:inline>
+    (function () {
+      function fallback() {
+        document.querySelectorAll('.nc-math').forEach(function (el) {
+          if (el.classList.contains('is-rendered')) return;
+          el.textContent = el.getAttribute('data-tex') || '';
+          el.classList.add('is-fallback');
+        });
+      }
+
+      function render() {
+        if (!window.katex) {
+          fallback();
+          return;
+        }
+        document.querySelectorAll('.nc-math').forEach(function (el) {
+          var tex = el.getAttribute('data-tex') || '';
+          if (!tex) return;
+          try {
+            window.katex.render(tex, el, {
+              displayMode: el.getAttribute('data-display') === '1',
+              throwOnError: true,
+              strict: false,
+              trust: false,
+              output: 'html',
+            });
+            el.classList.add('is-rendered');
+          } catch (err) {
+            el.textContent = tex;
+            el.classList.add('is-fallback');
+          }
+        });
+      }
+
+      if (window.katex) {
+        render();
+        return;
+      }
+
+      var tries = 0;
+      var timer = setInterval(function () {
+        tries += 1;
+        if (window.katex) {
+          clearInterval(timer);
+          render();
+        } else if (tries > 120) {
+          clearInterval(timer);
+          fallback();
+        }
+      }, 60);
+    })();
+  </script>
+</body>
+</html>

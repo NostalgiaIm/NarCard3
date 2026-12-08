@@ -1,0 +1,78 @@
+---
+import type { CalloutType } from '../../content/callouts';
+
+interface Props {
+  type: CalloutType;
+  title?: string;
+  body?: string;
+  collapsible?: boolean;
+  open?: boolean;
+  variant?: 'default' | 'minimal' | 'compact';
+  class?: string;
+}
+
+const {
+  type,
+  title = type.title,
+  body,
+  collapsible = false,
+  open = true,
+  variant = 'default',
+  class: className,
+} = Astro.props;
+
+const hasSlot = Astro.slots.has('default');
+const variantAttr = variant === 'default' ? undefined : variant;
+---
+
+{collapsible ? (
+  <details
+    class:list={['nc-callout', `nc--${type.key}`, className]}
+    data-variant={variantAttr}
+    open={open}
+  >
+    <summary class="nc-head">
+      <span class="nc-sigil" aria-hidden="true">
+        <svg viewBox="0 0 24 24" set:html={type.icon}></svg>
+      </span>
+      <span class="nc-head-text">
+        <span class="nc-kicker">{type.label}</span>
+        {title && <span class="nc-title">{title}</span>}
+      </span>
+      <span class="nc-fold" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg>
+      </span>
+    </summary>
+    {body ? (
+      <div class="nc-body" set:html={body}></div>
+    ) : hasSlot ? (
+      <div class="nc-body"><slot /></div>
+    ) : (
+      <div class="nc-body" set:html={type.body}></div>
+    )}
+  </details>
+) : (
+  <div
+    class:list={['nc-callout', `nc--${type.key}`, className]}
+    data-variant={variantAttr}
+    role="note"
+    aria-label={`${type.label}${title ? ' · ' + title : ''}`}
+  >
+    <div class="nc-head">
+      <span class="nc-sigil" aria-hidden="true">
+        <svg viewBox="0 0 24 24" set:html={type.icon}></svg>
+      </span>
+      <span class="nc-head-text">
+        <span class="nc-kicker">{type.label}</span>
+        {title && <span class="nc-title">{title}</span>}
+      </span>
+    </div>
+    {body ? (
+      <div class="nc-body" set:html={body}></div>
+    ) : hasSlot ? (
+      <div class="nc-body"><slot /></div>
+    ) : (
+      <div class="nc-body" set:html={type.body}></div>
+    )}
+  </div>
+)}
