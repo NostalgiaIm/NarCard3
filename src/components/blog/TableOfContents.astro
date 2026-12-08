@@ -14,34 +14,67 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
 {items.length > 0 && (
-  <nav class="toc" data-reveal>
-    <div class="toc-title">Contents</div>
-    <ol>
-      {items.map((h) => (
-        <li class={h.depth === 3 ? 'toc-sub' : ''}>
-          <a href={`#${h.slug}`}>{h.text}</a>
-        </li>
-      ))}
-    </ol>
-  </nav>
+  <details class="toc" data-reveal open>
+    <summary class="toc-title">Contents</summary>
+    <nav aria-label="Table of contents">
+      <ol>
+        {items.map((h) => (
+          <li class={h.depth === 3 ? 'toc-sub' : ''}>
+            <a href={`#${h.slug}`}>{h.text}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </details>
 )}
 
 <style>
+  .toc li {
+    position: relative;
+  }
+
   .toc li.toc-sub {
-    padding-left: 24px;
+    padding-left: 14px;
     font-size: 15px;
-    opacity: 0.8;
+    opacity: 0.86;
   }
 
   .toc li.toc-sub::before {
-    content: '—';
-    color: var(--accent-purple);
-    font-size: 10px;
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--border-gold, rgba(201, 169, 110, 0.28));
+  }
+
+  .toc li.toc-sub a {
+    padding-left: 14px;
+  }
+
+  .toc-title {
+    cursor: pointer;
+  }
+
+  .toc-title::marker {
+    color: var(--accent-gold);
+  }
+
+  .toc:not([open]) .toc-title {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
   }
 </style>
 
 <script>
   (function () {
+    const toc = document.querySelector<HTMLDetailsElement>('.toc');
+    if (toc && window.matchMedia('(max-width: 720px)').matches) {
+      toc.removeAttribute('open');
+    }
+
     document.querySelectorAll('.toc a[href^="#"]').forEach((link) => {
       link.addEventListener('click', (e) => {
         e.preventDefault();

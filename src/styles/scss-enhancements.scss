@@ -8,7 +8,7 @@
 .markdown-body {
   color: $text-main;
   font-family: $font-body;
-  text-shadow: 0 0 0.01px currentColor;
+  // 去掉原来的 text-shadow 描边：它会让笔画变粗，使紧凑字体的字距更挤。
 
   p,
   li,

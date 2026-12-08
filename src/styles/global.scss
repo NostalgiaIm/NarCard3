@@ -52,6 +52,24 @@ body[data-theme='bloodmoon'] {
   --top-bar-bg: rgba(26, 10, 10, 0.9);
 }
 
+body[data-theme='gold'] {
+  --bg: #110c06;
+  --bg-panel: #231a0e;
+  --bg-code: #181108;
+  --bg-glass: rgba(35, 26, 14, 0.76);
+  --text: #f7efdd;
+  --text-dim: #d9c49c;
+  --text-faint: #94794f;
+  --text-nav: #e5d3ae;
+  --accent: #a76a1e;
+  --accent-bright: #d7a03c;
+  --accent-gold: #e8c987;
+  --accent-purple: #5e4524;
+  --border: rgba(201, 169, 110, 0.4);
+  --border-soft: rgba(201, 169, 110, 0.18);
+  --top-bar-bg: rgba(17, 12, 6, 0.9);
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 button,
 a,
@@ -627,6 +645,31 @@ main { min-height: 70vh; }
   border-radius: 16px;
   border: 1px solid var(--border);
 }
+
+/* KaTeX output generated from inline $...$ and display $$...$$ Markdown. */
+.markdown-body .math-inline {
+  color: var(--text);
+}
+
+.markdown-body .math-display {
+  display: block;
+  max-width: 100%;
+  margin: 1.8em 0;
+  padding: 1.1em 1.25em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--border-soft);
+  border-radius: 14px;
+  background: rgba(8, 6, 16, 0.48);
+  color: var(--text);
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-purple) transparent;
+}
+
+.markdown-body .math-display .katex-display {
+  margin: 0;
+}
+
 .markdown-body .drop-cap::first-letter {
   float: left;
   padding-right: 10px;
@@ -707,10 +750,10 @@ main { min-height: 70vh; }
 .markdown-body ul li::before { content: '✦'; position: absolute; left: -1.1em; color: var(--accent-gold); font-size: 0.72em; top: 0.45em; }
 .markdown-body ul ul li::before { content: '◦'; }
 .markdown-body ul ul ul li::before { content: '·'; }
-.markdown-body ol { counter-reset: Example Journal-ol; list-style: none; padding-left: 0; }
-.markdown-body ol li { counter-increment: Example Journal-ol; position: relative; padding-left: 2.7em; }
+.markdown-body ol { counter-reset: nocturne-ol; list-style: none; padding-left: 0; }
+.markdown-body ol li { counter-increment: nocturne-ol; position: relative; padding-left: 2.7em; }
 .markdown-body ol li::before {
-  content: counter(Example Journal-ol, decimal-leading-zero);
+  content: counter(nocturne-ol, decimal-leading-zero);
   position: absolute;
   left: 0;
   top: 0.08em;
@@ -912,9 +955,9 @@ body[data-theme='bloodmoon'] .theme-icon-bloodmoon { display: inline; }
   --glass-2:      rgba(25, 20, 41, 0.72);
   --glass-3:      rgba(32, 26, 51, 0.85);
   --text:         #F5F1FB;
-  --text-soft:    #E8E2F2;
-  --text-dim:     #C4BDD0;
-  --text-faint:   #847C98;
+  --text-soft:    #F2EDFB;
+  --text-dim:     #D6CFE6;
+  --text-faint:   #A89DBF;
   --text-ghost:   #5A536E;
   --gold-soft:    #A8854F;
   --gold:         #C9A96E;
@@ -1278,51 +1321,100 @@ img, svg {
 }
 
 .markdown-body pre {
-  overflow: auto;
-  padding: 22px;
-  border-radius: 14px;
-  background: var(--bg-deep);
-  border: 1px solid var(--border-deep);
+  --code-accent: var(--gold);
+  overflow: hidden;
+  padding: 54px 22px 24px 30px;
+  border-radius: 9px;
+  background:
+    linear-gradient(180deg, rgba(var(--panel-rgb), 0.92) 0 40px, transparent 40px),
+    linear-gradient(145deg, rgba(var(--shade-rgb), 0.98), var(--bg-deep)) !important;
+  border: 1px solid color-mix(in srgb, var(--code-accent) 38%, transparent);
   tab-size: 2;
   box-shadow:
-    inset 0 2px 12px rgba(0, 0, 0, 0.45),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.015);
+    0 18px 44px rgba(0, 0, 0, 0.32),
+    0 0 26px color-mix(in srgb, var(--code-accent) 10%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
   position: relative;
 }
 .markdown-body pre[data-language] {
-  padding-top: 56px;
-  background:
-    radial-gradient(circle at 20px 22px, #8B2A26 0 4px, transparent 4.5px),
-    radial-gradient(circle at 36px 22px, #A8854F 0 4px, transparent 4.5px),
-    radial-gradient(circle at 52px 22px, #4A3F6B 0 4px, transparent 4.5px),
-    linear-gradient(to bottom,
-      rgba(32, 26, 51, 0.6) 0 40px,
-      rgba(25, 20, 41, 0.5) 40px,
-      var(--bg-deep) 40px);
+  padding-top: 54px;
 }
 .markdown-body pre[data-language]::before {
   content: attr(data-language);
   position: absolute;
-  top: 13px;
-  right: 16px;
+  top: 11px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 11px 0 24px;
+  border: 1px solid color-mix(in srgb, var(--code-accent) 48%, transparent);
+  border-radius: 999px;
+  background: rgba(var(--shade-rgb), 0.82);
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.22em;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: var(--code-accent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--code-accent) 15%, transparent);
 }
 .markdown-body pre[data-language]::after {
   content: '';
   position: absolute;
-  top: 40px;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--border-deep);
+  top: 21px;
+  left: 23px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--code-accent);
+  box-shadow: 0 0 9px var(--code-accent);
 }
+
+.markdown-body pre[data-language='typescript'] { --code-accent: #70a8ff; }
+.markdown-body pre[data-language='javascript'] { --code-accent: #e3ca69; }
+.markdown-body pre[data-language='css'] { --code-accent: #b89cff; }
+.markdown-body pre[data-language='bash'] { --code-accent: #e8c987; }
+.markdown-body pre[data-language='json'] { --code-accent: #7fd2a5; }
+.markdown-body pre[data-language='markdown'] { --code-accent: #d69bc1; }
+.markdown-body pre[data-language='python'] { --code-accent: #7fc6e8; }
+
+.markdown-body .md-code-copy {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 12px;
+  min-height: 28px;
+  padding: 0 11px;
+  border: 1px solid color-mix(in srgb, var(--code-accent) 42%, transparent);
+  border-radius: 999px;
+  background: rgba(var(--shade-rgb), 0.82);
+  color: var(--code-accent);
+  font-family: var(--font-sharp);
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0.92;
+  transition: opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.markdown-body .md-code-copy:hover,
+.markdown-body .md-code-copy:focus-visible,
+.markdown-body .md-code-copy.is-copied {
+  opacity: 1;
+  border-color: var(--code-accent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--code-accent) 20%, transparent);
+}
+
 .markdown-body pre code {
+  display: block;
+  min-width: max-content;
+  padding-left: 18px;
+  border-left: 2px solid color-mix(in srgb, var(--code-accent) 62%, transparent);
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 14.5px;
+  line-height: 1.82;
   color: var(--text-soft);
 }
 
@@ -1397,18 +1489,18 @@ img, svg {
 }
 
 .markdown-body ol {
-  counter-reset: Example Journal-ol;
+  counter-reset: nocturne-ol;
   list-style: none;
   padding-left: 0;
   color: var(--text-soft);
 }
 .markdown-body ol li {
-  counter-increment: Example Journal-ol;
+  counter-increment: nocturne-ol;
   position: relative;
   padding-left: 2.8em;
 }
 .markdown-body ol li::before {
-  content: counter(Example Journal-ol, decimal-leading-zero);
+  content: counter(nocturne-ol, decimal-leading-zero);
   position: absolute;
   left: 0;
   top: 0.14em;
@@ -1708,12 +1800,265 @@ img, svg {
 
 @media (max-width: 720px) {
   .showcase-shell { padding: 72px 0 100px; }
+  .showcase-title { font-size: clamp(38px, 12vw, 58px); line-height: 1.04; }
   .markdown-body h2 { font-size: 22px; }
   .markdown-body h3 { font-size: 26px; }
   .markdown-body blockquote { font-size: 20px; padding: 18px 22px; }
   .markdown-body pre[data-language] { padding-top: 48px; }
   .markdown-body pre[data-language]::after { top: 34px; }
-  .markdown-body table { font-size: 0.82em; }
+  .markdown-body table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-purple) transparent;
+    font-size: 0.82em;
+  }
   .markdown-body th,
   .markdown-body td { padding: 9px 12px; }
+}
+
+/* ============================================================
+   笔记模式增强
+   目标：提示块足够深、正文足够亮、折叠/任务/脚注像一套完整的笔记系统。
+   ============================================================ */
+
+.markdown-body p,
+.markdown-body li,
+.markdown-body td {
+  color: var(--text-soft);
+}
+
+.markdown-body strong {
+  color: var(--gold-bright);
+}
+
+/* 提示块：用更深的底与左侧色条，在暗色纸上形成清晰的色块 */
+.markdown-body .callout {
+  position: relative;
+  margin: 2em 0;
+  padding: 22px 26px 22px 66px;
+  border: 1px solid rgba(201, 169, 110, 0.22);
+  border-left: 3px solid var(--violet);
+  border-radius: 6px;
+  background:
+    linear-gradient(135deg, rgba(38, 31, 63, 0.96) 0%, rgba(23, 18, 38, 0.98) 58%, rgba(12, 9, 20, 1) 100%);
+  box-shadow:
+    0 16px 36px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  color: var(--text-soft);
+  font-size: 16.5px;
+  line-height: 1.8;
+}
+
+.markdown-body .callout::before {
+  content: '✦';
+  position: absolute;
+  left: 26px;
+  top: 21px;
+  font-size: 17px;
+  line-height: 1;
+  color: #b9a9e8;
+}
+
+.markdown-body .callout-title {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-sharp);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #cbbcff;
+}
+
+.markdown-body .callout-note {
+  border-left-color: #6f5cae;
+  background: linear-gradient(135deg, rgba(44, 36, 78, 0.96) 0%, rgba(23, 18, 38, 0.98) 60%, rgba(11, 8, 19, 1) 100%);
+}
+
+.markdown-body .callout-tip {
+  border-left-color: var(--gold);
+  background: linear-gradient(135deg, rgba(54, 44, 26, 0.95) 0%, rgba(28, 22, 14, 0.98) 58%, rgba(12, 9, 6, 1) 100%);
+}
+
+.markdown-body .callout-tip::before { content: '☞'; color: var(--gold-bright); }
+.markdown-body .callout-tip .callout-title { color: var(--gold-bright); }
+
+.markdown-body .callout-warning {
+  border-left-color: #d2832e;
+  background: linear-gradient(135deg, rgba(62, 40, 20, 0.95) 0%, rgba(31, 20, 12, 0.98) 58%, rgba(13, 9, 6, 1) 100%);
+}
+
+.markdown-body .callout-warning::before { content: '⚠'; color: #f0ab58; }
+.markdown-body .callout-warning .callout-title { color: #f0ab58; }
+
+.markdown-body .callout-danger {
+  border-left-color: #c43a2e;
+  background: linear-gradient(135deg, rgba(64, 22, 22, 0.95) 0%, rgba(32, 13, 13, 0.98) 58%, rgba(13, 6, 6, 1) 100%);
+}
+
+.markdown-body .callout-danger::before { content: '☠'; color: #ef8474; }
+.markdown-body .callout-danger .callout-title { color: #ef8474; }
+
+.markdown-body .callout p:last-child,
+.markdown-body .callout ul:last-child { margin-bottom: 0; }
+
+/* 引用块整体加深 */
+.markdown-body blockquote {
+  background:
+    linear-gradient(90deg, rgba(139, 26, 74, 0.16) 0%, rgba(139, 26, 74, 0.05) 45%, transparent 80%),
+    rgba(20, 16, 31, 0.5);
+  color: var(--text-soft);
+}
+
+/* 折叠内容 */
+.markdown-body details {
+  margin: 1.8em 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: rgba(20, 16, 31, 0.72);
+  overflow: hidden;
+}
+
+.markdown-body summary {
+  position: relative;
+  padding: 15px 20px 15px 44px;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--font-sharp);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  transition: color 0.3s;
+}
+
+.markdown-body summary::-webkit-details-marker { display: none; }
+
+.markdown-body summary::before {
+  content: '▸';
+  position: absolute;
+  left: 20px;
+  color: var(--gold);
+  transition: transform 0.3s;
+}
+
+.markdown-body details[open] > summary::before { transform: rotate(90deg); }
+.markdown-body details[open] > summary { color: var(--gold-bright); }
+
+.markdown-body details > p,
+.markdown-body details > ul,
+.markdown-body details > ol,
+.markdown-body details > div { padding-left: 20px; padding-right: 20px; }
+
+.markdown-body details > *:last-child { padding-bottom: 16px; }
+
+/* 任务清单 */
+.markdown-body li.task-list-item {
+  list-style: none;
+  padding-left: 1.9em;
+}
+
+.markdown-body li.task-list-item::before { content: none; }
+
+.markdown-body li.task-list-item input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-right: 9px;
+  border: 1px solid var(--gold);
+  border-radius: 3px;
+  background: rgba(20, 16, 31, 0.8);
+  vertical-align: -2px;
+  cursor: pointer;
+}
+
+.markdown-body li.task-list-item input[type='checkbox']:checked {
+  background: var(--gold);
+  box-shadow: inset 0 0 0 3px var(--bg);
+}
+
+/* 分隔线与图片说明 */
+.markdown-body hr {
+  width: 62%;
+  margin: 2.8em auto;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.markdown-body figure { margin: 2em 0; }
+.markdown-body figure img { border-radius: 6px; }
+.markdown-body figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+/* 表格：表头更深，单元格分隔更清楚 */
+.markdown-body table {
+  border-radius: 6px;
+  background: rgba(20, 16, 31, 0.55);
+}
+.markdown-body thead th {
+  background: rgba(32, 26, 51, 0.9);
+  border-bottom: 1px solid var(--border-bright, var(--border));
+}
+.markdown-body tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+/* 行内代码与键盘键 */
+.markdown-body code:not(pre code) {
+  color: var(--gold-bright);
+  background: rgba(8, 5, 18, 0.85);
+}
+
+/* 正文里的锚点标题在悬停时给出轻微提示 */
+.markdown-body h2,
+.markdown-body h3 {
+  text-wrap: balance;
+}
+
+/* ============================================================
+   正文字体：Grenze 是紧凑的显示衬线，长文里字母会贴在一起。
+   改用 Cormorant Garamond 作西文正文（更疏朗、笔画清晰），
+   中文继续用霞鹜文楷，并给西文补一点字距。
+   ============================================================ */
+.markdown-body,
+.md-body {
+  --font-reading: 'Cormorant Garamond', 'LXGW WenKai', 'Noto Serif SC', serif;
+  font-family: var(--font-reading);
+  font-weight: 400;
+  letter-spacing: 0.012em;
+  word-spacing: 0.06em;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.markdown-body > p,
+.markdown-body > ul > li,
+.markdown-body > ol > li,
+.md-body > p,
+.md-body > ul > li,
+.md-body > ol > li {
+  font-size: 1.08em;
+  line-height: 1.95;
+}
+
+/* 嵌套列表保持与上层相同字号，避免 em 叠乘越嵌越大 */
+.markdown-body li li,
+.md-body li li {
+  font-size: 1em;
+}
+
+.markdown-body code,
+.markdown-body pre,
+.markdown-body kbd,
+.md-body code,
+.md-body pre,
+.md-body kbd {
+  letter-spacing: 0;
+  word-spacing: 0;
 }

@@ -1,0 +1,733 @@
+/* ============================================================
+   Callout Atelier · 预览页版式
+   只服务于 /callouts/，不属于正式站点样式
+   ============================================================ */
+
+body.callout-lab {
+  background:
+    radial-gradient(ellipse 900px 520px at 50% -8%, rgba(139, 26, 74, 0.16), transparent 70%),
+    radial-gradient(ellipse 720px 520px at 88% 18%, rgba(74, 63, 107, 0.12), transparent 70%),
+    #090712;
+  color: var(--text);
+}
+
+.callout-lab a {
+  color: inherit;
+}
+
+/* ---------- 顶栏 ---------- */
+.lab-bar {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  border-bottom: 1px solid var(--border-soft);
+  background: rgba(9, 7, 18, 0.86);
+  backdrop-filter: blur(14px);
+}
+
+.lab-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 13px 0;
+}
+
+.lab-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-gothic);
+  font-size: 23px;
+  color: var(--accent-gold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.lab-brand-mark {
+  font-family: var(--font-sharp);
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.lab-divider {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.lab-crumb {
+  font-family: var(--font-sharp);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.lab-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.lab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(20, 16, 31, 0.66);
+  color: var(--text-dim);
+  font-family: var(--font-sharp);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.lab-btn:hover,
+.lab-btn:focus-visible {
+  color: var(--accent-gold);
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 18px rgba(201, 169, 110, 0.14);
+  outline: none;
+}
+
+/* ---------- 页面骨架 ---------- */
+.lab {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 56px 0 110px;
+}
+
+.lab-hero {
+  padding: 42px 0 52px;
+  text-align: center;
+}
+
+.lab-kicker {
+  display: inline-block;
+  margin-bottom: 22px;
+  font-family: var(--font-sharp);
+  font-size: 9px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  opacity: 0.85;
+}
+
+.lab-hero h1 {
+  margin: 0 auto 20px;
+  font-family: var(--font-gothic);
+  font-size: clamp(54px, 8.4vw, 108px);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: 0.01em;
+  color: transparent;
+  background-image: linear-gradient(
+    180deg,
+    #fff8e2 0%,
+    #f4dc9f 24%,
+    #d2ab62 46%,
+    #f8e7b8 62%,
+    #b98a3d 82%,
+    #6d4f21 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 0.7px rgba(255, 241, 208, 0.28);
+  filter:
+    drop-shadow(0 1px 0 rgba(0, 0, 0, 0.95))
+    drop-shadow(0 8px 24px rgba(0, 0, 0, 0.5));
+}
+
+.lab-hero h1 em {
+  font-style: normal;
+  color: transparent;
+}
+
+.lab-lede {
+  max-width: 720px;
+  margin: 0 auto;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--text-dim);
+}
+
+.lab-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 26px;
+  font-family: var(--font-sharp);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.lab-meta span + span::before {
+  content: '·';
+  margin-right: 18px;
+  color: var(--border);
+}
+
+.lab-badge {
+  padding: 5px 11px;
+  border: 1px solid var(--border-gold, rgba(201, 169, 110, 0.28));
+  border-radius: 999px;
+  color: var(--accent-gold);
+  font-size: 8px;
+  letter-spacing: 0.24em;
+}
+
+/* ---------- 锚点导航 ---------- */
+.lab-jump {
+  position: sticky;
+  top: 61px;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+  margin: 0 0 10px;
+  padding: 14px 4px;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+  background: rgba(9, 7, 18, 0.78);
+  backdrop-filter: blur(12px);
+}
+
+.lab-jump a {
+  font-family: var(--font-sharp);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+.lab-jump a:hover,
+.lab-jump a:focus-visible {
+  color: var(--accent-gold);
+  outline: none;
+}
+
+/* ---------- 章节 ---------- */
+.lab-section {
+  margin-top: 92px;
+  scroll-margin-top: 130px;
+}
+
+.lab-section-head {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 34px;
+}
+
+.lab-section-num {
+  font-family: var(--font-gothic);
+  font-size: 28px;
+  line-height: 1;
+  color: var(--accent-gold);
+  opacity: 0.75;
+}
+
+.lab-section-head h2 {
+  margin: 0;
+  font-family: var(--font-gothic);
+  font-size: clamp(32px, 4.2vw, 44px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.lab-section-head p {
+  max-width: 680px;
+  margin: 8px 0 0;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+
+/* ---------- 全套类型网格 ---------- */
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
+  align-items: start;
+}
+
+.lab-card {
+  min-width: 0;
+}
+
+.lab-card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 2px 9px;
+}
+
+.lab-card-index {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--accent-gold);
+  opacity: 0.7;
+}
+
+.lab-card-name {
+  font-family: var(--font-sharp);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.lab-card-note {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  font-style: italic;
+  text-align: right;
+  color: var(--text-faint);
+  opacity: 0.8;
+}
+
+.lab-grid .nc-callout {
+  margin: 0;
+}
+
+/* ---------- Anatomy ---------- */
+.lab-anatomy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(250px, 0.7fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.lab-anatomy-stage {
+  position: relative;
+  padding: 26px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background:
+    linear-gradient(160deg, rgba(26, 21, 44, 0.5), rgba(9, 7, 18, 0.72));
+}
+
+.lab-anatomy-stage::before {
+  content: 'Specimen';
+  position: absolute;
+  top: 11px;
+  right: 14px;
+  font-family: var(--font-sharp);
+  font-size: 8px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  opacity: 0.7;
+}
+
+.lab-anatomy-stage .nc-callout {
+  margin: 14px 0 0;
+}
+
+.lab-anatomy-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lab-anatomy-list li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 3px 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.lab-anatomy-list li:first-child {
+  padding-top: 0;
+}
+
+.lab-anatomy-list .lab-anatomy-num {
+  grid-row: 1 / span 2;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--accent-gold);
+  opacity: 0.7;
+  padding-top: 3px;
+}
+
+.lab-anatomy-list strong {
+  font-family: var(--font-sharp);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.lab-anatomy-list p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+
+/* ---------- 变体 & 状态 ---------- */
+.lab-state-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+  align-items: start;
+}
+
+.lab-state-grid + .lab-state-grid {
+  margin-top: 30px;
+}
+
+.lab-state-label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 9px;
+  font-family: var(--font-sharp);
+  font-size: 8.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.lab-state-label::before {
+  content: '◆';
+  font-size: 6px;
+  color: var(--accent-gold);
+  opacity: 0.7;
+}
+
+.lab-state .nc-callout,
+.lab-state-grid .nc-callout {
+  margin: 0;
+}
+
+/* ---------- 主题对照 ---------- */
+.lab-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.lab-theme-panel {
+  padding: 24px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: rgba(10, 8, 18, 0.64);
+}
+
+.lab-theme-name {
+  display: block;
+  margin-bottom: 16px;
+  font-family: var(--font-sharp);
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.lab-theme-panel .nc-callout {
+  margin: 0 0 14px;
+}
+
+.lab-theme-panel .nc-callout:last-child {
+  margin-bottom: 0;
+}
+
+.lab-bloodmoon {
+  --text: #f0e0e0;
+  --text-soft: #f7e9e9;
+  --text-dim: #e0c2c2;
+  --text-faint: #b98d8d;
+  --bg-panel: #2a1212;
+  --accent: #c42a2a;
+  --accent-bright: #e03a3a;
+  --accent-gold: #e8a040;
+  --border: rgba(140, 60, 60, 0.42);
+  --border-soft: rgba(140, 60, 60, 0.2);
+  background:
+    radial-gradient(ellipse 520px 300px at 50% 0%, rgba(196, 42, 42, 0.15), transparent 70%),
+    rgba(26, 10, 10, 0.72);
+}
+
+.lab-bloodmoon .nc-callout {
+  --nc-ink: #140807;
+}
+
+.lab-bloodmoon .nc--tip { --nc-accent: #e8a040; --nc-glow: rgba(232, 160, 64, 0.22); }
+.lab-bloodmoon .nc--question { --nc-accent: #e0a85a; }
+.lab-bloodmoon .nc--warning { --nc-accent: #e89a50; --nc-glow: rgba(232, 154, 80, 0.24); }
+.lab-bloodmoon .nc--danger { --nc-accent: #d04a4a; }
+
+/* ---------- 用法 ---------- */
+.lab-usage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/* 防止表格的 min-content 宽度把 grid 列和整页撑开 */
+.lab-usage > * {
+  min-width: 0;
+}
+
+.lab-code {
+  margin: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  background: rgba(8, 5, 18, 0.78);
+  color: var(--text-dim);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.75;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.lab-code .tok-kw { color: #c48bc4; }
+.lab-code .tok-str { color: #9ec48b; }
+.lab-code .tok-fn { color: #8bb8c4; }
+.lab-code .tok-cm { color: var(--text-faint); font-style: italic; }
+
+.lab-code-caption {
+  margin: 0 0 8px;
+  font-family: var(--font-sharp);
+  font-size: 8.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.lab-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.lab-table-wrap {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.lab-table th {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-sharp);
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--accent-gold);
+}
+
+.lab-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-dim);
+  vertical-align: top;
+}
+
+.lab-table td:first-child {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.lab-table td:nth-child(2) {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-faint);
+}
+
+.lab-usage-note {
+  margin: 0 0 18px;
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--text-dim);
+}
+
+/* ---------- 页脚 ---------- */
+.lab-footer {
+  margin-top: 100px;
+  padding-top: 34px;
+  border-top: 1px solid var(--border-soft);
+  text-align: center;
+}
+
+.lab-footer-sigil {
+  font-size: 17px;
+  color: var(--accent-gold);
+}
+
+.lab-footer p {
+  margin: 8px 0 16px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-style: italic;
+  color: var(--text-faint);
+}
+
+.lab-footer a {
+  font-family: var(--font-sharp);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  text-decoration: none;
+}
+
+.lab-footer a:hover {
+  color: var(--text);
+}
+
+/* ---------- 紧凑密度（预览开关） ---------- */
+.lab[data-density='compact'] .nc-head {
+  gap: 10px;
+  padding: 8px 13px 8px 12px;
+}
+
+.lab[data-density='compact'] .nc-sigil {
+  width: 23px;
+  height: 23px;
+  flex-basis: 23px;
+}
+
+.lab[data-density='compact'] .nc-sigil svg {
+  width: 13px;
+  height: 13px;
+}
+
+.lab[data-density='compact'] .nc-kicker {
+  font-size: 8px;
+}
+
+.lab[data-density='compact'] .nc-title {
+  font-size: 16px;
+}
+
+.lab[data-density='compact'] .nc-body {
+  padding: 10px 15px 12px;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+/* 紧凑密度不要压扁 Anatomy / 变体里的刻意示例 */
+.lab[data-density='compact'] .lab-anatomy-stage .nc-body,
+.lab[data-density='compact'] .lab-state-grid .nc-body {
+  font-size: 15px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1020px) {
+  .lab-grid { grid-template-columns: 1fr; }
+  .lab-anatomy { grid-template-columns: 1fr; gap: 26px; }
+  .lab-state-grid { grid-template-columns: 1fr; }
+  .lab-theme-grid,
+  .lab-usage { grid-template-columns: 1fr; }
+  .lab-jump { top: 56px; }
+}
+
+@media (max-width: 700px) {
+  .lab-bar-inner {
+    flex-wrap: wrap;
+    width: calc(100% - 28px);
+    gap: 8px;
+  }
+
+  .lab-crumb,
+  .lab-divider { display: none; }
+
+  .lab-tools {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .lab-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 8px;
+  }
+
+  .lab {
+    width: calc(100% - 28px);
+    padding-top: 34px;
+  }
+
+  .lab-hero {
+    padding: 24px 0 38px;
+  }
+
+  .lab-hero h1 { font-size: clamp(46px, 15vw, 72px); }
+
+  .lab-lede { font-size: 17px; }
+
+  .lab-jump {
+    position: static;
+    top: auto;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 14px;
+    padding: 11px 2px;
+  }
+
+  .lab-jump a { white-space: nowrap; }
+
+  .lab-section { margin-top: 70px; }
+
+  .lab-section-head {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .lab-section-num { font-size: 22px; }
+
+  .lab-card-head { flex-wrap: wrap; }
+
+  .lab-card-note {
+    flex-basis: 100%;
+    text-align: left;
+    font-size: 12px;
+  }
+
+  .lab-anatomy-stage { padding: 16px; }
+
+  .lab-theme-panel { padding: 16px; }
+
+  .lab-code { font-size: 10.5px; }
+
+  .lab-table { min-width: 520px; }
+
+  .lab-table th,
+  .lab-table td { padding: 7px 6px; }
+}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#0B0817" />
-<title>Example Journal Editor</title>
+<title>Editor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Grenze:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -18,7 +18,7 @@
 
 <div class="app">
   <header class="app-bar">
-    <span class="app-mark">Example Journal</span>
+    <span class="app-mark">Editor</span>
     <span class="spacer"></span>
     <div class="save-indicator" id="saveIndicator">
       <span class="save-dot"></span>
@@ -243,11 +243,21 @@
   <div class="modal-box" style="width:min(560px,100%)">
     <div class="modal-head"><h2>提示块类型</h2><span class="grow"></span><button class="bar-btn" data-close>关闭</button></div>
     <div class="modal-body">
-      <div class="row-actions">
-        <button class="bar-btn" data-callout="note">NOTE 冷紫</button>
-        <button class="bar-btn" data-callout="tip">TIP 柔和金</button>
-        <button class="bar-btn" data-callout="warning">WARNING 明亮红</button>
-        <button class="bar-btn" data-callout="danger">CAUTION 血色</button>
+      <p class="hint" style="margin-bottom:10px">13 种类型与主站完整版一致；插入后会生成 <code>::: 类型 标题</code> 语法。</p>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+        <button class="bar-btn" data-callout="note" title="阅读笔记">NOTE</button>
+        <button class="bar-btn" data-callout="abstract" title="三句话摘要">ABSTRACT</button>
+        <button class="bar-btn" data-callout="info" title="版本信息">INFO</button>
+        <button class="bar-btn" data-callout="todo" title="今日校订">TODO</button>
+        <button class="bar-btn" data-callout="tip" title="快捷键">TIP</button>
+        <button class="bar-btn" data-callout="success" title="构建通过">SUCCESS</button>
+        <button class="bar-btn" data-callout="question" title="为什么是 3px">QUESTION</button>
+        <button class="bar-btn" data-callout="warning" title="易错点">WARNING</button>
+        <button class="bar-btn" data-callout="failure" title="渲染失败">FAILURE</button>
+        <button class="bar-btn" data-callout="danger" title="危险操作">DANGER</button>
+        <button class="bar-btn" data-callout="bug" title="已知问题">BUG</button>
+        <button class="bar-btn" data-callout="example" title="留数定理">EXAMPLE</button>
+        <button class="bar-btn" data-callout="quote" title="夜曲">QUOTE</button>
       </div>
     </div>
   </div>
@@ -324,8 +334,6 @@
     </div>
   </div>
 </div>
-<button class="tex-ai-fab" type="button" id="btnTexAI" title="AI 公式助手">AI<span>✦</span></button>
-
 <div class="toast" id="toast"></div>
 
 <script type="module" src="/src/editor.js"></script>

@@ -1,19 +1,26 @@
+---
+import { site } from '../config/site';
+import '../styles/cursors.scss';
+---
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>404 — Example Journal</title>
+<meta name="theme-color" content="#1A0A0A">
+<title>404 — {site.name}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Grenze:ital,wght@0,100..900;1,100..900&family=Quicksand:wght@300;400;500;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css" rel="stylesheet">
 <style>
+/* ================= 页面基础样式 ================= */
+
 :root {
   --bg: #0D0B1A;
   --bg-panel: #1A1728;
   --bg-code: #12101C;
-  --bg-glass: rgba(26, 23, 40, 0.72);
+  --bg-glass: rgba(var(--panel-rgb), 0.72);
   --text: #E8E4F0;
   --text-dim: #9B94A8;
   --text-faint: #5A5470;
@@ -26,7 +33,18 @@
   --accent-purple: #4A3F6B;
   --border: rgba(74, 63, 107, 0.35);
   --border-soft: rgba(74, 63, 107, 0.15);
-  --top-bar-bg: rgba(13, 11, 26, 0.92);
+  --top-bar-bg: rgba(var(--bg-rgb), 0.92);
+
+  --bg-rgb: 13, 11, 26;
+  --panel-rgb: 26, 23, 40;
+  --surface-rgb: 20, 16, 31;
+  --wine-rgb: 139, 26, 74;
+  --shade-rgb: 7, 5, 15;
+
+  --particle-1: #4A3F6B;
+  --particle-2: #6B2D5C;
+  --particle-3: #8B1A4A;
+  --particle-4: #C9A96E;
 
   --font-gothic: 'UnifrakturMaguntia', serif;
   --font-sharp: 'Cinzel', serif;
@@ -63,6 +81,49 @@ body[data-theme="bloodmoon"] {
   --border: rgba(140, 60, 60, 0.4);
   --border-soft: rgba(140, 60, 60, 0.2);
   --top-bar-bg: rgba(26, 10, 10, 0.92);
+
+  --bg-rgb: 26, 10, 10;
+  --panel-rgb: 42, 18, 18;
+  --surface-rgb: 32, 13, 13;
+  --wine-rgb: 196, 42, 42;
+  --shade-rgb: 10, 4, 3;
+
+  --particle-1: #5A140F;
+  --particle-2: #8F2A1A;
+  --particle-3: #C0452B;
+  --particle-4: #E8A040;
+}
+
+/* 鎏金：暖棕黑底 + 金铜色粒子 */
+body[data-theme="gold"] {
+  --bg: #110C06;
+  --bg-panel: #231A0E;
+  --bg-code: #181108;
+  --bg-glass: rgba(35, 26, 14, 0.74);
+  --text: #F7EFDD;
+  --text-dim: #D9C49C;
+  --text-faint: #94794F;
+  --text-nav: #E5D3AE;
+  --text-footer-link: #C4A97A;
+  --hero-meta: #C9A96E;
+  --accent: #A76A1E;
+  --accent-bright: #D7A03C;
+  --accent-gold: #E8C987;
+  --accent-purple: #5E4524;
+  --border: rgba(201, 169, 110, 0.4);
+  --border-soft: rgba(201, 169, 110, 0.18);
+  --top-bar-bg: rgba(17, 12, 6, 0.92);
+
+  --bg-rgb: 17, 12, 6;
+  --panel-rgb: 35, 26, 14;
+  --surface-rgb: 28, 20, 11;
+  --wine-rgb: 190, 140, 56;
+  --shade-rgb: 8, 6, 3;
+
+  --particle-1: #7A5325;
+  --particle-2: #B8893F;
+  --particle-3: #DDBE7C;
+  --particle-4: #F5E3B4;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -78,7 +139,8 @@ a,
 .section-indicator,
 .side-orb,
 .side-orb *,
-.theme-toggle,
+.theme-switch,
+.theme-choice,
 #back-to-top {
   -webkit-user-select: none;
   -moz-user-select: none;
@@ -91,7 +153,9 @@ svg {
   user-select: none;
   -webkit-user-drag: none;
 }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: #0D0B1A; }
+html[data-theme="gold"] { background: #110C06; }
+html[data-theme="bloodmoon"] { background: #1A0A0A; }
 
 body {
   background: var(--bg);
@@ -116,7 +180,7 @@ body::after {
   z-index: 9998;
 }
 
-#particles-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+#particles-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.62; }
 #cursor-trail { position: fixed; inset: 0; z-index: 9997; pointer-events: none; }
 
 #scroll-progress {
@@ -279,7 +343,7 @@ body[data-theme="bloodmoon"] .orn-dot { background: #E8A040; }
     0 0 12px rgba(224, 200, 142, 0.80),
     0 0 26px rgba(201, 169, 110, 0.55),
     0 0 52px rgba(201, 169, 110, 0.30),
-    0 0 96px rgba(139, 26, 74, 0.20),
+    0 0 96px rgba(var(--wine-rgb), 0.20),
     0 1px 2px rgba(0, 0, 0, 0.9);
   animation: logo-breathe 9s ease-in-out infinite;
   transition: text-shadow 0.5s ease, color 1.2s ease;
@@ -292,7 +356,7 @@ body[data-theme="bloodmoon"] .orn-dot { background: #E8A040; }
       0 0 12px rgba(224, 200, 142, 0.80),
       0 0 26px rgba(201, 169, 110, 0.55),
       0 0 52px rgba(201, 169, 110, 0.30),
-      0 0 96px rgba(139, 26, 74, 0.20),
+      0 0 96px rgba(var(--wine-rgb), 0.20),
       0 1px 2px rgba(0, 0, 0, 0.9);
   }
   50% {
@@ -301,7 +365,7 @@ body[data-theme="bloodmoon"] .orn-dot { background: #E8A040; }
       0 0 16px rgba(224, 200, 142, 0.92),
       0 0 34px rgba(201, 169, 110, 0.68),
       0 0 68px rgba(201, 169, 110, 0.38),
-      0 0 120px rgba(139, 26, 74, 0.26),
+      0 0 120px rgba(var(--wine-rgb), 0.26),
       0 1px 2px rgba(0, 0, 0, 0.9);
   }
 }
@@ -312,7 +376,7 @@ body[data-theme="bloodmoon"] .orn-dot { background: #E8A040; }
     0 0 20px rgba(224, 200, 142, 1),
     0 0 44px rgba(201, 169, 110, 0.8),
     0 0 88px rgba(201, 169, 110, 0.5),
-    0 0 150px rgba(139, 26, 74, 0.32),
+    0 0 150px rgba(var(--wine-rgb), 0.32),
     0 1px 2px rgba(0, 0, 0, 0.9);
 }
 
@@ -357,9 +421,9 @@ body[data-theme="bloodmoon"] .logo {
   padding: 4px 0 4px 24px;
   background: linear-gradient(
     to right,
-    rgba(13, 11, 26, 0) 0%,
-    rgba(13, 11, 26, 0.85) 30%,
-    rgba(13, 11, 26, 0.95) 100%
+    rgba(var(--bg-rgb), 0) 0%,
+    rgba(var(--bg-rgb), 0.85) 30%,
+    rgba(var(--bg-rgb), 0.95) 100%
   );
   font-family: var(--font-sharp);
   font-size: 11px;
@@ -438,7 +502,7 @@ body[data-theme="bloodmoon"] .section-indicator {
     0 0 6px rgba(240, 217, 160, 0.65),
     0 0 20px rgba(224, 200, 142, 0.35),
     0 0 44px rgba(201, 169, 110, 0.18),
-    0 0 90px rgba(139, 26, 74, 0.10);
+    0 0 90px rgba(var(--wine-rgb), 0.10);
   animation: not-found-breathe 6s ease-in-out infinite;
   transition: color 1.2s ease;
 }
@@ -449,14 +513,14 @@ body[data-theme="bloodmoon"] .section-indicator {
       0 0 6px rgba(240, 217, 160, 0.65),
       0 0 20px rgba(224, 200, 142, 0.35),
       0 0 44px rgba(201, 169, 110, 0.18),
-      0 0 90px rgba(139, 26, 74, 0.10);
+      0 0 90px rgba(var(--wine-rgb), 0.10);
   }
   50% {
     text-shadow:
       0 0 8px rgba(240, 217, 160, 0.78),
       0 0 26px rgba(224, 200, 142, 0.45),
       0 0 56px rgba(201, 169, 110, 0.24),
-      0 0 116px rgba(139, 26, 74, 0.14);
+      0 0 116px rgba(var(--wine-rgb), 0.14);
   }
 }
 
@@ -516,7 +580,7 @@ body[data-theme="bloodmoon"] .not-found-code {
   text-decoration: none;
   border: 1px solid var(--border);
   border-radius: 4px;
-  background: rgba(26, 23, 40, 0.5);
+  background: rgba(var(--panel-rgb), 0.5);
   transition: all 0.5s var(--ease-soft);
   position: relative;
   overflow: hidden;
@@ -614,7 +678,7 @@ body[data-theme="bloodmoon"] .not-found-code {
   width: var(--orb-icon-size);
   height: var(--orb-icon-size);
   border-radius: 50%;
-  background: rgba(26, 23, 40, 0.92);
+  background: rgba(var(--panel-rgb), 0.92);
   border: 1px solid var(--border);
   color: var(--accent-gold);
   cursor: pointer;
@@ -687,7 +751,7 @@ body[data-theme="bloodmoon"] .not-found-code {
   height: var(--orb-btn-size);
   margin: calc(var(--orb-btn-size) / -2) 0 0 calc(var(--orb-btn-size) / -2);
   border-radius: 50%;
-  background: rgba(26, 23, 40, 0.92);
+  background: rgba(var(--panel-rgb), 0.92);
   border: 1px solid var(--border);
   color: var(--text-nav);
   cursor: pointer;
@@ -734,7 +798,7 @@ body[data-theme="bloodmoon"] .not-found-code {
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--text);
-  background: rgba(26, 23, 40, 0.95);
+  background: rgba(var(--panel-rgb), 0.95);
   border: 1px solid var(--border-soft);
   padding: 4px 10px;
   border-radius: 4px;
@@ -816,7 +880,7 @@ body[data-theme="bloodmoon"] .not-found-code {
 
 .candle-base {
   width: 24px; height: 4px;
-  background: linear-gradient(180deg, #4A3F6B 0%, #1A1728 100%);
+  background: linear-gradient(180deg, var(--accent-purple) 0%, var(--bg-panel) 100%);
   border-radius: 2px;
   margin-top: 2px;
 }
@@ -856,7 +920,7 @@ body[data-theme="bloodmoon"] .not-found-code {
   z-index: 9000;
   opacity: 0;
   transition: opacity 0.6s ease;
-  filter: drop-shadow(0 0 14px rgba(139, 26, 74, 0.5));
+  filter: drop-shadow(0 0 14px rgba(var(--wine-rgb), 0.5));
   will-change: transform;
 }
 
@@ -882,33 +946,62 @@ body[data-theme="bloodmoon"] .not-found-code {
   100% { transform: scale(1); }
 }
 
-/* ============== 血月按钮 ============== */
-.theme-toggle {
+/* ============== 主题切换 ============== */
+.theme-switch {
   position: fixed;
   right: 24px; bottom: 24px;
-  width: 46px; height: 46px;
-  border-radius: 50%;
-  background: rgba(26, 23, 40, 0.92);
-  border: 1px solid var(--border);
-  color: var(--accent-gold);
-  cursor: pointer;
+  z-index: 9001;
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  z-index: 9001;
-  transition: all 0.4s var(--ease-soft);
+  gap: 2px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(var(--panel-rgb), 0.82);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
 }
 
-.theme-toggle:hover {
-  border-color: var(--accent-gold);
-  box-shadow: 0 0 20px rgba(201, 169, 110, 0.3);
-  transform: translateY(-4px) rotate(15deg);
+.theme-choice {
+  position: relative;
+  width: 32px; height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--choice);
+  cursor: pointer;
+  font-family: var(--font-sharp);
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.46;
+  transition: opacity 0.3s, color 0.3s, background 0.3s, border-color 0.3s, transform 0.3s;
 }
 
-.theme-icon-bloodmoon { display: none; }
-body[data-theme="bloodmoon"] .theme-icon-moon { display: none; }
-body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
+.theme-choice[data-theme-choice="purple"] { --choice: #9b8bcb; }
+.theme-choice[data-theme-choice="gold"] { --choice: #e0bd75; }
+.theme-choice[data-theme-choice="bloodmoon"] { --choice: #e05a3e; }
+
+.theme-choice:hover { opacity: 0.85; transform: translateY(-1px); }
+
+.theme-choice:focus-visible {
+  opacity: 1;
+  outline: 1px solid var(--choice);
+  outline-offset: 1px;
+}
+
+.theme-choice[aria-pressed="true"] {
+  opacity: 1;
+  border-color: currentColor;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3), 0 0 10px -3px currentColor;
+}
+
+.theme-choice[aria-pressed="true"] .theme-glyph { text-shadow: 0 0 7px currentColor; }
 
 /* ============== 返回顶部 ============== */
 #back-to-top {
@@ -916,7 +1009,7 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
   left: 24px; bottom: 24px;
   width: 44px; height: 44px;
   border-radius: 50%;
-  background: rgba(26, 23, 40, 0.92);
+  background: rgba(var(--panel-rgb), 0.92);
   border: 1px solid var(--border);
   color: var(--accent-gold);
   cursor: pointer;
@@ -973,7 +1066,8 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
   .not-found-button { padding: 14px 26px; font-size: 11px; letter-spacing: 0.22em; }
   .not-found-bottom { margin-top: 64px; }
   #back-to-top { left: 12px; bottom: 12px; width: 40px; height: 40px; }
-  .theme-toggle { right: 12px; bottom: 12px; width: 40px; height: 40px; }
+  .theme-switch { right: 12px; bottom: 12px; padding: 4px; gap: 1px; }
+  .theme-choice { width: 29px; height: 29px; font-size: 12px; }
   .ghost-companion { display: none; }
   .side-orb { display: none; }
 }
@@ -999,7 +1093,67 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
 ::-webkit-scrollbar-thumb { background: var(--accent-purple); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-::selection { background: rgba(139, 26, 74, 0.5); color: var(--text); }
+::selection { background: rgba(var(--wine-rgb), 0.5); color: var(--text); }
+
+/* ============================================================
+   续改：与主站统一的雕刻金标题 + 尖拱装饰
+   ============================================================ */
+.not-found {
+  isolation: isolate;
+}
+
+.not-found::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(720px, 92vw);
+  aspect-ratio: 640 / 820;
+  transform: translate(-50%, -54%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 820'%3E%3Cg fill='none' stroke='%23c9a96e' stroke-width='1.3'%3E%3Cpath d='M96 812V330A224 300 0 0 1 320 30A224 300 0 0 1 544 330V812'/%3E%3Cpath d='M122 812V336A198 268 0 0 1 320 62A198 268 0 0 1 518 336V812'/%3E%3Cpath d='M320 62V812'/%3E%3Cpath d='M196 812V356A124 196 0 0 1 320 166A124 196 0 0 1 444 356V812'/%3E%3Cpath d='M196 470H444' opacity='.55'/%3E%3Ccircle cx='320' cy='214' r='34' opacity='.8'/%3E%3Ccircle cx='320' cy='214' r='22' opacity='.55'/%3E%3Cpath d='M320 180V248M286 214H354' opacity='.55'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0.2;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.not-found-code {
+  color: transparent;
+  background-image: linear-gradient(
+    180deg,
+    #fff8e2 0%,
+    #f4dc9f 24%,
+    #d2ab62 46%,
+    #f8e7b8 62%,
+    #b98a3d 82%,
+    #6d4f21 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 0.8px rgba(255, 241, 208, 0.28);
+  text-shadow: none;
+  animation: none;
+  filter:
+    drop-shadow(0 1px 0 rgba(0, 0, 0, 0.95))
+    drop-shadow(0 3px 2px rgba(0, 0, 0, 0.85))
+    drop-shadow(0 16px 30px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 26px rgba(201, 169, 110, 0.16));
+}
+
+@supports not (background-clip: text) {
+  .not-found-code { color: var(--accent-gold); }
+}
+
+body[data-theme="bloodmoon"] .not-found-code {
+  color: transparent;
+  background-image: linear-gradient(180deg, #fff1d9 0%, #f3c88f 26%, #cf6a3a 50%, #f8dcc0 68%, #8f2a1a 88%, #4a1008 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: none;
+  animation: none;
+}
+
+.not-found-ornament-sigil { color: var(--accent-gold); opacity: 0.88; }
+.not-found-ornament-line { background: linear-gradient(to right, transparent, rgba(201, 169, 110, 0.42), transparent); }
 </style>
 </head>
 <body>
@@ -1017,7 +1171,7 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
       <span class="orn orn-dot" style="--pos: 14%;"></span>
     </div>
     <div class="logo-wrap">
-      <a href="#" class="logo">Example Journal</a>
+      <a href="/" class="logo">{site.shortName}</a>
     </div>
     <div class="ornament-line ornament-line-right" aria-hidden="true">
       <span class="orn orn-diamond"></span>
@@ -1046,7 +1200,7 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
     也许只是被夜里的什么东西带走了。
   </p>
 
-  <a href="#" class="not-found-button">
+  <a href="/" class="not-found-button">
     <span class="not-found-button-arrow">←</span>
     Return to the light
   </a>
@@ -1063,7 +1217,7 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
 <div class="side-orb left-orb" id="leftOrb" data-side="left">
   <div class="orb-ring"></div>
 
-  <a class="orb-btn" data-label="Archive" href="#" aria-label="Archive">
+  <a class="orb-btn" data-label="Archive" href="/#archive" aria-label="Archive">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <rect x="3" y="3" width="18" height="4" rx="1"/>
       <path d="M 5 7 L 5 19 A 2 2 0 0 0 7 21 L 17 21 A 2 2 0 0 0 19 19 L 19 7"/>
@@ -1071,14 +1225,14 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
     </svg>
   </a>
 
-  <a class="orb-btn" data-label="Tags" href="#" aria-label="Tags">
+  <a class="orb-btn" data-label="Tags" href="/#tags" aria-label="Tags">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M 3 3 L 12 3 L 21 12 L 12 21 L 3 12 Z"/>
       <circle cx="8" cy="8" r="1.5"/>
     </svg>
   </a>
 
-  <a class="orb-btn" data-label="Gallery" href="#" aria-label="Gallery">
+  <a class="orb-btn" data-label="Gallery" href="/#gallery" aria-label="Gallery">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <rect x="3" y="3" width="18" height="18" rx="2"/>
       <circle cx="8.5" cy="8.5" r="1.5"/>
@@ -1086,14 +1240,14 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
     </svg>
   </a>
 
-  <a class="orb-btn" data-label="About" href="#" aria-label="About">
+  <a class="orb-btn" data-label="About" href="/#about" aria-label="About">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="8" r="4"/>
       <path d="M 4 21 C 4 17 7.5 14 12 14 C 16.5 14 20 17 20 21"/>
     </svg>
   </a>
 
-  <a class="orb-btn" data-label="RSS" href="#" aria-label="RSS">
+  <a class="orb-btn" data-label="RSS" href={site.rss} target="_blank" rel="noreferrer" aria-label="RSS">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M 4 11 A 9 9 0 0 1 13 20"/>
       <path d="M 4 4 A 16 16 0 0 1 20 20"/>
@@ -1123,7 +1277,7 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
 <div class="side-orb right-orb" id="rightOrb" data-side="right">
   <div class="orb-ring"></div>
 
-  <a class="orb-btn" data-label="Search" href="#" aria-label="Search">
+  <a class="orb-btn" data-label="Search" href="/#search" aria-label="Search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="11" cy="11" r="7"/>
       <path d="M 21 21 L 16.5 16.5"/>
@@ -1137,13 +1291,13 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
     </svg>
   </button>
 
-  <a class="orb-btn" data-label="GitHub" href="#" aria-label="GitHub">
+  <a class="orb-btn" data-label="GitHub" href={site.github} target="_blank" rel="noreferrer" aria-label="GitHub">
     <svg viewBox="0 0 24 24" fill="currentColor">
       <path d="M 12 2 C 6.48 2 2 6.48 2 12 C 2 16.42 4.87 20.17 8.84 21.5 C 9.34 21.58 9.5 21.27 9.5 21 C 9.5 20.77 9.5 20.17 9.5 19.38 C 6.73 19.96 6.14 18.23 6.14 18.23 C 5.68 17.08 5.03 16.77 5.03 16.77 C 4.12 16.15 5.1 16.17 5.1 16.17 C 6.1 16.23 6.63 17.19 6.63 17.19 C 7.52 18.72 8.97 18.28 9.5 18 C 9.6 17.34 9.85 16.9 10.13 16.63 C 7.92 16.38 5.6 15.55 5.6 11.72 C 5.6 10.6 6 9.67 6.65 8.96 C 6.55 8.69 6.18 7.65 6.75 6.27 C 6.75 6.27 7.58 6 9.5 7.34 C 10.29 7.11 11.14 7 12 7 C 12.86 7 13.71 7.11 14.5 7.34 C 16.42 6 17.25 6.27 17.25 6.27 C 17.82 7.65 17.45 8.69 17.35 8.96 C 18 9.67 18.4 10.6 18.4 11.72 C 18.4 15.56 16.08 16.38 13.86 16.62 C 14.21 16.95 14.53 17.6 14.53 18.6 C 14.53 20.03 14.51 21.18 14.51 21.5 C 14.51 21.78 14.68 22.08 15.18 21.99 C 19.16 20.66 22 16.42 22 12 C 22 6.48 17.52 2 12 2 Z"/>
     </svg>
   </a>
 
-  <a class="orb-btn" data-label="Email" href="#" aria-label="Email">
+  <a class="orb-btn" data-label="Email" href={`mailto:${site.email}`} aria-label="Email">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <rect x="3" y="5" width="18" height="14" rx="2"/>
       <path d="M 3 7 L 12 13 L 21 7"/>
@@ -1180,31 +1334,54 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
 <div class="ghost-companion" id="ghostCompanion" aria-hidden="true">
   <svg viewBox="0 0 40 50" xmlns="http://www.w3.org/2000/svg">
     <path d="M 20 5 Q 5 5 5 25 L 5 45 L 10 42 L 15 45 L 20 42 L 25 45 L 30 42 L 35 45 L 35 25 Q 35 5 20 5 Z" fill="rgba(232, 228, 240, 0.72)"/>
-    <circle cx="14" cy="22" r="2" fill="#0D0B1A"/>
-    <circle cx="26" cy="22" r="2" fill="#0D0B1A"/>
-    <ellipse cx="12" cy="28" rx="3" ry="1.5" fill="rgba(139, 26, 74, 0.35)"/>
-    <ellipse cx="28" cy="28" rx="3" ry="1.5" fill="rgba(139, 26, 74, 0.35)"/>
+    <circle cx="14" cy="22" r="2" style="fill: var(--bg)"/>
+    <circle cx="26" cy="22" r="2" style="fill: var(--bg)"/>
+    <ellipse cx="12" cy="28" rx="3" ry="1.5" style="fill: rgba(var(--wine-rgb), 0.35)"/>
+    <ellipse cx="28" cy="28" rx="3" ry="1.5" style="fill: rgba(var(--wine-rgb), 0.35)"/>
   </svg>
 </div>
 
-<button class="theme-toggle" id="themeToggle" aria-label="切换血月模式">
-  <span class="theme-icon-moon">☾</span>
-  <span class="theme-icon-bloodmoon">☽</span>
-</button>
+<div class="theme-switch" id="themeSwitch" role="group" aria-label="主题配色">
+  <button class="theme-choice" type="button" data-theme-choice="purple" aria-label="紫夜主题" aria-pressed="false" title="紫夜">
+    <span class="theme-glyph" aria-hidden="true">✦</span>
+  </button>
+  <button class="theme-choice" type="button" data-theme-choice="gold" aria-label="鎏金主题" aria-pressed="false" title="鎏金">
+    <span class="theme-glyph" aria-hidden="true">☼</span>
+  </button>
+  <button class="theme-choice" type="button" data-theme-choice="bloodmoon" aria-label="血月主题" aria-pressed="true" title="血月">
+    <span class="theme-glyph" aria-hidden="true">☽</span>
+  </button>
+</div>
 
 <button id="back-to-top" aria-label="Back to top">▲</button>
 
 <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script is:inline>
+/* ================= 404 页面交互 ================= */
+
 /* 粒子背景 */
 (function initParticles() {
   const canvas = document.getElementById('particles-canvas');
   if (!canvas || !window.THREE) return;
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cores = navigator.hardwareConcurrency || 2;
-  const PARTICLE_COUNT = cores < 4 ? 1200 : 3500;
+  const isNarrow = window.innerWidth < 720;
+  // 参考 NarCard3：深空里更密的小尘埃，近处大、远处小。
+  const PARTICLE_COUNT = isNarrow ? 900 : (cores < 4 ? 1600 : 2600);
+
+  // 按视锥分布：每个粒子在自身深度上铺满该深度的可视范围，
+  // 避免近处粒子跑出屏幕、远处粒子挤向中心（中间密、两边空）。
+  const CAMERA_Z = 30;
+  const FOV = 70;
+  const TAN_HALF_FOV = Math.tan((FOV * Math.PI) / 360);
+  const DEPTH_NEAR = 10;
+  const DEPTH_FAR = 50;
+  const OVERSCAN = 1.12; // 超出视口 12%，保证四边始终有粒子
+
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.1, 1000);
-  camera.position.z = 30;
+  const camera = new THREE.PerspectiveCamera(FOV, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.z = CAMERA_Z;
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
@@ -1213,20 +1390,72 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
   const colors = new Float32Array(PARTICLE_COUNT * 3);
   const sizes = new Float32Array(PARTICLE_COUNT);
   const speeds = new Float32Array(PARTICLE_COUNT);
-  const palette = [
-    new THREE.Color('#4A3F6B'),
-    new THREE.Color('#6B2D5C'),
-    new THREE.Color('#8B1A4A'),
-    new THREE.Color('#C9A96E'),
-  ];
+  const ndcX = new Float32Array(PARTICLE_COUNT);
+  const worldY = new Float32Array(PARTICLE_COUNT);
+  const depths = new Float32Array(PARTICLE_COUNT);
+  const swayPhase = new Float32Array(PARTICLE_COUNT);
+  const swayRate = new Float32Array(PARTICLE_COUNT);
+  const paletteSlot = new Uint8Array(PARTICLE_COUNT);
+  const startColors = new Float32Array(PARTICLE_COUNT * 3);
+  const targetColors = new Float32Array(PARTICLE_COUNT * 3);
+
+  // 颜色从 CSS 变量读取：切换主题时只改 CSS，粒子自动换色。
+  const PALETTE_KEYS = ['--particle-1', '--particle-2', '--particle-3', '--particle-4'];
+  function readPalette() {
+    const cs = getComputedStyle(document.body);
+    return PALETTE_KEYS.map((key) => {
+      const value = cs.getPropertyValue(key).trim();
+      return new THREE.Color(value || '#8b7ab8');
+    });
+  }
+  let palette = readPalette();
+
+  let tintStart = -1;
+  const TINT_MS = 900;
+
+  function tintParticles() {
+    palette = readPalette();
+    startColors.set(colors);
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const color = palette[paletteSlot[i]];
+      targetColors[i * 3] = color.r;
+      targetColors[i * 3 + 1] = color.g;
+      targetColors[i * 3 + 2] = color.b;
+    }
+    tintStart = performance.now();
+  }
+
+  // 计算粒子场景在指定深度的半高。
+  function halfHeightAt(d) { return TAN_HALF_FOV * d; }
+  // 读取当前视口宽高比。
+  function aspectNow() { return window.innerWidth / window.innerHeight; }
+
+  // 根据窗口尺寸重新计算粒子场景的相机和元素布局。
+  function layout() {
+    const aspect = aspectNow();
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const hh = halfHeightAt(depths[i]);
+      positions[i * 3] = ndcX[i] * hh * aspect;
+      positions[i * 3 + 1] = worldY[i];
+      positions[i * 3 + 2] = CAMERA_Z - depths[i];
+    }
+    geometry.attributes.position.needsUpdate = true;
+  }
+
   for (let i = 0; i < PARTICLE_COUNT; i++) {
-    positions[i * 3] = (Math.random() - 0.5) * 80;
-    positions[i * 3 + 1] = (Math.random() - 0.5) * 60;
-    positions[i * 3 + 2] = (Math.random() - 0.5) * 40;
-    const color = palette[Math.floor(Math.random() * palette.length)];
+    const d = DEPTH_NEAR + Math.random() * (DEPTH_FAR - DEPTH_NEAR);
+    depths[i] = d;
+    ndcX[i] = (Math.random() * 2 - 1) * OVERSCAN;
+    worldY[i] = (Math.random() * 2 - 1) * halfHeightAt(d) * OVERSCAN;
+    paletteSlot[i] = Math.floor(Math.random() * PALETTE_KEYS.length);
+    const color = palette[paletteSlot[i]];
     colors[i * 3] = color.r; colors[i * 3 + 1] = color.g; colors[i * 3 + 2] = color.b;
-    sizes[i] = Math.random() * 1.4 + 0.3;
-    speeds[i] = Math.random() * 0.008 + 0.003;
+    // NarCard3 的尺寸区间：大多数是小尘埃，少量近处亮点。
+    sizes[i] = 0.3 + Math.random() * 1.3;
+    // 世界坐标速度恒定，靠近镜头的粒子因此显得更快，形成纵深视差。
+    speeds[i] = 0.18 + Math.random() * 0.55;
+    swayPhase[i] = Math.random() * Math.PI * 2;
+    swayRate[i] = 0.1 + Math.random() * 0.14;
   }
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
@@ -1249,36 +1478,75 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
       void main() {
         float d = distance(gl_PointCoord, vec2(0.5));
         if (d > 0.5) discard;
-        float alpha = (1.0 - d * 2.0) * 0.55;
+        float alpha = pow(1.0 - d * 2.0, 1.5) * 0.55;
         gl_FragColor = vec4(vColor, alpha);
       }
     `
   });
   const points = new THREE.Points(geometry, material);
   scene.add(points);
-  let running = true, time = 0;
-  function animate() {
+
+  let running = true;
+  let last = performance.now();
+  let elapsed = 0;
+  // 横向只留极轻微的漂移（约 ±0.0035 NDC），避免整片星尘左右摇。
+  const SWAY_NDC = 0.0035;
+
+  function animate(now) {
     if (!running) return;
     requestAnimationFrame(animate);
-    time += 0.001;
-    const pos = geometry.attributes.position.array;
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      pos[i * 3 + 1] += speeds[i];
-      pos[i * 3] += Math.sin(time + i) * 0.002;
-      if (pos[i * 3 + 1] > 30) {
-        pos[i * 3 + 1] = -30;
-        pos[i * 3] = (Math.random() - 0.5) * 80;
+    const stamp = typeof now === 'number' ? now : performance.now();
+    let dt = (stamp - last) / 1000;
+    last = stamp;
+    if (!(dt > 0)) dt = 0;
+    dt = Math.min(dt, 0.05);
+
+    if (tintStart >= 0) {
+      const progress = Math.min(1, (stamp - tintStart) / TINT_MS);
+      const eased = progress * progress * (3 - 2 * progress);
+      for (let i = 0; i < colors.length; i++) {
+        colors[i] = startColors[i] + (targetColors[i] - startColors[i]) * eased;
       }
+      geometry.attributes.color.needsUpdate = true;
+      if (progress >= 1) tintStart = -1;
     }
-    geometry.attributes.position.needsUpdate = true;
-    points.rotation.y = time * 0.15;
-    points.rotation.x = Math.sin(time * 0.3) * 0.05;
+
+    if (!reduceMotion) {
+      elapsed += dt;
+      const aspect = aspectNow();
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        const hh = halfHeightAt(depths[i]);
+
+        worldY[i] += speeds[i] * dt;
+
+        // 越界后从底部回卷，并换一列，避免长期集中在同一区域。
+        if (worldY[i] > hh * OVERSCAN) {
+          worldY[i] = -hh * OVERSCAN;
+          ndcX[i] = (Math.random() * 2 - 1) * OVERSCAN;
+          swayPhase[i] = Math.random() * Math.PI * 2;
+        }
+
+        const sway = Math.sin(elapsed * swayRate[i] + swayPhase[i]) * SWAY_NDC;
+        positions[i * 3] = (ndcX[i] + sway) * hh * aspect;
+        positions[i * 3 + 1] = worldY[i];
+        positions[i * 3 + 2] = CAMERA_Z - depths[i];
+      }
+      geometry.attributes.position.needsUpdate = true;
+    }
     renderer.render(scene, camera);
   }
-  animate();
+
+  layout();
+  requestAnimationFrame(animate);
+  window.addEventListener('nocturne:themechange', tintParticles);
   document.addEventListener('visibilitychange', () => {
-    running = !document.hidden;
-    if (running) animate();
+    if (document.hidden) {
+      running = false;
+    } else if (!running) {
+      running = true;
+      last = performance.now();
+      requestAnimationFrame(animate);
+    }
   });
   let resizeTimer;
   window.addEventListener('resize', () => {
@@ -1288,16 +1556,20 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      layout();
     }, 150);
   });
 })();
 
 /* 鼠标粒子轨迹 */
+/* ================= 鼠标轨迹 ================= */
+
 (function initCursorTrail() {
   const canvas = document.getElementById('cursor-trail');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   let w, h, dpr;
+  // 将绘制画布尺寸同步到当前视口。
   function resize() {
     dpr = Math.min(window.devicePixelRatio, 2);
     w = window.innerWidth; h = window.innerHeight;
@@ -1329,6 +1601,7 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
   const MAX = 90;
   let mouseX = 0, mouseY = 0, lastX = 0, lastY = 0, trailX = 0, trailY = 0;
   let hasMoved = false, isInside = true;
+  // 在指针位置生成一枚轨迹粒子。
   function spawn(x, y, speed) {
     if (particles.length >= MAX) return;
     const idx = Math.floor(Math.random() * palette.length);
@@ -1343,6 +1616,7 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
       size, initialSize: size, life, maxLife: life, sprite: sprites[idx],
     });
   }
+  // 根据指针移动更新轨迹粒子的生成状态。
   function handleMove(x, y) {
     const dx = x - lastX, dy = y - lastY;
     const dist = Math.sqrt(dx * dx + dy * dy);
@@ -1366,6 +1640,7 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced) return;
   let running = true, frame = 0;
+  // 驱动当前视觉效果的下一帧。
   function animate() {
     if (!running) return;
     requestAnimationFrame(animate);
@@ -1407,6 +1682,8 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
 })();
 
 /* 右上角板块指示 */
+/* ================= 区块指示器 ================= */
+
 (function initSectionIndicator() {
   const indicator = document.getElementById('sectionIndicator');
   if (!indicator) return;
@@ -1414,6 +1691,7 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
   const threshold = 200;
   let ticking = false;
 
+  // 更新页面滚动相关的视觉指示。
   function update() {
     indicator.classList.toggle('visible', window.scrollY > threshold);
     ticking = false;
@@ -1429,32 +1707,63 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
   update();
 })();
 
-/* 404 主题 —— 默认使用血月 */
-(function init404Theme() {
-  const btn = document.getElementById('themeToggle');
-  const sessionKey = 'example-journal-404-theme';
+/* 404 主题 —— 未保存过主题时仍默认血月 */
+/* ================= 404 页面主题 ================= */
 
-  // 第一次进入 404，或用户在本 session 没主动切过，则默认血月
-  const saved = sessionStorage.getItem(sessionKey);
-  if (saved !== 'default') {
-    document.body.setAttribute('data-theme', 'bloodmoon');
+(function init404Theme() {
+  const KEY = 'nocturne-theme';
+  const ORDER = ['purple', 'gold', 'bloodmoon'];
+  const META_COLOR = { purple: '#0D0B1A', gold: '#110C06', bloodmoon: '#1A0A0A' };
+  const NAME = { purple: '紫夜', gold: '鎏金', bloodmoon: '血月' };
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const buttons = [...document.querySelectorAll('[data-theme-choice]')];
+  let current = 'bloodmoon';
+
+  const normalize = (value) => (ORDER.includes(value) ? value : 'bloodmoon');
+
+  function paint(theme) {
+    current = theme;
+    if (theme === 'purple') {
+      document.body.removeAttribute('data-theme');
+      root.removeAttribute('data-theme');
+    } else {
+      document.body.setAttribute('data-theme', theme);
+      root.setAttribute('data-theme', theme);
+    }
+    if (meta) meta.setAttribute('content', META_COLOR[theme]);
+    buttons.forEach((button) => {
+      const on = button.dataset.themeChoice === theme;
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+      button.title = NAME[button.dataset.themeChoice] + (on ? '（当前）' : '');
+    });
+    window.dispatchEvent(new CustomEvent('nocturne:themechange', { detail: { theme } }));
   }
 
-  if (!btn) return;
-
-  btn.addEventListener('click', () => {
-    const isBloodmoon = document.body.getAttribute('data-theme') === 'bloodmoon';
-    if (isBloodmoon) {
-      document.body.removeAttribute('data-theme');
-      sessionStorage.setItem(sessionKey, 'default');
-    } else {
-      document.body.setAttribute('data-theme', 'bloodmoon');
-      sessionStorage.setItem(sessionKey, 'bloodmoon');
+  function setTheme(theme, persist) {
+    paint(normalize(theme));
+    if (persist) {
+      try { localStorage.setItem(KEY, current); } catch (err) { /* 忽略隐私模式写入失败 */ }
     }
+  }
+
+  window.__nocturneSetTheme = setTheme;
+  window.__nocturneCycleTheme = function () {
+    const next = ORDER[(ORDER.indexOf(current) + 1) % ORDER.length];
+    setTheme(next, true);
+  };
+
+  let saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (err) { /* 忽略 */ }
+  paint(saved ? normalize(saved) : 'bloodmoon');
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => setTheme(button.dataset.themeChoice, true));
   });
 })();
 
 /* 侧边轨道 */
+/* ================= 侧边导航 ================= */
+
 (function initSideOrbs() {
   const radius = window.innerWidth <= 1024 ? 78 : 90;
   const stepDelay = 50;
@@ -1484,7 +1793,9 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
         e.stopPropagation();
         const label = btn.dataset.label;
         if (label === 'Top') window.scrollTo({ top: 0, behavior: 'smooth' });
-        else if (label === 'Theme') document.getElementById('themeToggle')?.click();
+        else if (label === 'Theme') {
+          if (typeof window.__nocturneCycleTheme === 'function') window.__nocturneCycleTheme();
+        }
         orb.classList.remove('active');
       });
     });
@@ -1502,12 +1813,15 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
 })();
 
 /* 蜡烛 */
+/* ================= 阅读进度蜡烛 ================= */
+
 (function initReadingCandle() {
   const candle = document.getElementById('readingCandle');
   const wax = document.getElementById('candleWax');
   if (!candle || !wax) return;
   const MAX_HEIGHT = 140;
   let ticking = false;
+  // 更新当前模块的视觉状态。
   function update() {
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -1524,6 +1838,8 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
 })();
 
 /* 幽灵 */
+/* ================= 幽灵跟随 ================= */
+
 (function initGhostCompanion() {
   const ghost = document.getElementById('ghostCompanion');
   if (!ghost) return;
@@ -1547,6 +1863,7 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
     ghost.classList.add('startled');
     setTimeout(() => ghost.classList.remove('startled'), 400);
   });
+  // 驱动当前视觉效果的下一帧。
   function animate() {
     ghostX += (mouseX - ghostX) * 0.06;
     ghostY += (mouseY - ghostY) * 0.06;
@@ -1557,9 +1874,12 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
 })();
 
 /* 滚动进度条 */
+/* ================= 滚动进度 ================= */
+
 (function initScrollProgress() {
   const bar = document.getElementById('scroll-progress');
   let ticking = false;
+  // 更新当前模块的视觉状态。
   function update() {
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -1573,6 +1893,8 @@ body[data-theme="bloodmoon"] .theme-icon-bloodmoon { display: inline; }
 })();
 
 /* 返回顶部 */
+/* ================= 返回顶部 ================= */
+
 (function initBackToTop() {
   const btn = document.getElementById('back-to-top');
   let ticking = false;

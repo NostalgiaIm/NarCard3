@@ -188,19 +188,45 @@ function renderList(items,start,indent){
   html+=ordered?'</ol>':'</ul>';return {html:html,next:i};
 }
 let fenceSeq=0;
+const NC_ICONS={
+  note:'<path d="M6 3.5h8.4L18 7.1v13.4H6z"/><path d="M14.4 3.5v3.6H18"/><path d="M9 11.2h6M9 14.4h5M9 17.6h3.6"/>',
+  abstract:'<path d="M5 5.2h14M5 9.2h14M5 13.2h9.5M5 17.2h7"/>',
+  info:'<circle cx="12" cy="12" r="8.4"/><path d="M12 10.6V17"/><circle cx="12" cy="7.6" r=".85" fill="currentColor" stroke="none"/>',
+  todo:'<rect x="4.2" y="4.6" width="15.6" height="15" rx="2.4"/><path d="M8 12.2l2.4 2.4L16 8.8"/>',
+  tip:'<path d="M12 3.2c3.1 3.4 5.1 6 5.1 8.7a5.1 5.1 0 0 1-10.2 0c0-2.7 2-5.3 5.1-8.7Z"/><path d="M12 8.6c1.4 1.6 2.1 2.7 2.1 3.8a2.1 2.1 0 1 1-4.2 0c0-1.1.7-2.2 2.1-3.8Z"/>',
+  success:'<circle cx="12" cy="12" r="8.4"/><path d="M8 12.2l2.6 2.6L16.4 9"/>',
+  question:'<circle cx="12" cy="12" r="8.4"/><path d="M9.6 9.4a2.55 2.55 0 1 1 3.5 2.35c-.85.38-1.1 1-1.1 2.05"/><circle cx="12" cy="17" r=".85" fill="currentColor" stroke="none"/>',
+  warning:'<path d="M12 3.6L21 19.4H3Z"/><path d="M12 9.2v4.4"/><circle cx="12" cy="16.4" r=".85" fill="currentColor" stroke="none"/>',
+  failure:'<circle cx="12" cy="12" r="8.4"/><path d="M8.7 8.7l6.6 6.6M15.3 8.7l-6.6 6.6"/>',
+  danger:'<path d="M12 3.6L21 19.4H3Z"/><path d="M8.7 16.2c0-3.3 6.6-3.3 6.6 0"/><circle cx="9.6" cy="14" r=".8" fill="currentColor" stroke="none"/><circle cx="14.4" cy="14" r=".8" fill="currentColor" stroke="none"/>',
+  bug:'<path d="M8.2 8.4a3.8 3.8 0 0 1 7.6 0v4.8a3.8 3.8 0 0 1-7.6 0Z"/><path d="M6.2 10.8h2M15.8 10.8h2M7.2 6.2l1.8 1.8M16.8 6.2l-1.8 1.8M7.2 17.4l1.8-1.8M16.8 17.4l-1.8-1.8M12 4.6v13.2"/>',
+  example:'<path d="M9.2 3.6h5.6M10.2 3.6v6.2L5.9 18a2 2 0 0 0 1.8 3h8.6a2 2 0 0 0 1.8-3L13.8 9.8V3.6"/><path d="M8.1 14.2h7.8"/>',
+  quote:'<path d="M7.4 7.4h4.1v4.1c0 2.6-1.6 4.1-4.1 4.7"/><path d="M14.1 7.4h4.1v4.1c0 2.6-1.6 4.1-4.1 4.7"/>'
+};
+const NC_LABELS={note:'Note',abstract:'Abstract',info:'Info',todo:'Todo',tip:'Tip',success:'Success',question:'Question',warning:'Warning',failure:'Failure',danger:'Danger',bug:'Bug',example:'Example',quote:'Quote'};
+const NC_ALIASES={summary:'abstract',tldr:'abstract',hint:'tip',important:'tip',caution:'warning',attention:'warning',warn:'warning',fail:'failure',missing:'failure',error:'danger',cite:'quote',check:'success',done:'success',help:'question',faq:'question'};
+function ncCallout(kind,title,inner){
+  let raw=String(kind||'').toLowerCase();
+  let key=NC_ALIASES[raw]||raw;
+  if(!NC_ICONS[key]) key='note';
+  const label=NC_LABELS[key];
+  let custom=String(title||'').trim();
+  if(custom && (custom.toLowerCase()===label.toLowerCase() || (key==='danger'&&custom.toLowerCase()==='caution'))) custom='';
+  return '<div class="nc-callout nc--'+key+'"><div class="nc-head"><span class="nc-sigil" aria-hidden="true"><svg viewBox="0 0 24 24">'+NC_ICONS[key]+'</svg></span><span class="nc-head-text"><span class="nc-kicker">'+label+'</span>'+(custom?'<span class="nc-title">'+esc(custom)+'</span>':'')+'</span></div><div class="nc-body">'+inner+'</div></div>';
+}
 function renderHTML(blocks,headingSeen){
   headingSeen=headingSeen||{};let html='';
   blocks.forEach(function(b){
     switch(b.type){
       case 'heading':{const base=slugify(b.text);headingSeen[base]=(headingSeen[base]||0)+1;const id=headingSeen[base]>1?base+'-'+headingSeen[base]:base;html+='<h'+b.level+' id="'+id+'">'+inline(b.text)+'</h'+b.level+'>';break;}
       case 'para':html+='<p>'+inline(b.text)+'</p>';break;
-      case 'code':{const idx=fenceSeq++;html+='<div class="code-block" data-lang="'+esc(b.lang)+'" data-fence="'+idx+'"><div class="code-head"><button class="code-lang" type="button" data-fence="'+idx+'">'+esc(b.lang||'text')+'<span class="caret">▾</span></button><button class="code-copy" type="button">复制</button></div><pre><code data-raw="'+esc(b.code)+'">'+highlight(b.code,b.lang)+'</code></pre></div>';break;}
+      case 'code':{const idx=fenceSeq++;html+='<div class="code-block" data-lang="'+esc(b.lang)+'" data-fence="'+idx+'"><div class="code-head"><button class="code-lang" type="button" data-fence="'+idx+'">'+esc(b.lang||'text')+'<span class="caret">▾</span></button><button class="code-copy" type="button"><svg class="code-copy-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span class="code-copy-label">复制</span></button></div><pre><code data-raw="'+esc(b.code)+'">'+highlight(b.code,b.lang)+'</code></pre></div>';break;}
       case 'quote':html+='<blockquote>'+renderHTML(b.blocks,headingSeen)+'</blockquote>';break;
       case 'list':{if(!b.items.length)break;html+=renderList(b.items,0,b.items[0].indent).html;break;}
       case 'table':{html+='<table><thead><tr>';b.head.forEach(function(h,k){const a=b.align[k];html+='<th'+(a?' style="text-align:'+a+'"':'')+'>'+inline(h)+'</th>';});html+='</tr></thead><tbody>';b.rows.forEach(function(r){html+='<tr>';b.head.forEach(function(_,k){const a=b.align[k];html+='<td'+(a?' style="text-align:'+a+'"':'')+'>'+inline(r[k]||'')+'</td>';});html+='</tr>';});html+='</tbody></table>';break;}
       case 'hr':html+='<hr />';break;
       case 'math':html+=texHtml(b.tex,b.display!==false);break;
-      case 'callout':{const cls='callout callout-'+(b.kind==='danger'?'danger':b.kind==='warn'||b.kind==='warning'?'warning':b.kind==='tip'?'tip':'note');const label=b.title||(b.kind==='danger'?'CAUTION':b.kind.toUpperCase());html+='<div class="'+cls+'"><strong class="callout-title">'+esc(label)+'</strong>'+renderHTML(b.blocks,headingSeen)+'</div>';break;}
+      case 'callout':html+=ncCallout(b.kind,b.title,renderHTML(b.blocks,headingSeen));break;
       case 'html':html+=b.raw;break;
     }
   });
@@ -212,7 +238,7 @@ function renderAstroParts(blocks){
     switch(b.type){
       case 'code':parts.push({code:true,lang:b.lang||'text',body:b.code});break;
       case 'quote':parts.push({html:'<blockquote>'+renderHTML(b.blocks)+'</blockquote>'});break;
-      case 'callout':{const cls='md-'+(b.kind==='danger'?'danger':b.kind==='warn'||b.kind==='warning'?'warn':b.kind==='tip'?'tip':'note');const label=b.title||(b.kind==='danger'?'CAUTION':b.kind.toUpperCase());parts.push({html:'<div class="md-callout '+cls+'"><strong class="md-callout-title">'+esc(label)+'</strong>'+renderHTML(b.blocks)+'</div>'});break;}
+      case 'callout':parts.push({html:ncCallout(b.kind,b.title,renderHTML(b.blocks))});break;
       case 'html':parts.push({html:b.raw});break;
       default:parts.push({html:renderHTML([b])});
     }
@@ -414,7 +440,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape'){const mm=
 /* ================= 预览区交互 ================= */
 previewEl.addEventListener('click',function(ev){
   const btn=ev.target.closest('.code-copy');
-  if(btn){const blk=btn.closest('.code-block');const codeEl=blk?blk.querySelector('code'):null;if(!codeEl)return;const text=codeEl.getAttribute('data-raw')||'';copyText(text).then(function(){btn.textContent='已复制';btn.classList.add('copied');setTimeout(function(){btn.textContent='复制';btn.classList.remove('copied');},1400);}).catch(function(){toast('复制失败',true);});return;}
+  if(btn){const blk=btn.closest('.code-block');const codeEl=blk?blk.querySelector('code'):null;if(!codeEl)return;const text=codeEl.getAttribute('data-raw')||'';const label=btn.querySelector('.code-copy-label');const setLabel=function(t){if(label)label.textContent=t;else btn.textContent=t;btn.setAttribute('aria-label',t==='复制'?'复制代码':t);};copyText(text).then(function(){setLabel('已复制');btn.classList.add('copied');setTimeout(function(){setLabel('复制');btn.classList.remove('copied');},1400);}).catch(function(){toast('复制失败',true);});return;}
   const langBtn=ev.target.closest('.code-lang');
   if(langBtn){const blk=langBtn.closest('.code-block');const idx=parseInt(blk.getAttribute('data-fence'),10);const cur=blk.getAttribute('data-lang')||'text';const next=prompt('输入新的语言标识（如 bash / python / rust）：',cur);if(next===null)return;const lang=String(next).trim();const updated=replaceFenceLang(srcEl.value,idx,lang);if(updated!==null&&updated!==srcEl.value){srcEl.value=updated;render();markDirty();toast('已切换语言：'+(lang||'text'));}}
 });
@@ -655,7 +681,7 @@ $('#langPills').addEventListener('click',function(ev){const p=ev.target.closest(
 function insertCodeBlock(){const lang=($('#langInput').value||'text').trim()||'text';const s=srcEl.selectionStart,e=srcEl.selectionEnd;const sel=srcEl.value.slice(s,e);const code=sel||'// 在这里写代码';const block='```'+lang+'\n'+code+'\n```';replaceRange(s,e,block,s+3+lang.length+1,s+3+lang.length+1+code.length);closeModal('#langModal');toast('已插入 '+lang+' 代码块');}
 $('#btnLangOk').addEventListener('click',insertCodeBlock);
 $('#langInput').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();insertCodeBlock();}});
-$$('[data-callout]').forEach(function(b){b.addEventListener('click',function(){const kind=b.getAttribute('data-callout');const titles={note:'NOTE',tip:'TIP',warning:'WARNING',danger:'CAUTION'};insertBlock('::: '+kind+' '+titles[kind]+'\n提示内容写在这里。\n:::');closeModal('#calloutModal');});});
+$$('[data-callout]').forEach(function(b){b.addEventListener('click',function(){const kind=b.getAttribute('data-callout');const titles={note:'阅读笔记',abstract:'三句话摘要',info:'版本信息',todo:'今日校订',tip:'快捷键',success:'构建通过',question:'为什么是 3px',warning:'易错点',failure:'渲染失败',danger:'危险操作',bug:'已知问题',example:'留数定理',quote:'夜曲'};insertBlock('::: '+kind+' '+titles[kind]+'\n提示内容写在这里。\n:::');closeModal('#calloutModal');});});
 
 /* 公式编辑器（精简但完整） */
 const TEX_CATS=[
@@ -798,7 +824,7 @@ $('#texDocumentCandidates').addEventListener('click',function(ev){const b=ev.tar
 $('#btnTexFavorite').addEventListener('click',addFavorite);
 $('#btnTexClearFavs').addEventListener('click',function(){if(!_mathState.favorites.length)return;if(confirm('确定清空全部收藏公式吗？')){_mathState.favorites=[];saveMathState();renderFavorites();toast('已清空收藏');}});
 $('#texFavList').addEventListener('click',function(ev){const ins=ev.target.closest('[data-fav-insert]'),del=ev.target.closest('[data-fav-delete]');if(ins){const f=_mathState.favorites[parseInt(ins.getAttribute('data-fav-insert'),10)];if(f){texInput().value=f.tex;autoResizeTexInput();updateTexLive();switchTexTab('tools');}}if(del){_mathState.favorites.splice(parseInt(del.getAttribute('data-fav-delete'),10),1);saveMathState();renderFavorites();}});
-$('#btnTexAI').addEventListener('click',function(){toast('AI 公式助手尚未连接服务；可先使用图片/文档导入并手动校对。');});
+
 $('#btnTexSettings').addEventListener('click',function(){toast('设置已自动保存：输入字号、输入区高度和输出缩放。');});
 function openMathModal(){renderTexCategories();_texOutScale=_mathState.settings.outScale||1;setTexFontSize(_mathState.settings.fontSize||18);texInput().style.height=(_mathState.settings.inputHeight||150)+'px';openModal('#mathModal');requestAnimationFrame(function(){updateTexLive();switchTexTab(_mathState.settings.tab||'tools');applyTexMode(_mathState.settings.mode||'source');setTimeout(function(){if(_mathState.settings.mode!=='visual')texInput().focus();},60);});}
 function insertTex(display){const tex=$('#texInput').value.trim();if(!tex){toast('公式为空',true);return;}if(display)insertBlock('$$\n'+tex+'\n$$');else{const s=srcEl.selectionStart,e=srcEl.selectionEnd;const text='$'+tex+'$';replaceRange(s,e,text,s+text.length);}closeModal('#mathModal');toast(display?'已插入块级公式':'已插入行内公式');}
@@ -821,25 +847,59 @@ window.addEventListener('beforeunload',function(){if(srcEl.value!==lastSaved&&sr
 
 function sampleDoc(){
   return [
-    '这是一篇用编辑器写出的示例文章。左边写 Markdown，右边实时预览你的主题效果。',
-    '','## 代码块','',
-    '代码块右上角有复制按钮，左上角的语言标签可以点击切换语言。',
-    '','```bash',
-    '# 查看目录内容','ls -a','cd ~/project',
+    '这是一篇用编辑器写出的完整示例：提示块、代码块、公式、表格与列表。它对齐主站 /callouts/ 的 13 种 nc-callout 与新版代码块。',
+    '','## 提示块 · 13 种类型','',
+    '主站完整版里的 13 种 callout 都可以在编辑器里直接写。语法是 `::: 类型 自定义标题`，默认边界发光。','',
+    '::: note 阅读笔记',
+    '真正的重量不在字号，而在**行距与留白**。给一个句子留出呼吸的位置，它才会被读第二遍。',':::',
+    '','::: abstract 三句话摘要',
+    '把长文压成三件事：**问题、路径、结论**。摘要不是节选，而是替读者先走一遍路。',':::',
+    '','::: info 版本信息',
+    '当前站点使用 `Astro 7.3.8` 构建；这套 callout 同时服务于 SPA 文章与独立 Markdown 页。',':::',
+    '','::: todo 今日校订',
+    '- [x] 统一 13 种类型的色相与明度','- [x] 做出可折叠 / 嵌套 / 极简三种状态','- [ ] 等你确认后再接进正文',':::',
+    '','::: tip 快捷键',
+    '在终端里按 `Ctrl + Alt + T` 打开终端；在 Obsidian 里按 `Ctrl + E` 切换阅读视图。',':::',
+    '','::: success 构建通过',
+    '**53 项验证全部通过。** 没有未捕获异常，正文对比度保持在 7 以上。',':::',
+    '','::: question 为什么是 3px',
+    '为什么左侧是 **3px**，而不是 4px？',
+    '','4px 会把视线拉向边框，3px 只够做一条安静的页边线。',':::',
+    '','::: warning 易错点',
+    '$\\frac{\\partial F_x}{\\partial x}$ 是 “$F_x$ 对 $x$ 求偏导”。如果 $F_x$ 里没有 $x$（比如 $F_x = -y$），那对 $x$ 求偏导就是 **0**。',':::',
+    '','::: failure 渲染失败',
+    '公式 `\\oiint` 在当前字体下没有对应字形，渲染器退回源码卡片。修好语法后刷新即可恢复。',':::',
+    '','::: danger 危险操作',
+    '**不要**在真实目录里执行 `rm -rf ./`。先 `pwd`，再 `ls`，最后才决定删什么。',':::',
+    '','::: bug 已知问题',
+    'Safari 对 `backdrop-filter` 的支持不稳定；在旧版本里，提示块会退回不透明底色，但不会影响可读性。',':::',
+    '','::: example 留数定理',
+    '下面是常被用来演示留数定理的积分：',
+    '','$$\\int_0^{2\\pi} \\frac{1}{2+\\cos\\theta}\\,d\\theta = \\frac{2\\pi}{\\sqrt{3}}$$',':::',
+    '','::: quote 夜曲',
+    '“夜曲不是为耳朵写的，是为那些在夜里还醒着的人写的。”',
+    '','— 题记，为肖邦而作',':::','',
+    '## 代码块','',
+    '语言徽章和复制按钮默认常亮，语言标签可以点击切换。','',
+    '```bash',
+    '# 查看目录内容','ls -a','cd ~/linux_practice',
     '```','',
-    '## 提示块','',
-    '::: tip TIP','在代码块语言标签里填任何语言都可以，没有限制。',':::','',
+    '```css',
+    ':root {','  --bg: #0D0B1A;','  --gold: #C9A96E;','}','```','',
     '## 行内公式','',
-    '质能方程 $E = mc^2$ 是狭义相对论的著名结论。',
-    '','## 块级公式','',
-    '$$\\int_{-\\infty}^{\\infty} e^{-x^2} dx = \\sqrt{\\pi}$$',
-    '','## 表格与列表','',
+    '质能方程 $E = mc^2$ 是狭义相对论的著名结论；配分函数常用 $Z = \\sum_i e^{-\\beta E_i}$。','',
+    '## 块级公式','',
+    '$$\\int_{-\\infty}^{\\infty} e^{-x^2} dx = \\sqrt{\\pi}$$','',
+    '## 表格','',
     '| 命令 | 作用 |','| :--- | :--- |',
-    '| `pwd` | 显示当前路径 |','| `ls` | 列出目录内容 |','',
-    '- 无序列表','- 也可以嵌套','  - 第二层','',
+    '| `pwd` | 显示当前路径 |','| `ls` | 列出目录内容 |','| `cd ~` | 回到主目录 |','',
+    '## 列表','',
+    '- 无序列表','- 也可以嵌套','  - 第二层','  - 再深一层','',
+    '1. 有序列表','2. 序号自动生成','3. 第三项','',
+    '## 引用与分隔线','',
     '> 引用一段话，用于强调。','',
     '---','',
-    '需要填写标题/封面/标签？点顶栏的「编辑文章」。'
+    '需要填写标题/封面/标签？点顶栏的「编辑文章」。完整样式对照见主站 `/callouts/`。'
   ].join('\n');
 }
 

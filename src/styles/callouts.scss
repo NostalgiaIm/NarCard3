@@ -1,0 +1,522 @@
+/* ============================================================
+   Nocturne Callout System · nc-*
+   ------------------------------------------------------------
+   Obsidian 的结构 + Nocturne 的材质：
+     左侧 3px 类型色边、极深的类型色渐变底、
+     菱形印章图标、Cinzel 小字类型名、衬线小标题、
+     可选折叠箭头、嵌套/极简/紧凑三种变体。
+   命名统一用 nc-，避免和旧版 .callout / .md-callout 冲突。
+   ============================================================ */
+
+.nc-callout {
+  --nc-accent: #c9a96e;
+  --nc-ink: #0b0817;
+  --nc-glow: rgba(201, 169, 110, 0.18);
+  --nc-border: rgba(201, 169, 110, 0.26);
+  position: relative;
+  margin: 1.6rem 0;
+  border: 1px solid var(--nc-border);
+  border-left: 3px solid var(--nc-accent);
+  border-radius: 7px;
+  background: linear-gradient(180deg, #151220 0%, var(--nc-ink) 72%);
+  box-shadow:
+    0 0 0 1px var(--nc-border),
+    0 0 24px var(--nc-glow),
+    0 0 56px var(--nc-glow),
+    0 18px 38px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  color: var(--text-soft, #f3eefb);
+  font-family: var(--font-body, 'Grenze', serif);
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .nc-callout {
+    --nc-border: color-mix(in srgb, var(--nc-accent) 42%, transparent);
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--nc-accent) 11%, var(--nc-ink)) 0%,
+        var(--nc-ink) 72%
+      );
+  }
+}
+
+/* 右上角一小段石刻角线 + 顶部一道极细高光 */
+.nc-callout::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 9px;
+  height: 9px;
+  border-top: 1px solid var(--nc-accent);
+  border-right: 1px solid var(--nc-accent);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.nc-callout::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--nc-accent), transparent);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .nc-callout:hover {
+    border-color: var(--nc-accent);
+    box-shadow:
+      0 0 0 1px var(--nc-accent),
+      0 0 26px var(--nc-glow),
+      0 0 70px var(--nc-glow),
+      0 22px 46px rgba(0, 0, 0, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+}
+
+/* ---------- 头部 ---------- */
+.nc-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 17px 11px 15px;
+  border-bottom: 1px solid var(--nc-border);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .nc-head {
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--nc-accent) 12%, transparent) 0%,
+      transparent 72%
+    );
+  }
+}
+
+/* 菱形印章：旋转 45° 的方框，图标再转回来 */
+.nc-sigil {
+  flex: 0 0 28px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--nc-accent);
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.18);
+  color: var(--nc-accent);
+  box-shadow: 0 0 14px var(--nc-glow);
+  transform: rotate(45deg);
+}
+
+.nc-sigil svg {
+  width: 15px;
+  height: 15px;
+  transform: rotate(-45deg);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nc-head-text {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 9px;
+  min-width: 0;
+}
+
+.nc-kicker {
+  font-family: var(--font-sharp, 'Cinzel', serif);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--nc-accent);
+  white-space: nowrap;
+}
+
+.nc-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text, #f5f1fb);
+}
+
+.nc-title::before {
+  content: '·';
+  margin-right: 9px;
+  color: var(--nc-accent);
+  opacity: 0.6;
+}
+
+/* 折叠箭头 */
+.nc-fold {
+  flex: 0 0 20px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  color: var(--nc-accent);
+  opacity: 0.8;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.nc-fold svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+details.nc-callout > summary.nc-head {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+details.nc-callout > summary.nc-head::-webkit-details-marker {
+  display: none;
+}
+
+details.nc-callout > summary.nc-head:hover .nc-fold {
+  opacity: 1;
+}
+
+details.nc-callout[open] > summary.nc-head .nc-fold {
+  transform: rotate(180deg);
+}
+
+details.nc-callout > summary.nc-head:focus-visible {
+  outline: 1px solid var(--nc-accent);
+  outline-offset: -1px;
+}
+
+/* ---------- 正文 ---------- */
+.nc-callout .nc-body {
+  padding: 15px 20px 17px;
+  font-size: 17px;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+  color: var(--text, #f5f1fb);
+}
+
+.nc-callout .nc-body > :first-child { margin-top: 0; }
+.nc-callout .nc-body > :last-child { margin-bottom: 0; }
+
+.nc-callout .nc-body p {
+  margin: 0 0 0.72em;
+}
+
+.nc-callout .nc-body p:last-child {
+  margin-bottom: 0;
+}
+
+.nc-callout .nc-body strong {
+  color: var(--nc-accent);
+  font-weight: 600;
+}
+
+.nc-callout .nc-body em {
+  color: var(--text, #f5f1fb);
+}
+
+.nc-callout .nc-body a {
+  color: var(--nc-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+.nc-callout .nc-body a:hover {
+  color: var(--text, #f5f1fb);
+}
+
+.nc-callout .nc-body code:not(pre code) {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.86em;
+  padding: 0.08em 0.38em;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--nc-accent);
+}
+
+.nc-callout .nc-body kbd {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.78em;
+  padding: 0.14em 0.42em;
+  border: 1px solid var(--nc-border);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.26);
+  color: var(--text, #f5f1fb);
+}
+
+.nc-callout .nc-body ul,
+.nc-callout .nc-body ol {
+  margin: 0.45em 0 0.75em;
+  padding-left: 1.2em;
+}
+
+.nc-callout .nc-body li {
+  margin: 0.32em 0;
+}
+
+.nc-callout .nc-body li::marker {
+  color: var(--nc-accent);
+}
+
+/* 沿用 .md-body 的星号列表时，让星号跟随当前提示块的颜色 */
+.nc-callout .nc-body ul li::before {
+  color: var(--nc-accent);
+}
+
+.nc-callout .nc-body blockquote {
+  margin: 0.8em 0;
+  padding: 0.1em 0 0.1em 1em;
+  border-left: 2px solid var(--nc-border);
+  color: var(--text-dim, #d8d1e8);
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: 1.12em;
+  font-style: italic;
+}
+
+.nc-callout .nc-body hr {
+  height: 1px;
+  border: 0;
+  margin: 1.2em 0;
+  background: linear-gradient(90deg, transparent, var(--nc-border), transparent);
+}
+
+.nc-callout .nc-body mark {
+  padding: 0.02em 0.28em;
+  border-radius: 2px;
+  background: rgba(201, 169, 110, 0.22);
+  background: color-mix(in srgb, var(--nc-accent) 22%, transparent);
+  color: var(--text, #f5f1fb);
+}
+
+.nc-callout .nc-body .nc-quote-source {
+  font-family: var(--font-sharp, 'Cinzel', serif);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-faint, #a89dbf);
+}
+
+/* 清单 */
+.nc-callout .nc-body .nc-tasks {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.5em 0 0.2em;
+}
+
+.nc-callout .nc-body .nc-tasks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0.4em 0;
+}
+
+/* 抵消 .md-body ul li::before 的星号 */
+.nc-callout .nc-body .nc-tasks li::before {
+  content: none;
+  display: none;
+}
+
+.nc-callout .nc-body .nc-tasks input[type='checkbox'] {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  margin-top: 0.4em;
+  appearance: none;
+  border: 1px solid var(--nc-accent);
+  border-radius: 2px;
+  background: transparent;
+  cursor: default;
+}
+
+.nc-callout .nc-body .nc-tasks input[type='checkbox']:checked {
+  background-color: var(--nc-accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.2 7.4l2.6 2.6 5-5.2' fill='none' stroke='%230b0817' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 11px 11px;
+  box-shadow: none;
+}
+
+/* 数学公式 */
+.nc-math {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+}
+
+.nc-math[data-display='1'] {
+  display: block;
+  margin: 0.55em 0;
+  padding: 0.1em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+}
+
+.nc-math .katex {
+  color: inherit;
+  font-size: 1.04em;
+}
+
+.nc-math[data-display='1'] .katex {
+  font-size: 1.16em;
+}
+
+.nc-math.is-fallback {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.86em;
+  color: var(--nc-accent);
+}
+
+/* ---------- 变体：极简页边注 ---------- */
+.nc-callout[data-variant='minimal'] {
+  border: 0;
+  border-left: 2px solid var(--nc-accent);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.nc-callout[data-variant='minimal']::before,
+.nc-callout[data-variant='minimal']::after {
+  display: none;
+}
+
+.nc-callout[data-variant='minimal'] .nc-head {
+  padding-left: 12px;
+  border-bottom-color: color-mix(in srgb, var(--nc-accent) 16%, transparent);
+  background: transparent;
+}
+
+.nc-callout[data-variant='minimal'] .nc-sigil {
+  width: 22px;
+  height: 22px;
+  flex-basis: 22px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.nc-callout[data-variant='minimal'] .nc-sigil svg {
+  width: 16px;
+  height: 16px;
+  transform: none;
+}
+
+.nc-callout[data-variant='minimal'] .nc-body {
+  padding-left: 14px;
+}
+
+/* ---------- 变体：紧凑 ---------- */
+.nc-callout[data-variant='compact'] .nc-head {
+  gap: 10px;
+  padding: 8px 13px 8px 12px;
+}
+
+.nc-callout[data-variant='compact'] .nc-sigil {
+  width: 23px;
+  height: 23px;
+  flex-basis: 23px;
+}
+
+.nc-callout[data-variant='compact'] .nc-sigil svg {
+  width: 13px;
+  height: 13px;
+}
+
+.nc-callout[data-variant='compact'] .nc-kicker {
+  font-size: 8px;
+}
+
+.nc-callout[data-variant='compact'] .nc-title {
+  font-size: 16px;
+}
+
+.nc-callout[data-variant='compact'] .nc-body {
+  padding: 10px 15px 12px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ---------- 嵌套 ---------- */
+.nc-callout .nc-body .nc-callout {
+  margin: 1em 0;
+  border-left-width: 2px;
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.nc-callout .nc-body .nc-callout .nc-head {
+  padding: 8px 12px;
+  gap: 10px;
+}
+
+.nc-callout .nc-body .nc-callout .nc-sigil {
+  width: 22px;
+  height: 22px;
+  flex-basis: 22px;
+}
+
+.nc-callout .nc-body .nc-callout .nc-body {
+  padding: 9px 13px 11px;
+  font-size: 15px;
+}
+
+/* ---------- 13 种类型色 ---------- */
+.nc--note { --nc-accent: #9382cf; --nc-glow: rgba(147, 130, 207, 0.18); }
+.nc--abstract { --nc-accent: #78b8b0; --nc-glow: rgba(120, 184, 176, 0.16); }
+.nc--info { --nc-accent: #6f9fc4; --nc-glow: rgba(111, 159, 196, 0.16); }
+.nc--todo { --nc-accent: #8c9fd6; --nc-glow: rgba(140, 159, 214, 0.16); }
+.nc--tip { --nc-accent: #d6b678; --nc-glow: rgba(214, 182, 120, 0.2); }
+.nc--success { --nc-accent: #7fae87; --nc-glow: rgba(127, 174, 135, 0.16); }
+.nc--question { --nc-accent: #c9a45a; --nc-glow: rgba(201, 164, 90, 0.18); }
+.nc--warning { --nc-accent: #d08a4a; --nc-glow: rgba(208, 138, 74, 0.2); }
+.nc--failure { --nc-accent: #c96a5a; --nc-glow: rgba(201, 106, 90, 0.18); }
+.nc--danger { --nc-accent: #b84a4a; --nc-glow: rgba(184, 74, 74, 0.22); }
+.nc--bug { --nc-accent: #b05a7a; --nc-glow: rgba(176, 90, 122, 0.18); }
+.nc--example { --nc-accent: #9b7fc0; --nc-glow: rgba(155, 127, 192, 0.18); }
+.nc--quote { --nc-accent: #a89a86; --nc-glow: rgba(168, 154, 134, 0.16); }
+
+/* 血月主题：只把金 / 橙 / 红往暖处推一点 */
+body[data-theme='bloodmoon'] .nc-callout { --nc-ink: #140807; }
+body[data-theme='gold'] .nc-callout { --nc-ink: #140e06; }
+body[data-theme='bloodmoon'] .nc--tip { --nc-accent: #e8a040; --nc-glow: rgba(232, 160, 64, 0.22); }
+body[data-theme='bloodmoon'] .nc--question { --nc-accent: #e0a85a; }
+body[data-theme='bloodmoon'] .nc--warning { --nc-accent: #e89a50; --nc-glow: rgba(232, 154, 80, 0.24); }
+body[data-theme='bloodmoon'] .nc--danger { --nc-accent: #d04a4a; }
+body[data-theme='bloodmoon'] .nc--failure { --nc-accent: #d97565; }
+
+/* ---------- 减少动态 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .nc-callout,
+  .nc-fold {
+    transition-duration: 0.01ms !important;
+  }
+}

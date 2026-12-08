@@ -1,3 +1,11 @@
+---
+import Callout from '../components/callouts/Callout.astro';
+import { calloutTypes } from '../content/callouts';
+import '../styles/callouts.scss';
+import '../styles/cursors.scss';
+
+const getCallout = (key: string) => calloutTypes.find((item) => item.key === key) ?? calloutTypes[0];
+---
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -16,9 +24,10 @@
   --bg-panel: #1A1728;
   --bg-code: #12101C;
   --bg-glass: rgba(26, 23, 40, 0.72);
-  --text: #E8E4F0;
-  --text-dim: #9B94A8;
-  --text-faint: #5A5470;
+  --text: #F5F1FB;
+  --text-soft: #F2EDFB;
+  --text-dim: #D6CFE6;
+  --text-faint: #A89DBF;
   --text-nav: #B8B2C8;
   --hero-meta: #8B7AB8;
   --accent: #8B1A4A;
@@ -27,6 +36,10 @@
   --accent-purple: #4A3F6B;
   --border: rgba(74, 63, 107, 0.35);
   --border-soft: rgba(74, 63, 107, 0.15);
+  --bg-rgb: 13, 11, 26;
+  --panel-rgb: 26, 23, 40;
+  --wine-rgb: 139, 26, 74;
+  --shade-rgb: 7, 5, 15;
 
   --font-gothic: 'UnifrakturMaguntia', serif;
   --font-sharp: 'Cinzel', serif;
@@ -36,6 +49,52 @@
   --font-mono: 'JetBrains Mono', monospace;
 
   --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html[data-theme='gold'] {
+  --bg: #110C06;
+  --bg-panel: #231A0E;
+  --bg-code: #181108;
+  --bg-glass: rgba(35, 26, 14, 0.74);
+  --text: #F7EFDD;
+  --text-soft: #F4E8CC;
+  --text-dim: #D9C49C;
+  --text-faint: #94794F;
+  --text-nav: #E5D3AE;
+  --hero-meta: #B68D4E;
+  --accent: #A76A1E;
+  --accent-bright: #D7A03C;
+  --accent-gold: #E8C987;
+  --accent-purple: #5E4524;
+  --border: rgba(201, 169, 110, 0.4);
+  --border-soft: rgba(201, 169, 110, 0.18);
+  --bg-rgb: 17, 12, 6;
+  --panel-rgb: 35, 26, 14;
+  --wine-rgb: 167, 106, 30;
+  --shade-rgb: 10, 7, 3;
+}
+
+html[data-theme='bloodmoon'] {
+  --bg: #1A0A0A;
+  --bg-panel: #2A1212;
+  --bg-code: #1A0808;
+  --bg-glass: rgba(42, 18, 18, 0.74);
+  --text: #F7EAEA;
+  --text-soft: #F3E1E1;
+  --text-dim: #D5AAAA;
+  --text-faint: #A36D6D;
+  --text-nav: #E2BEBE;
+  --hero-meta: #C97A7A;
+  --accent: #C42A2A;
+  --accent-bright: #E0523A;
+  --accent-gold: #E8A040;
+  --accent-purple: #6B2A2A;
+  --border: rgba(140, 60, 60, 0.42);
+  --border-soft: rgba(140, 60, 60, 0.2);
+  --bg-rgb: 26, 10, 10;
+  --panel-rgb: 42, 18, 18;
+  --wine-rgb: 196, 42, 42;
+  --shade-rgb: 10, 4, 3;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -71,7 +130,10 @@ svg {
 html { scroll-behavior: smooth; }
 
 body {
-  background: var(--bg);
+  background:
+    radial-gradient(circle at 18% 8%, rgba(var(--wine-rgb), 0.16), transparent 34rem),
+    radial-gradient(circle at 86% 18%, rgba(var(--panel-rgb), 0.3), transparent 38rem),
+    var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   min-height: 100vh;
@@ -79,6 +141,7 @@ body {
   -webkit-font-smoothing: antialiased;
   position: relative;
   padding: 0 24px 120px;
+  transition: background 0.8s ease, color 0.8s ease;
 }
 
 /* 噪点纹理 */
@@ -315,10 +378,15 @@ body::after {
 
 /* ---------- 代码块 ---------- */
 .markdown-body pre {
-  margin: 32px 0;
-  background: var(--bg-code);
-  border: 1px solid var(--border-soft);
-  border-radius: 6px;
+  --code-accent: var(--accent-gold);
+  margin: 36px 0;
+  padding-top: 50px;
+  background:
+    linear-gradient(180deg, rgba(var(--panel-rgb), 0.94) 0 40px, transparent 40px),
+    linear-gradient(145deg, rgba(var(--shade-rgb), 0.96), var(--bg-code));
+  border: 1px solid color-mix(in srgb, var(--code-accent) 38%, transparent);
+  border-radius: 8px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32), 0 0 26px color-mix(in srgb, var(--code-accent) 10%, transparent);
   overflow: hidden;
   position: relative;
   font-size: 14px;
@@ -326,27 +394,85 @@ body::after {
 
 .markdown-body pre[data-language]::before {
   content: attr(data-language);
-  display: block;
-  padding: 8px 16px;
-  background: rgba(26, 23, 40, 0.85);
-  border-bottom: 1px solid var(--border-soft);
+  position: absolute;
+  top: 11px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 11px 0 24px;
+  border: 1px solid color-mix(in srgb, var(--code-accent) 48%, transparent);
+  border-radius: 999px;
+  background: rgba(var(--shade-rgb), 0.82);
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.2em;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--text-faint);
+  color: var(--code-accent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--code-accent) 15%, transparent);
+}
+
+.markdown-body pre[data-language]::after {
+  content: '';
+  position: absolute;
+  top: 21px;
+  left: 23px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--code-accent);
+  box-shadow: 0 0 9px var(--code-accent);
+}
+
+.markdown-body pre[data-language='typescript'] { --code-accent: #70a8ff; }
+.markdown-body pre[data-language='javascript'] { --code-accent: #e3ca69; }
+.markdown-body pre[data-language='css'] { --code-accent: #b89cff; }
+.markdown-body pre[data-language='bash'] { --code-accent: #e8c987; }
+.markdown-body pre[data-language='json'] { --code-accent: #7fd2a5; }
+.markdown-body pre[data-language='markdown'] { --code-accent: #d69bc1; }
+
+.md-code-copy {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 12px;
+  min-height: 28px;
+  padding: 0 11px;
+  border: 1px solid color-mix(in srgb, var(--code-accent) 42%, transparent);
+  border-radius: 999px;
+  background: rgba(var(--shade-rgb), 0.82);
+  color: var(--code-accent);
+  font-family: var(--font-sharp);
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0.92;
+  transition: opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.md-code-copy:hover,
+.md-code-copy:focus-visible,
+.md-code-copy.is-copied {
+  opacity: 1;
+  border-color: var(--code-accent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--code-accent) 20%, transparent);
 }
 
 .markdown-body pre code {
   display: block;
-  padding: 20px 24px;
+  min-width: max-content;
+  padding: 22px 26px 24px 30px;
+  border-left: 2px solid color-mix(in srgb, var(--code-accent) 62%, transparent);
   font-family: var(--font-mono);
-  font-size: 14px;
-  line-height: 1.75;
-  color: #C8C3D8;
+  font-size: 14.5px;
+  line-height: 1.82;
+  color: var(--text-soft);
   overflow-x: auto;
   background: transparent;
   border: none;
+  border-left: 2px solid color-mix(in srgb, var(--code-accent) 62%, transparent);
 }
 
 .tok-kw { color: #B02A5A; font-weight: 500; }
@@ -844,8 +970,112 @@ body::after {
   .markdown-body th, .markdown-body td { padding: 10px 12px; }
 }
 </style>
+
+<style is:inline>
+/* 续改：与主站统一的雕刻金标题 + 门楣尖拱 */
+.page-header {
+  position: relative;
+}
+
+.page-header::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -15px;
+  width: 38px;
+  height: 31px;
+  transform: translateX(-50%);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 36'%3E%3Cpath d='M4 36V19Q4 5 22 1Q40 5 40 19V36Z' fill='%230b0817' stroke='%23c9a96e' stroke-opacity='.75' stroke-width='1.1'/%3E%3Cpath d='M22 9V27M15 17H29' stroke='%23c9a96e' stroke-opacity='.85' stroke-width='1.1' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='17' r='2.2' fill='%238b1a4a'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  pointer-events: none;
+}
+
+.page-header h1 {
+  color: transparent;
+  background-image: linear-gradient(
+    180deg,
+    #fff8e2 0%,
+    #f4dc9f 24%,
+    #d2ab62 46%,
+    #f8e7b8 62%,
+    #b98a3d 82%,
+    #6d4f21 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 0.7px rgba(255, 241, 208, 0.26);
+  text-shadow: none;
+  filter:
+    drop-shadow(0 1px 0 rgba(0, 0, 0, 0.95))
+    drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 26px rgba(201, 169, 110, 0.14));
+}
+
+@supports not (background-clip: text) {
+  .page-header h1 { color: var(--accent-gold); }
+}
+
+.page-header .meta { color: var(--accent-gold); opacity: 0.8; }
+.section-marker { border-bottom-color: rgba(201, 169, 110, 0.2); }
+
+.theme-switch {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 10020;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(var(--bg-rgb), 0.88);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(14px);
+}
+
+.theme-choice {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-faint);
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-choice:hover,
+.theme-choice:focus-visible {
+  color: var(--accent-gold);
+  outline: none;
+}
+
+.theme-choice[aria-pressed='true'] {
+  border-color: var(--accent-gold);
+  background: color-mix(in srgb, var(--accent-gold) 10%, transparent);
+  color: var(--accent-gold);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent-gold) 22%, transparent);
+}
+
+@media (max-width: 720px) {
+  .theme-switch { right: 10px; bottom: 10px; }
+  .theme-choice { width: 29px; height: 29px; }
+  .md-code-copy { right: 9px; }
+}
+</style>
 </head>
 <body>
+
+<div class="theme-switch" role="group" aria-label="Markdown 主题选择">
+  <button class="theme-choice" type="button" data-theme-choice="purple" aria-label="紫夜主题" aria-pressed="true" title="紫夜">✦</button>
+  <button class="theme-choice" type="button" data-theme-choice="gold" aria-label="鎏金主题" aria-pressed="false" title="鎏金">☼</button>
+  <button class="theme-choice" type="button" data-theme-choice="bloodmoon" aria-label="血月主题" aria-pressed="false" title="血月">☽</button>
+</div>
 
 <header class="page-header">
   <h1>Markdown Reference</h1>
@@ -995,25 +1225,25 @@ body::after {
     <!-- Callout -->
     <h2>Callouts</h2>
 
-    <blockquote class="callout callout-note">
-      <span class="callout-title">Note</span>
-      <p>这是 Note 类型的提示框，暗紫色调，带一个信息图标。</p>
-    </blockquote>
+    <p>新版提示块与主站文章、浏览器编辑器和桌面编辑器共用同一套 <code>nc-callout</code> 结构：类型色页边线、菱形印章、深色底和默认常亮光晕。</p>
 
-    <blockquote class="callout callout-tip">
-      <span class="callout-title">Tip</span>
-      <p>这是 Tip 类型的提示框，暗金色调，带一个星形图标。</p>
-    </blockquote>
+    <Callout type={getCallout('note')} title="阅读笔记">
+      <p>Note 使用安静的紫罗兰色，适合补充上下文，不打断正文节奏。</p>
+    </Callout>
 
-    <blockquote class="callout callout-warning">
-      <span class="callout-title">Warning</span>
-      <p>这是 Warning 类型的提示框，暗红色调，带一个警告图标。</p>
-    </blockquote>
+    <Callout type={getCallout('tip')} title="快捷键">
+      <p>Tip 使用烛火金，适合可立即采用的建议、捷径与推荐配置。</p>
+    </Callout>
 
-    <blockquote class="callout callout-danger">
-      <span class="callout-title">Danger</span>
-      <p>这是 Danger 类型的提示框，更深的红色，带一个骷髅图标。</p>
-    </blockquote>
+    <Callout type={getCallout('warning')} title="易错点">
+      <p>Warning 使用暖橙色，提示兼容性、操作顺序或可能覆盖数据的风险。</p>
+    </Callout>
+
+    <Callout type={getCallout('danger')} title="危险操作">
+      <p>Danger 使用深红色，只用于可能造成内容丢失或不可逆结果的关键提醒。</p>
+    </Callout>
+
+    <p><a href="/callouts/">打开 Callout Atelier →</a> 可查看全部 13 种类型、折叠状态和三种 finishes。</p>
 
     <hr>
 
@@ -1130,6 +1360,67 @@ body::after {
   </div>
 
 </div>
+
+<script is:inline>
+  (function initMarkdownThemeSwitcher() {
+    var storageKey = 'narcard-markdown-theme';
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-theme-choice]'));
+
+    function applyTheme(theme) {
+      var value = theme === 'gold' || theme === 'bloodmoon' ? theme : 'purple';
+      if (value === 'purple') {
+        document.documentElement.removeAttribute('data-theme');
+        document.body.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', value);
+        document.body.setAttribute('data-theme', value);
+      }
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.getAttribute('data-theme-choice') === value));
+      });
+      try { localStorage.setItem(storageKey, value); } catch (error) {}
+    }
+
+    var saved = 'purple';
+    try { saved = localStorage.getItem(storageKey) || 'purple'; } catch (error) {}
+    applyTheme(saved);
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        applyTheme(button.getAttribute('data-theme-choice') || 'purple');
+      });
+    });
+  })();
+
+  (function initMarkdownCodeBlocks() {
+    document.querySelectorAll('.markdown-body pre').forEach(function (pre) {
+      if (pre.querySelector('.md-code-copy')) return;
+      var code = pre.querySelector('code');
+      if (!code) return;
+
+      var button = document.createElement('button');
+      button.className = 'md-code-copy';
+      button.type = 'button';
+      button.textContent = '⧉ 复制';
+      button.setAttribute('aria-label', '复制代码');
+      button.addEventListener('click', async function () {
+        try {
+          await navigator.clipboard.writeText(code.textContent || '');
+          button.textContent = '✓ 已复制';
+          button.classList.add('is-copied');
+          window.setTimeout(function () {
+            button.textContent = '⧉ 复制';
+            button.classList.remove('is-copied');
+          }, 1400);
+        } catch (error) {
+          button.textContent = '复制失败';
+          window.setTimeout(function () { button.textContent = '⧉ 复制'; }, 1400);
+        }
+      });
+      pre.appendChild(button);
+    });
+  })();
+</script>
 
 </body>
 </html>

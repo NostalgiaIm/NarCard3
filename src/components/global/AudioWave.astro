@@ -1,0 +1,190 @@
+---
+/* ================= 属性定义 ================= */
+
+interface Props {
+  width?: number;
+  height?: number;
+}
+
+/* ================= 属性读取 ================= */
+
+// 画布只做视觉装饰，尺寸由 CSS 最终决定，这里的值仅作为初始占位避免布局跳动。
+const { width = 132, height = 34 } = Astro.props;
+---
+
+<!-- 与背景音乐按钮同层固定，暂停时由脚本移除 active 类淡出，不占用点击区域。 -->
+<canvas
+  class="audio-wave"
+  id="audioWave"
+  width={width}
+  height={height}
+  aria-hidden="true"></canvas>
+
+<style>
+  /* ================= 波形画布样式 ================= */
+
+  .audio-wave {
+    position: fixed;
+    left: 84px;
+    bottom: 86px;
+    width: 132px;
+    height: 34px;
+    z-index: 9000;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition:
+      opacity 0.6s var(--ease-soft),
+      transform 0.6s var(--ease-soft);
+  }
+
+  .audio-wave.active {
+    opacity: 0.9;
+    transform: translateX(0);
+  }
+
+  @media (max-width: 768px) {
+    .audio-wave {
+      left: 62px;
+      bottom: 71px;
+      width: 96px;
+      height: 26px;
+    }
+  }
+
+  /* 关闭动效偏好下不绘制波形，交给静态的播放按钮表达状态。 */
+  @media (prefers-reduced-motion: reduce) {
+    .audio-wave {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  /* ================= 波形渲染初始化 ================= */
+
+  (function initAudioWave() {
+    const canvas = document.getElementById('audioWave') as HTMLCanvasElement | null;
+    const audio = document.getElementById('bgm') as HTMLAudioElement | null;
+    const ctx = canvas?.getContext('2d');
+    // 任一依赖缺失都直接退出，波形只是装饰，不能影响背景音乐按钮本身。
+    if (!canvas || !audio || !ctx) return;
+
+    // 兼容旧版 Safari 的 webkit 前缀构造器。
+    const AudioCtor: typeof AudioContext | undefined =
+      window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtor) return;
+
+    let audioCtx: AudioContext | null = null;
+    let analyser: AnalyserNode | null = null;
+    // getByteTimeDomainData 要求缓冲区绑定 ArrayBuffer，不能是 SharedArrayBuffer。
+    let samples: Uint8Array<ArrayBuffer> | null = null;
+    let frame = 0;
+    let ink = '#c9a96e';
+
+    // 画布按设备像素比放大后再绘制，避免高分屏上细线发虚，CSS 尺寸保持不变。
+    function fit() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas!.getBoundingClientRect();
+      canvas!.width = Math.max(1, Math.round(rect.width * dpr));
+      canvas!.height = Math.max(1, Math.round(rect.height * dpr));
+    }
+
+    // 时钟域数据画出的是一条连续起伏的波形，比柱状频谱更安静，贴合站点气质。
+    function paint() {
+      frame = requestAnimationFrame(paint);
+      if (!analyser || !samples) return;
+
+      analyser.getByteTimeDomainData(samples);
+
+      const w = canvas!.width;
+      const h = canvas!.height;
+      const mid = h / 2;
+      const visible = window.devicePixelRatio || 1;
+
+      ctx!.clearRect(0, 0, w, h);
+      ctx!.beginPath();
+
+      const points = 128;
+      for (let i = 0; i < points; i++) {
+        const t = i / (points - 1);
+        const raw = samples[Math.floor(t * (samples.length - 1))] ?? 128;
+        const value = (raw - 128) / 128;
+        // sin 包络把两端收束回中线，波形不会顶着画布边缘被切断。
+        const x = t * w;
+        const y = mid + value * mid * 0.82 * Math.sin(Math.PI * t);
+        if (i === 0) ctx!.moveTo(x, y);
+        else ctx!.lineTo(x, y);
+      }
+
+      ctx!.save();
+      ctx!.shadowColor = ink;
+      ctx!.shadowBlur = 6 * visible;
+      ctx!.strokeStyle = ink;
+      ctx!.lineWidth = 1.2 * visible;
+      ctx!.lineJoin = 'round';
+      ctx!.stroke();
+      ctx!.restore();
+    }
+
+    // AudioContext 必须由用户手势创建，否则浏览器会把它挂起，波形永远是平的。
+    function ensure(): AudioContext | null {
+      if (audioCtx) return audioCtx;
+      try {
+        audioCtx = new AudioCtor!();
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 2048;
+        analyser.smoothingTimeConstant = 0.6;
+        samples = new Uint8Array(analyser.fftSize);
+
+        // createMediaElementSource 对同一个元素只能调用一次，成功后声音改由音频图输出，
+        // 因此必须接回 destination，否则背景音乐会被静音。
+        const node = audioCtx.createMediaElementSource(audio!);
+        node.connect(analyser);
+        analyser.connect(audioCtx.destination);
+        return audioCtx;
+      } catch {
+        audioCtx = null;
+        analyser = null;
+        samples = null;
+        return null;
+      }
+    }
+
+    function start() {
+      // 每次播放重新读取主题色，切换昼夜主题后波形会跟着变。
+      ink = getComputedStyle(document.documentElement).getPropertyValue('--accent-gold').trim() || '#c9a96e';
+      fit();
+      canvas!.classList.add('active');
+      if (!frame) frame = requestAnimationFrame(paint);
+    }
+
+    function stop() {
+      canvas!.classList.remove('active');
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    }
+
+    // 首次指针按下时建好音频图，早于按钮的 click，保证播放一开始就有数据可读。
+    document.addEventListener(
+      'pointerdown',
+      () => {
+        ensure()?.resume().catch(() => {});
+      },
+      { once: true }
+    );
+
+    audio.addEventListener('play', () => {
+      ensure()?.resume().catch(() => {});
+      start();
+    });
+    audio.addEventListener('pause', stop);
+    audio.addEventListener('ended', stop);
+
+    window.addEventListener('resize', () => {
+      if (frame) fit();
+    });
+  })();
+</script>
