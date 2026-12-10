@@ -29,7 +29,7 @@ PUBLIC_QQ_GROUP_LINK=
 
 ## Recommended Beta deployment / 推荐 Beta 部署
 
-1. Fork or import `https://github.com/NoncaClub/NarCard3` into Vercel, Netlify, or Cloudflare Pages.
+1. Fork or import `https://github.com/NostalgiaIm/NarCard3` into Vercel, Netlify, or Cloudflare Pages.
 2. Select the repository root as the project directory.
 3. Apply the build settings above.
 4. Set `PUBLIC_SITE_URL` to the provider URL or custom domain.

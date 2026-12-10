@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NoncaClub/NarCard3/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/NoncaClub/NarCard3/actions/workflows/ci.yml/badge.svg?branch=main" /></a>
+  <a href="https://github.com/NostalgiaIm/NarCard3/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/NostalgiaIm/NarCard3/actions/workflows/ci.yml/badge.svg?branch=main" /></a>
   <img alt="Release status" src="https://img.shields.io/badge/status-Beta-C9A96E" />
   <img alt="Astro 7" src="https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white" />
   <img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white" />
@@ -97,7 +97,7 @@ Keep GIFs focused, cropped, and reasonably compressed so the repository page rem
 ### Run locally
 
 ~~~bash
-git clone https://github.com/NoncaClub/NarCard3.git
+git clone https://github.com/NostalgiaIm/NarCard3.git
 cd NarCard3
 npm ci
 npm run dev
@@ -319,7 +319,7 @@ For Tauri changes, also run the Rust formatting, linting, and test commands desc
 - [Deployment guide](./DEPLOYMENT.md)
 - [Third-party notices](./THIRD_PARTY_NOTICES.md)
 - [Bilibili Beta release checklist (Chinese)](./docs/BILIBILI_RELEASE_CHECKLIST.zh-CN.md)
-- [GitHub Discussions](https://github.com/NoncaClub/NarCard3/discussions)
+- [GitHub Discussions](https://github.com/NostalgiaIm/NarCard3/discussions)
 
 NarCard3 is maintained by one person in their available time and has no guaranteed response SLA. Well-formed issues and pull requests are normally triaged within seven days when possible. English is the canonical documentation language; designated Chinese documents are maintained alongside user-facing guides.
 

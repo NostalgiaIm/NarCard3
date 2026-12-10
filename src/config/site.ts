@@ -12,8 +12,8 @@ export const site = {
   tagline: 'Where shadows write and silence speaks',
   description: 'A reusable gothic Astro journal template for essays, notes, and long-form reading.',
   // 右侧轨道与页脚使用；留空则对应按钮自动隐藏，不会出现点了没反应的假按钮。
-  github: 'https://github.com/NoncaClub/NarCard3',
-  discussions: 'https://github.com/NoncaClub/NarCard3/discussions',
+  github: 'https://github.com/NostalgiaIm/NarCard3',
+  discussions: 'https://github.com/NostalgiaIm/NarCard3/discussions',
   email: '',
   qqGroup: import.meta.env.PUBLIC_QQ_GROUP?.trim() || '',
   qqGroupLink: import.meta.env.PUBLIC_QQ_GROUP_LINK?.trim() || '',

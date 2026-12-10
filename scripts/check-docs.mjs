@@ -76,7 +76,7 @@ if (!security.includes('## 简体中文')) {
   problems.push('SECURITY.md must retain its Simplified Chinese summary.');
 }
 
-const discussionsUrl = 'https://github.com/NoncaClub/NarCard3/discussions';
+const discussionsUrl = 'https://github.com/NostalgiaIm/NarCard3/discussions';
 for (const communityFile of [
   'README.md',
   'README.zh-CN.md',

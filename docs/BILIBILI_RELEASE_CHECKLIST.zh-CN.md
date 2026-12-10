@@ -24,8 +24,8 @@ NarCard3 是一个暗黑哥特风 Astro 博客模板，目前以 v0.1 Beta 形�
 
 主站、沉浸式阅览模式和浏览器 Markdown/LaTeX 编辑器已经可以运行；Tauri 桌面编辑器仍处于实验阶段。项目希望通过公开演示吸引对前端、Astro、Rust、设计、文档和测试感兴趣的朋友一起完善。
 
-源码：https://github.com/NoncaClub/NarCard3
-问题与建议：https://github.com/NoncaClub/NarCard3/discussions
+源码：https://github.com/NostalgiaIm/NarCard3
+问题与建议：https://github.com/NostalgiaIm/NarCard3/discussions
 环境要求：Node.js 22.23.4+ 或兼容的 24.12+ 版本
 ```
 
@@ -37,7 +37,7 @@ NarCard3 是一个暗黑哥特风 Astro 博客模板，目前以 v0.1 Beta 形�
 如果你愿意参与主题设计、功能开发、Rust/Tauri、跨平台测试、文档或视频制作，欢迎加入 QQ 群：［发布前填写群号］。
 
 加入时可以简单说明你感兴趣的方向。代码、Issue、版本记录和正式技术决策仍统一放在 GitHub：
-https://github.com/NoncaClub/NarCard3
+https://github.com/NostalgiaIm/NarCard3
 ```
 
 ## 发布前最后检查

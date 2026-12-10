@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NoncaClub/NarCard3/actions/workflows/ci.yml"><img alt="CI 状态" src="https://github.com/NoncaClub/NarCard3/actions/workflows/ci.yml/badge.svg?branch=main" /></a>
+  <a href="https://github.com/NostalgiaIm/NarCard3/actions/workflows/ci.yml"><img alt="CI 状态" src="https://github.com/NostalgiaIm/NarCard3/actions/workflows/ci.yml/badge.svg?branch=main" /></a>
   <img alt="发布状态" src="https://img.shields.io/badge/status-Beta-C9A96E" />
   <img alt="Astro 7" src="https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white" />
   <img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white" />
@@ -97,7 +97,7 @@ NarCard3 将具有舞台感的视觉系统与实用的静态内容工作流结�
 ### 本地运行
 
 ~~~bash
-git clone https://github.com/NoncaClub/NarCard3.git
+git clone https://github.com/NostalgiaIm/NarCard3.git
 cd NarCard3
 npm ci
 npm run dev
@@ -319,7 +319,7 @@ npm run build
 - [部署指南](./DEPLOYMENT.md)
 - [第三方资源说明](./THIRD_PARTY_NOTICES.md)
 - [B 站 Beta 发布清单](./docs/BILIBILI_RELEASE_CHECKLIST.zh-CN.md)
-- [GitHub Discussions](https://github.com/NoncaClub/NarCard3/discussions)
+- [GitHub Discussions](https://github.com/NostalgiaIm/NarCard3/discussions)
 
 NarCard3 由个人利用业余时间维护，不承诺固定响应 SLA；信息完整的 Issue 和 Pull Request 通常会尽量在七天内完成初步分类。英文是规范文档主版本，指定的中文文档会与用户指南同步维护。
 
