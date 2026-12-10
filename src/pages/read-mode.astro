@@ -18,7 +18,7 @@ const firstPost = readerPosts[0];
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>阅览模式 — Example Journal</title>
+<title>阅览模式 — NarCard3</title>
 <script is:inline>
   try {
     if (sessionStorage.getItem('nocturne-curtain-entry') === '1') {
@@ -922,7 +922,7 @@ const firstPost = readerPosts[0];
       <div class="page-inner">
         <div class="chapter-tag" id="readerArticleChapter">ARTICLE I</div>
         <h1 id="readerArticleTitle">{firstPost?.title ?? 'No articles yet'}</h1>
-        <div class="subtitle" id="readerArticleMeta">{firstPost ? `— ${firstPost.display} · ${firstPost.category} —` : '— Example Journal —'}</div>
+        <div class="subtitle" id="readerArticleMeta">{firstPost ? `— ${firstPost.display} · ${firstPost.category} —` : '— NarCard3 —'}</div>
         <div class="divider">❦</div>
         <div id="readerArticleBody"><p>从左侧阅览索引选择文章，即可开始阅读。</p></div>
         <div class="divider">✦</div>
@@ -939,7 +939,7 @@ const firstPost = readerPosts[0];
 
     <div class="cover" id="bookCover" role="button" tabindex="0" aria-label="翻开典籍">
       <div class="cover-title">Reading Room</div>
-      <div class="cover-subtitle">Example Journal · 阅览模式</div>
+      <div class="cover-subtitle">NarCard3 · 阅览模式</div>
     </div>
   </div>
 
@@ -1356,7 +1356,7 @@ const firstPost = readerPosts[0];
     pendingMarkRange = null;
     pendingMarkText = '';
     pageContainer.scrollTo({ top: 0, behavior: options.instant ? 'auto' : 'smooth' });
-    document.title = `${post.title} · 阅览模式 — Example Journal`;
+    document.title = `${post.title} · 阅览模式 — NarCard3`;
     const nextUrl = new URL(window.location.href);
     nextUrl.searchParams.set('article', post.slug);
     history.replaceState(history.state, '', nextUrl);

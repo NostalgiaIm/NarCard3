@@ -1297,12 +1297,14 @@ body[data-theme="bloodmoon"] .not-found-code {
     </svg>
   </a>
 
-  <a class="orb-btn" data-label="Email" href={`mailto:${site.email}`} aria-label="Email">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="5" width="18" height="14" rx="2"/>
-      <path d="M 3 7 L 12 13 L 21 7"/>
-    </svg>
-  </a>
+  {site.email && (
+    <a class="orb-btn" data-label="Email" href={`mailto:${site.email}`} aria-label="Email">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <path d="M 3 7 L 12 13 L 21 7"/>
+      </svg>
+    </a>
+  )}
 
   <button class="orb-btn" data-label="Theme" aria-label="Toggle theme">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">

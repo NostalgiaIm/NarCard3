@@ -21,3 +21,6 @@ crop_card.js
 *.jpg
 *.jpeg
 *.mp3
+
+# Legacy local reading-mode prototype; the maintained implementation is src/pages/read-mode.astro.
+/readmode/re.html

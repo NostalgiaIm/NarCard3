@@ -21,13 +21,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NostalgiaIm/NarCard3/actions/workflows/ci.yml"><img alt="CI 状态" src="https://github.com/NostalgiaIm/NarCard3/actions/workflows/ci.yml/badge.svg?branch=Exp" /></a>
+  <a href="https://github.com/NostalgiaIm/NarCard3/actions/workflows/ci.yml"><img alt="CI 状态" src="https://github.com/NostalgiaIm/NarCard3/actions/workflows/ci.yml/badge.svg?branch=main" /></a>
+  <img alt="发布状态" src="https://img.shields.io/badge/status-Beta-C9A96E" />
   <img alt="Astro 7" src="https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white" />
   <img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white" />
   <a href="./LICENSE"><img alt="MIT 许可" src="https://img.shields.io/badge/License-MIT-C9A96E" /></a>
 </p>
 
 > NarCard3 是一个使用中性示例内容的可复用模板，不包含个人文章、私人媒体、凭据或与特定机器绑定的开发文件。
+
+> **Beta 范围：** Astro 主站和浏览器编辑器已可用于公开演示与社区测试；可选的 Tauri 桌面编辑器仍是源码形式的实验预览，目前不提供签名安装包和自动更新。
 
 ## 为什么选择 NarCard3？
 
@@ -254,15 +257,17 @@ narcard-editor/
 
 ## 配置与维护
 
-### 站点地址与 SEO
+### 站点地址、SEO 与社区入口
 
-正式部署前，替换 `astro.config.mjs` 中的占位地址：
+复制 `.env.example` 为 `.env`，填写用于 canonical、RSS、sitemap、robots.txt、JSON-LD 和 Open Graph 的正式地址：
 
-~~~js
-site: 'https://your-domain.example'
+~~~dotenv
+PUBLIC_SITE_URL=https://your-deployed-site.example
 ~~~
 
-它会影响 canonical URL、RSS、sitemap、robots.txt、JSON-LD 和 Open Graph URL。
+本地默认值是 `http://localhost:4321`，因此新克隆不会生成虚假的 `example.com` 站点信息。`.env.example` 也提供了可选的 QQ 群号和加群链接配置；留空时网站不会显示 QQ 入口。
+
+完整部署步骤见 [DEPLOYMENT.md](./DEPLOYMENT.md)。
 
 ### 样式
 
@@ -311,9 +316,16 @@ npm run build
 - [贡献指南](./CONTRIBUTING.md)
 - [开发路线图](./ROADMAP.md)
 - [安全策略](./SECURITY.md)
+- [部署指南](./DEPLOYMENT.md)
+- [第三方资源说明](./THIRD_PARTY_NOTICES.md)
+- [B 站 Beta 发布清单](./docs/BILIBILI_RELEASE_CHECKLIST.zh-CN.md)
 - [GitHub Discussions](https://github.com/NostalgiaIm/NarCard3/discussions)
 
 NarCard3 由个人利用业余时间维护，不承诺固定响应 SLA；信息完整的 Issue 和 Pull Request 通常会尽量在七天内完成初步分类。英文是规范文档主版本，指定的中文文档会与用户指南同步维护。
+
+## 社区协作
+
+NarCard3 先以“可演示 Beta 模板”的形式公开，欢迎感兴趣的用户测试并参与后续设计、开发和维护。公开问题、提案、作品展示和协作决策请使用 GitHub Discussions。维护者可以在 B 站动态、置顶评论中发布 QQ 群，也可以通过可选环境变量把群入口显示在站点中；代码、Issue、技术决策和版本记录仍以 GitHub 为准。
 
 ## 可选集成
 
@@ -324,4 +336,4 @@ NarCard3 由个人利用业余时间维护，不承诺固定响应 SLA；信息�
 
 ## 许可
 
-NarCard3 使用 [MIT License](./LICENSE)。第三方依赖、字体、图片、音频和服务可能具有独立许可条款，分发前请分别确认。
+NarCard3 使用 [MIT License](./LICENSE)。第三方依赖、字体、图片、音频和服务可能具有独立许可条款，重新分发前请查看 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
