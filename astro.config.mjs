@@ -4,7 +4,7 @@ import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
 
 export default defineConfig({
-  site: 'https://example.com',
+  site: process.env.PUBLIC_SITE_URL?.trim() || 'http://localhost:4321',
   markdown: {
     processor: unified({
       gfm: true,

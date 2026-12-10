@@ -1,11 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
 ---
-<BaseLayout title="About" description="About this Astro journal template.">
+<BaseLayout title="About" description="About NarCard3 and its community-maintained Astro template.">
   <main class="template-about">
-    <h1>About this template</h1>
-    <p>Example Journal is a dark, gothic-inspired Astro template for notes, essays, documentation, and design experiments.</p>
-    <p>Replace this page with your own project description, author information, and links.</p>
+    <h1>About NarCard3</h1>
+    <p>NarCard3 is a dark, gothic-inspired Astro template for notes, essays, documentation, and design experiments.</p>
+    <p>This Beta release is intended for demonstrations, experimentation, and community development. The Astro site and browser editor are ready to explore; the Tauri desktop editor remains an experimental source preview.</p>
+    <p><a href={site.github} target="_blank" rel="noreferrer">Source code</a> · <a href={site.discussions} target="_blank" rel="noreferrer">GitHub Discussions</a></p>
+    {site.qqGroup && (
+      <p>
+        QQ group: {site.qqGroup}
+        {site.qqGroupLink && <> · <a href={site.qqGroupLink} target="_blank" rel="noreferrer">Join the group</a></>}
+      </p>
+    )}
   </main>
 </BaseLayout>
 <style>

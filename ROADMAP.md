@@ -11,6 +11,7 @@ This roadmap makes deferred work visible without promising release dates. Priori
 - [x] Security policy and private vulnerability reporting
 - [x] Contribution guide and structured issue forms
 - [x] Enable GitHub Discussions and publish lightweight participation guidance
+- [x] Publish Beta scope, deployment guidance, third-party notices, and a Bilibili demonstration checklist
 
 ## Desktop release readiness
 

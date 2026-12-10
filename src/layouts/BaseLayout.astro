@@ -3,6 +3,7 @@ import '../styles/global.scss';
 import '../styles/scss-enhancements.scss';
 import 'katex/dist/katex.min.css';
 import BackgroundMusic from '../components/global/BackgroundMusic.astro';
+import { site } from '../config/site';
 
 interface Props {
   title: string;
@@ -16,15 +17,15 @@ interface Props {
 
 const {
   title,
-  description = 'A Gothic Journal â€” Where shadows write and silence speaks.',
+  description = site.description,
   image,
   article = false,
   publishDate,
   updatedDate,
-  author = 'Example Journal',
+  author = site.name,
 } = Astro.props;
-const siteName = 'Example Journal';
-const pageTitle = title === siteName ? title : `${title} â€” ${siteName}`;
+const siteName = site.name;
+const pageTitle = title === siteName ? title : `${title} — ${siteName}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
 const imageUrl = image ? new URL(image, Astro.site ?? Astro.url).toString() : undefined;
 const jsonLd = {
@@ -58,8 +59,8 @@ const jsonLd = {
   <meta name="theme-color" content="#0D0B1A" />
   <style is:inline>
     html,body{margin:0;min-height:100%;background:#0D0B1A!important;color:#E8E4F0!important;color-scheme:dark;}
-    html::before{content:'';position:fixed;inset:0;background:#0D0B1A;z-index:2147483647;pointer-events:none;animation:exampleJournalFirstPaint .35s ease .18s forwards;}
-    @keyframes exampleJournalFirstPaint{to{opacity:0;visibility:hidden;}}
+    html::before{content:'';position:fixed;inset:0;background:#0D0B1A;z-index:2147483647;pointer-events:none;animation:narCardFirstPaint .35s ease .18s forwards;}
+    @keyframes narCardFirstPaint{to{opacity:0;visibility:hidden;}}
   </style>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />

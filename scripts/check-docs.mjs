@@ -10,6 +10,9 @@ const requiredFiles = [
   'CONTRIBUTING.md',
   'ROADMAP.md',
   'SECURITY.md',
+  'DEPLOYMENT.md',
+  'THIRD_PARTY_NOTICES.md',
+  'docs/BILIBILI_RELEASE_CHECKLIST.zh-CN.md',
   '.github/ISSUE_TEMPLATE/bug_report.yml',
   '.github/ISSUE_TEMPLATE/feature_request.yml',
   '.github/ISSUE_TEMPLATE/config.yml',
@@ -73,7 +76,7 @@ if (!security.includes('## 简体中文')) {
   problems.push('SECURITY.md must retain its Simplified Chinese summary.');
 }
 
-const discussionsUrl = 'https://github.com/NostalgiaIm/NarCard3/discussions';
+const discussionsUrl = 'https://github.com/NoncaClub/NarCard3/discussions';
 for (const communityFile of [
   'README.md',
   'README.zh-CN.md',

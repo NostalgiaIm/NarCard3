@@ -21,13 +21,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NostalgiaIm/NarCard3/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/NostalgiaIm/NarCard3/actions/workflows/ci.yml/badge.svg?branch=Exp" /></a>
+  <a href="https://github.com/NoncaClub/NarCard3/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/NoncaClub/NarCard3/actions/workflows/ci.yml/badge.svg?branch=main" /></a>
+  <img alt="Release status" src="https://img.shields.io/badge/status-Beta-C9A96E" />
   <img alt="Astro 7" src="https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white" />
   <img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white" />
   <a href="./LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-C9A96E" /></a>
 </p>
 
 > NarCard3 is a reusable template with neutral example content. It does not include personal articles, private media, credentials, or machine-specific development files.
+
+> **Beta scope:** the Astro website and browser editor are ready for demonstrations and community testing. The optional Tauri desktop editor is a source-based experimental preview; no signed installers or automatic updates are published yet.
 
 ## Why NarCard3?
 
@@ -94,7 +97,7 @@ Keep GIFs focused, cropped, and reasonably compressed so the repository page rem
 ### Run locally
 
 ~~~bash
-git clone https://github.com/NostalgiaIm/NarCard3.git
+git clone https://github.com/NoncaClub/NarCard3.git
 cd NarCard3
 npm ci
 npm run dev
@@ -254,15 +257,17 @@ Responsibilities:
 
 ## Configuration and maintenance
 
-### Site URL and SEO
+### Site URL, SEO, and community links
 
-Before deployment, replace the placeholder in `astro.config.mjs`:
+Copy `.env.example` to `.env` and set the public URL used for canonical links, RSS, sitemap, robots.txt, JSON-LD, and Open Graph metadata:
 
-~~~js
-site: 'https://your-domain.example'
+~~~dotenv
+PUBLIC_SITE_URL=https://your-deployed-site.example
 ~~~
 
-It controls canonical URLs, RSS links, sitemap entries, robots.txt, JSON-LD, and Open Graph URLs.
+The local fallback is `http://localhost:4321`, so a fresh clone never publishes fake `example.com` metadata. Optional QQ community fields are also documented in `.env.example`; when they are empty, the public site hides the QQ entry.
+
+For deployment instructions, see [DEPLOYMENT.md](./DEPLOYMENT.md).
 
 ### Styling
 
@@ -311,9 +316,16 @@ For Tauri changes, also run the Rust formatting, linting, and test commands desc
 - [Contributing guide](./CONTRIBUTING.md)
 - [Roadmap](./ROADMAP.md)
 - [Security policy](./SECURITY.md)
-- [GitHub Discussions](https://github.com/NostalgiaIm/NarCard3/discussions)
+- [Deployment guide](./DEPLOYMENT.md)
+- [Third-party notices](./THIRD_PARTY_NOTICES.md)
+- [Bilibili Beta release checklist (Chinese)](./docs/BILIBILI_RELEASE_CHECKLIST.zh-CN.md)
+- [GitHub Discussions](https://github.com/NoncaClub/NarCard3/discussions)
 
 NarCard3 is maintained by one person in their available time and has no guaranteed response SLA. Well-formed issues and pull requests are normally triaged within seven days when possible. English is the canonical documentation language; designated Chinese documents are maintained alongside user-facing guides.
+
+## Community development
+
+NarCard3 is being released as a demonstration-ready Beta so interested users can test it and help shape the next iterations. Use GitHub Discussions for public questions, proposals, showcases, and contributor coordination. A maintainer may also publish a QQ group number in the Bilibili post or configure it through the optional environment fields; GitHub remains the canonical location for code, issues, decisions, and release history.
 
 ## Optional integrations
 
@@ -324,4 +336,4 @@ Configure these integrations for your own deployment before enabling them.
 
 ## License
 
-NarCard3 is released under the [MIT License](./LICENSE). Third-party dependencies, fonts, images, audio, and services may use separate licenses; review their terms before distribution.
+NarCard3 is released under the [MIT License](./LICENSE). Third-party dependencies, fonts, images, audio, and services may use separate licenses; review [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) before redistribution.

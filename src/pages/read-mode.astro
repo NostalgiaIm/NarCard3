@@ -18,7 +18,7 @@ const firstPost = readerPosts[0];
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>阅览模式 — Example Journal</title>
+<title>阅览模式 — NarCard3</title>
 <script is:inline>
   try {
     if (sessionStorage.getItem('nocturne-curtain-entry') === '1') {
@@ -842,7 +842,7 @@ const firstPost = readerPosts[0];
     <a class="orb-btn" data-label="Search" data-page-transition href="/#search" aria-label="主站搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5"/></svg></a>
     <button class="orb-btn" type="button" data-label="Top" data-orb-action="top" aria-label="返回文章顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
     <a class="orb-btn" data-label="退出阅览" data-page-transition href="/" aria-label="退出阅览模式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 5H5v14h5M14 8l4 4-4 4M8 12h10"/></svg></a>
-    <a class="orb-btn" data-label="GitHub" href="https://github.com/NostalgiaIm/NarCard3" target="_blank" rel="noreferrer" aria-label="在新标签页打开 GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.66-.22.66-.49v-1.71c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.98a9.6 9.6 0 0 1 2.5.34c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86V21c0 .27.17.59.67.49A10 10 0 0 0 12 2Z"/></svg></a>
+    <a class="orb-btn" data-label="GitHub" href="https://github.com/NoncaClub/NarCard3" target="_blank" rel="noreferrer" aria-label="在新标签页打开 GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.66-.22.66-.49v-1.71c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.98a9.6 9.6 0 0 1 2.5.34c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86V21c0 .27.17.59.67.49A10 10 0 0 0 12 2Z"/></svg></a>
     <button class="orb-btn" type="button" data-label="Email" data-orb-action="contact" aria-label="联系邮箱"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></button>
     <button class="orb-btn" type="button" data-label="Theme" data-orb-action="theme" aria-label="切换阅览主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></button>
     <button class="orb-icon" type="button" aria-label="展开阅览工具"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v20M6 8h12M9 4.5h6"/></svg></button>
@@ -922,7 +922,7 @@ const firstPost = readerPosts[0];
       <div class="page-inner">
         <div class="chapter-tag" id="readerArticleChapter">ARTICLE I</div>
         <h1 id="readerArticleTitle">{firstPost?.title ?? 'No articles yet'}</h1>
-        <div class="subtitle" id="readerArticleMeta">{firstPost ? `— ${firstPost.display} · ${firstPost.category} —` : '— Example Journal —'}</div>
+        <div class="subtitle" id="readerArticleMeta">{firstPost ? `— ${firstPost.display} · ${firstPost.category} —` : '— NarCard3 —'}</div>
         <div class="divider">❦</div>
         <div id="readerArticleBody"><p>从左侧阅览索引选择文章，即可开始阅读。</p></div>
         <div class="divider">✦</div>
@@ -939,7 +939,7 @@ const firstPost = readerPosts[0];
 
     <div class="cover" id="bookCover" role="button" tabindex="0" aria-label="翻开典籍">
       <div class="cover-title">Reading Room</div>
-      <div class="cover-subtitle">Example Journal · 阅览模式</div>
+      <div class="cover-subtitle">NarCard3 · 阅览模式</div>
     </div>
   </div>
 
@@ -1356,7 +1356,7 @@ const firstPost = readerPosts[0];
     pendingMarkRange = null;
     pendingMarkText = '';
     pageContainer.scrollTo({ top: 0, behavior: options.instant ? 'auto' : 'smooth' });
-    document.title = `${post.title} · 阅览模式 — Example Journal`;
+    document.title = `${post.title} · 阅览模式 — NarCard3`;
     const nextUrl = new URL(window.location.href);
     nextUrl.searchParams.set('article', post.slug);
     history.replaceState(history.state, '', nextUrl);

@@ -1,8 +1,9 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { site as siteConfig } from '../config/site';
 
 export const GET: APIRoute = async ({ site }) => {
-  const origin = site ?? new URL('https://example.com');
+  const origin = site ?? new URL(siteConfig.url);
   const posts = await getCollection('blog', ({ data }) => !data.draft);
   const urls = [
     { loc: new URL('/', origin).toString(), lastmod: undefined },
