@@ -2131,10 +2131,13 @@ body[data-theme='bloodmoon'] .logo {
   position: relative;
   display: block;
   margin: 0 auto 22px;
+  /* UnifrakturMaguntia 的大写 C 有高于常规 ascender 的尖角。
+     过紧的行盒会在 Chromium 中裁掉该尖角，预留少量上下字形空间。 */
+  padding: 0.1em 0 0.05em;
   font-family: var(--font-gothic);
   font-size: clamp(58px, 10.4vw, 132px);
   font-weight: 400;
-  line-height: 0.88;
+  line-height: 1;
   letter-spacing: 0.012em;
   color: transparent;
   background-image: linear-gradient(
