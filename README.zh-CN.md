@@ -195,7 +195,7 @@ File System Access API 始终要求用户主动选择目录并授予浏览器权
 <details>
 <summary>桌面编辑器能力与配置方式</summary>
 
-当前原型支持项目校验、安全 slug 与日期检查、重复检测、外部修改检测、Markdown 文件创建与替换、`.bak` 备份、临时文件替换、基础 Markdown 预览、WebP 封面压缩以及 Git commit/push 工作流。
+当前原型支持项目校验、安全 slug 与日期检查、重复检测、外部修改检测、Markdown 文件创建与替换、`.bak` 备份、临时文件替换、Markdown 预览、可选启动示例、WebP 封面压缩以及 Git commit/push 工作流。空白草稿在重启后仍保持空白；工具栏可以关闭以后新文档的自动示例加载。
 
 安装并运行：
 

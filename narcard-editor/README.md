@@ -157,6 +157,8 @@ cargo check --no-default-features
 - Create `.bak` backups and use same-directory temporary files during replacement.
 - Reject path traversal, symbolic links, Windows device names, and oversized files.
 - Render Markdown previews with escaped HTML.
+- Preserve intentionally empty drafts instead of replacing them with sample content.
+- Disable automatic sample loading from the toolbar while keeping manual sample insertion available.
 - Compress supported cover images to WebP.
 - Commit and push through the selected project's configured Git repository.
 
@@ -208,6 +210,19 @@ narcard-editor/src-tauri/target/webview2-dev
 This directory is inside Cargo's ignored `target/` tree. It is not committed and does not change the user-data behavior of release builds.
 
 The executable itself can also remain locked while a development instance is running. Close the NarCard Editor window before restarting `npm run tauri:dev`, and do not run multiple development sessions against the same target directory.
+
+## Astro/Vite file-watcher `EBUSY` errors
+
+Running the website with `npm run dev` while the desktop editor is open can leave WebView2 profile files such as Cookies, browser metrics, and GPU caches locked. Older project configuration allowed Astro/Vite to inspect the nested Tauri `target/` directory and print `EBUSY: resource busy or locked` watcher errors.
+
+The root `astro.config.mjs` now excludes the editor's dependency, build, generated, and Tauri target directories from file watching. If a development server was already running when the configuration changed, stop it with `Ctrl+C` and start it again:
+
+```powershell
+cd D:\path\to\NarCard3
+npm run dev
+```
+
+This exclusion only affects development file watching. It does not delete WebView2 data, stop the desktop editor, or change production output.
 
 ## `Get-CimInstance: Access denied`
 

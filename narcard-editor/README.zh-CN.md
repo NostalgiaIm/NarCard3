@@ -148,6 +148,21 @@ cargo check --no-default-features
 
 当前 `tauri.conf.json` 中 `bundle.active` 为 `false`，所以 `tauri:build` 主要生成应用可执行文件，不生成 MSI/NSIS 安装包。要发布安装器时，应单独规划签名、升级和打包策略后再开启 bundle。
 
+## 编辑器功能
+
+- 选择并验证 NarCard3/Astro 项目目录。
+- 列出、打开、新建并安全覆盖 `src/content/blog/*.md` 文章。
+- 校验 slug 和 ISO 日期，检测重复文章及外部文件变化。
+- 写入前创建 `.bak` 备份，并使用同目录临时文件完成替换。
+- 拒绝路径穿越、符号链接、Windows 设备名和超大文件。
+- 渲染经过转义的 Markdown 预览。
+- 保留用户主动清空的草稿，不再把空字符串误判为缺少草稿。
+- 可在工具栏勾选“不再自动显示示例”，同时保留手动载入示例按钮。
+- 将支持的封面图片压缩为 WebP。
+- 通过所选项目已经配置的 Git 仓库提交并推送。
+
+Markdown 是文章的唯一事实来源。`src/data/posts.ts` 根据 Markdown frontmatter 生成，不应手动编辑。
+
 ## 本次问题的根因
 
 ### 1. `windres: can't open file 'page:'`
@@ -197,7 +212,20 @@ narcard-editor/src-tauri/target/webview2-dev
 
 如果开发实例自身仍在运行，Windows 还会锁住 `target/debug/narcard-editor.exe`。这种情况下先正常关闭编辑器窗口，再重新执行 `npm run tauri:dev`。不要同时启动多个指向同一构建目录的开发会话。
 
-### 3. `Get-CimInstance: Access denied`
+### 3. Astro/Vite 文件监听 `EBUSY`
+
+桌面编辑器运行时，WebView2 会锁定 Cookies、浏览器指标和 GPU 缓存等 profile 文件。旧配置下，在仓库根目录运行 `npm run dev` 时，Astro/Vite 仍会扫描嵌套的 Tauri `target/` 目录，因此可能反复输出 `EBUSY: resource busy or locked`。
+
+根目录的 `astro.config.mjs` 现在会排除桌面编辑器依赖、构建产物、生成目录和 Tauri `target/`。如果修改配置时开发服务器已经启动，需要先按 `Ctrl+C`，再重新启动：
+
+```powershell
+cd D:\path\to\NarCard3
+npm run dev
+```
+
+该规则只影响开发文件监听，不会删除 WebView2 数据、终止桌面编辑器或改变生产构建结果。
+
+### 4. `Get-CimInstance: Access denied`
 
 这个提示通常出现在 Tauri CLI 尝试清理失败的子进程时，是受限终端无法枚举全部系统进程产生的次级错误。应先查看它之前出现的第一条 Rust、windres 或 WebView2 错误；`Get-CimInstance` 通常不是构建失败的根因。
 

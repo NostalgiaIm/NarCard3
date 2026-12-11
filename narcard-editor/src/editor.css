@@ -600,6 +600,32 @@ button, a, .app-name, .bar-btn, .tag-pill, .tool-btn, .md-body h1, .md-body h2, 
   padding: 0 10px;
 }
 
+.sample-preference {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 6px;
+  color: var(--text-ghost);
+  font-family: var(--font-sharp);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sample-preference:hover {
+  color: var(--gold);
+}
+
+.sample-preference input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
 .tool-btn .caret {
   font-size: 8px;
   opacity: 0.55;

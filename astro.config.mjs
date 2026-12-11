@@ -15,4 +15,17 @@ export default defineConfig({
   devToolbar: {
     enabled: false,
   },
+  vite: {
+    server: {
+      watch: {
+        // WebView2 keeps profile and cache files locked while the desktop editor is running.
+        ignored: [
+          '**/narcard-editor/node_modules/**',
+          '**/narcard-editor/dist/**',
+          '**/narcard-editor/src-tauri/gen/**',
+          '**/narcard-editor/src-tauri/target/**',
+        ],
+      },
+    },
+  },
 });
