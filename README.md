@@ -199,7 +199,7 @@ The independent `narcard-editor/` project adds native project access while keepi
 <details>
 <summary>Desktop editor capabilities and setup</summary>
 
-The prototype supports project validation, safe slug and date checks, duplicate detection, external-change detection, Markdown file creation and replacement, `.bak` backups, temporary-file replacement, basic Markdown preview, WebP cover compression, and Git commit/push workflows.
+The prototype supports project validation, safe slug and date checks, duplicate detection, external-change detection, Markdown file creation and replacement, `.bak` backups, temporary-file replacement, Markdown preview, an optional startup sample, WebP cover compression, and Git commit/push workflows. Empty drafts remain empty after restart, and the toolbar can disable automatic sample loading for future new documents.
 
 Install and run:
 
