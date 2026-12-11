@@ -69,6 +69,26 @@ const evaluate = async (expression) => {
   if (response.result?.exceptionDetails) throw new Error(response.result.exceptionDetails.text);
   return response.result?.result?.value;
 };
+
+const waitFor = async (expression, timeout = 8000, interval = 200) => {
+  const deadline = Date.now() + timeout;
+  let lastError = null;
+
+  while (Date.now() < deadline) {
+    try {
+      if (await evaluate(expression)) return true;
+      lastError = null;
+    } catch (error) {
+      lastError = error;
+    }
+
+    await sleep(interval);
+  }
+
+  if (lastError) throw lastError;
+  return false;
+};
+
 const go = async (path, wait = 1400) => {
   await send('Page.navigate', { url: `${BASE}${path}` });
   await sleep(wait);
@@ -129,14 +149,14 @@ await check('手机导航按钮可见', () =>
 await send('Emulation.clearDeviceMetricsOverride');
 await go('/#article/markdown-editor-complete-showcase', 1900);
 await check('SPA 文章启用笔记目录与 5 个阅读工具', () =>
-  evaluate(
+  waitFor(
     `!document.querySelector('[data-view="article"]').hidden
       && !!document.querySelector('.spa-note-rail')
       && document.querySelectorAll('.article-tools .tool-btn').length === 5`,
   ),
 );
 await check('SPA 文章正文由 Markdown 渲染', () =>
-  evaluate(`document.querySelector('.md-body')?.textContent.length>500`),
+  waitFor(`document.querySelector('.md-body')?.textContent.length>500`),
 );
 
 await go('/blog/markdown-editor-complete-showcase/', 1700);
@@ -144,12 +164,12 @@ await check('独立文章页启用目录与共享笔记模式', () =>
   evaluate(`!!document.querySelector('.toc') && !!document.querySelector('.note-tools')`),
 );
 await check('完整功能展示文章已升级新版 Callout', () =>
-  evaluate(
+  waitFor(
     `document.querySelectorAll('.nc-callout').length>=8 && document.querySelectorAll('.callout').length===0`,
   ),
 );
 await check('完整功能展示文章代码块带常亮复制按钮', () =>
-  evaluate(`document.querySelectorAll('pre .md-code-copy').length>=8`),
+  waitFor(`document.querySelectorAll('pre .md-code-copy').length>=8`),
 );
 
 await go('/callouts/');
