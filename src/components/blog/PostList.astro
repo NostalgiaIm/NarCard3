@@ -24,7 +24,9 @@ const {
       </p>
     ) : (
       <ul class="post-list">
-        {posts.map((post) => <PostCard {post} />)}
+        {posts.map((post) => (
+          <PostCard {post} />
+        ))}
       </ul>
     )}
   </div>

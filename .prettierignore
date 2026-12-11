@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.astro/
+narcard-editor/node_modules/
+narcard-editor/dist/
+narcard-editor/src-tauri/target/
+narcard-editor/src-tauri/gen/
+package-lock.json
+narcard-editor/package-lock.json
+src/data/posts.ts
+
+# Legacy large pages are migrated by section, not through a review-hostile full-file rewrite.
+src/pages/index.astro
+src/pages/404.astro
+src/pages/read-mode.astro
+src/pages/markdown-theme.astro
+src/styles/global.scss
+narcard-editor/src/editor.css
+readmode/

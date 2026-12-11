@@ -86,7 +86,10 @@ body.callout-lab {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
+  transition:
+    color 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
 }
 
 .lab-btn:hover,
@@ -140,9 +143,7 @@ body.callout-lab {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-stroke: 0.7px rgba(255, 241, 208, 0.28);
-  filter:
-    drop-shadow(0 1px 0 rgba(0, 0, 0, 0.95))
-    drop-shadow(0 8px 24px rgba(0, 0, 0, 0.5));
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.95)) drop-shadow(0 8px 24px rgba(0, 0, 0, 0.5));
 }
 
 .lab-hero h1 em {
@@ -325,8 +326,7 @@ body.callout-lab {
   padding: 26px;
   border: 1px solid var(--border-soft);
   border-radius: 10px;
-  background:
-    linear-gradient(160deg, rgba(26, 21, 44, 0.5), rgba(9, 7, 18, 0.72));
+  background: linear-gradient(160deg, rgba(26, 21, 44, 0.5), rgba(9, 7, 18, 0.72));
 }
 
 .lab-anatomy-stage::before {
@@ -477,10 +477,20 @@ body.callout-lab {
   --nc-ink: #140807;
 }
 
-.lab-bloodmoon .nc--tip { --nc-accent: #e8a040; --nc-glow: rgba(232, 160, 64, 0.22); }
-.lab-bloodmoon .nc--question { --nc-accent: #e0a85a; }
-.lab-bloodmoon .nc--warning { --nc-accent: #e89a50; --nc-glow: rgba(232, 154, 80, 0.24); }
-.lab-bloodmoon .nc--danger { --nc-accent: #d04a4a; }
+.lab-bloodmoon .nc--tip {
+  --nc-accent: #e8a040;
+  --nc-glow: rgba(232, 160, 64, 0.22);
+}
+.lab-bloodmoon .nc--question {
+  --nc-accent: #e0a85a;
+}
+.lab-bloodmoon .nc--warning {
+  --nc-accent: #e89a50;
+  --nc-glow: rgba(232, 154, 80, 0.24);
+}
+.lab-bloodmoon .nc--danger {
+  --nc-accent: #d04a4a;
+}
 
 /* ---------- 用法 ---------- */
 .lab-usage {
@@ -509,10 +519,19 @@ body.callout-lab {
   white-space: pre;
 }
 
-.lab-code .tok-kw { color: #c48bc4; }
-.lab-code .tok-str { color: #9ec48b; }
-.lab-code .tok-fn { color: #8bb8c4; }
-.lab-code .tok-cm { color: var(--text-faint); font-style: italic; }
+.lab-code .tok-kw {
+  color: #c48bc4;
+}
+.lab-code .tok-str {
+  color: #9ec48b;
+}
+.lab-code .tok-fn {
+  color: #8bb8c4;
+}
+.lab-code .tok-cm {
+  color: var(--text-faint);
+  font-style: italic;
+}
 
 .lab-code-caption {
   margin: 0 0 8px;
@@ -649,12 +668,23 @@ body.callout-lab {
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 1020px) {
-  .lab-grid { grid-template-columns: 1fr; }
-  .lab-anatomy { grid-template-columns: 1fr; gap: 26px; }
-  .lab-state-grid { grid-template-columns: 1fr; }
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+  .lab-anatomy {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .lab-state-grid {
+    grid-template-columns: 1fr;
+  }
   .lab-theme-grid,
-  .lab-usage { grid-template-columns: 1fr; }
-  .lab-jump { top: 56px; }
+  .lab-usage {
+    grid-template-columns: 1fr;
+  }
+  .lab-jump {
+    top: 56px;
+  }
 }
 
 @media (max-width: 700px) {
@@ -665,7 +695,9 @@ body.callout-lab {
   }
 
   .lab-crumb,
-  .lab-divider { display: none; }
+  .lab-divider {
+    display: none;
+  }
 
   .lab-tools {
     width: 100%;
@@ -688,9 +720,13 @@ body.callout-lab {
     padding: 24px 0 38px;
   }
 
-  .lab-hero h1 { font-size: clamp(46px, 15vw, 72px); }
+  .lab-hero h1 {
+    font-size: clamp(46px, 15vw, 72px);
+  }
 
-  .lab-lede { font-size: 17px; }
+  .lab-lede {
+    font-size: 17px;
+  }
 
   .lab-jump {
     position: static;
@@ -701,18 +737,26 @@ body.callout-lab {
     padding: 11px 2px;
   }
 
-  .lab-jump a { white-space: nowrap; }
+  .lab-jump a {
+    white-space: nowrap;
+  }
 
-  .lab-section { margin-top: 70px; }
+  .lab-section {
+    margin-top: 70px;
+  }
 
   .lab-section-head {
     grid-template-columns: 36px minmax(0, 1fr);
     gap: 10px;
   }
 
-  .lab-section-num { font-size: 22px; }
+  .lab-section-num {
+    font-size: 22px;
+  }
 
-  .lab-card-head { flex-wrap: wrap; }
+  .lab-card-head {
+    flex-wrap: wrap;
+  }
 
   .lab-card-note {
     flex-basis: 100%;
@@ -720,14 +764,24 @@ body.callout-lab {
     font-size: 12px;
   }
 
-  .lab-anatomy-stage { padding: 16px; }
+  .lab-anatomy-stage {
+    padding: 16px;
+  }
 
-  .lab-theme-panel { padding: 16px; }
+  .lab-theme-panel {
+    padding: 16px;
+  }
 
-  .lab-code { font-size: 10.5px; }
+  .lab-code {
+    font-size: 10.5px;
+  }
 
-  .lab-table { min-width: 520px; }
+  .lab-table {
+    min-width: 520px;
+  }
 
   .lab-table th,
-  .lab-table td { padding: 7px 6px; }
+  .lab-table td {
+    padding: 7px 6px;
+  }
 }

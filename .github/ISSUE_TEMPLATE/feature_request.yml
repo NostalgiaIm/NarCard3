@@ -1,6 +1,6 @@
 name: Feature request
 description: Suggest a focused improvement for NarCard3
-title: "[Feature]: "
+title: '[Feature]: '
 labels:
   - enhancement
 body:

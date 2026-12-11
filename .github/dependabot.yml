@@ -6,7 +6,7 @@ updates:
     schedule:
       interval: weekly
       day: monday
-      time: "09:00"
+      time: '09:00'
       timezone: America/Chicago
     open-pull-requests-limit: 5
     groups:
@@ -20,7 +20,7 @@ updates:
     schedule:
       interval: weekly
       day: monday
-      time: "09:15"
+      time: '09:15'
       timezone: America/Chicago
     open-pull-requests-limit: 5
     groups:
@@ -34,7 +34,7 @@ updates:
     schedule:
       interval: weekly
       day: monday
-      time: "09:30"
+      time: '09:30'
       timezone: America/Chicago
     open-pull-requests-limit: 5
     groups:
@@ -47,6 +47,6 @@ updates:
     directory: /
     schedule:
       interval: monthly
-      time: "10:00"
+      time: '10:00'
       timezone: America/Chicago
     open-pull-requests-limit: 3

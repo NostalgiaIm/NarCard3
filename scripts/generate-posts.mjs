@@ -44,7 +44,10 @@ function parseFrontmatter(source, fileName) {
 // 去除 YAML 字符串外围引号并恢复常见转义字符。
 function parseString(value) {
   const text = String(value ?? '').trim();
-  if ((text.startsWith('"') && text.endsWith('"')) || (text.startsWith("'") && text.endsWith("'"))) {
+  if (
+    (text.startsWith('"') && text.endsWith('"')) ||
+    (text.startsWith("'") && text.endsWith("'"))
+  ) {
     return text.slice(1, -1).replace(/\\([\\"'])/g, '$1');
   }
   return text;
@@ -97,8 +100,17 @@ function toPost(fileName, fields) {
 
   const iso = parseDate(fields, fileName);
   const date = new Date(`${iso}T00:00:00Z`);
-  const short = date.toLocaleDateString('en-US', { month: 'short', day: '2-digit', timeZone: 'UTC' });
-  const display = date.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric', timeZone: 'UTC' });
+  const short = date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: '2-digit',
+    timeZone: 'UTC',
+  });
+  const display = date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: '2-digit',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
   const draft = parseString(fields.draft).toLowerCase() === 'true';
   if (draft) return null;
 

@@ -64,10 +64,10 @@ English is the canonical language for project policy and implementation details.
 
 The following user-facing documents are intentionally maintained as complete English/Chinese pairs and must be updated together in the same pull request:
 
-| English | Simplified Chinese |
-| --- | --- |
-| `README.md` | `README.zh-CN.md` |
-| `narcard-editor/README.md` | `narcard-editor/README.zh-CN.md` |
+| English                                                 | Simplified Chinese                                            |
+| ------------------------------------------------------- | ------------------------------------------------------------- |
+| `README.md`                                             | `README.zh-CN.md`                                             |
+| `narcard-editor/README.md`                              | `narcard-editor/README.zh-CN.md`                              |
 | `narcard-editor/docs/ONE_CLICK_SETUP_IMPLEMENTATION.md` | `narcard-editor/docs/ONE_CLICK_SETUP_IMPLEMENTATION.zh-CN.md` |
 
 `SECURITY.md`, `CONTRIBUTING.md`, and `ROADMAP.md` use a canonical English body with a concise Chinese summary in the same file. Update that summary whenever policy, required commands, security channels, or release gates change. Run `npm run check:docs` before submitting documentation changes.

@@ -20,10 +20,14 @@ const isCurrent = (href: string) => {
 <header class="site-header">
   <div class="container">
     <div class="site-header-inner">
-      <a href="/" class="logo" aria-label={`${site.name} home`}>{site.name}</a>
+      <a href="/" class="logo" aria-label={`${site.name} home`}>
+        {site.name}
+      </a>
       <nav class="site-nav" aria-label="Primary navigation">
         {navItems.map((item) => (
-          <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+          <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
         ))}
       </nav>
     </div>

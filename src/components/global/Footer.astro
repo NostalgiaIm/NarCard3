@@ -17,9 +17,13 @@ const footerLinks = [
     <p class="footer-text">Written in the dark, for those who read there.</p>
     <ul class="footer-links">
       {footerLinks.map((link) => (
-        <li><a href={link.href}>{link.label}</a></li>
+        <li>
+          <a href={link.href}>{link.label}</a>
+        </li>
       ))}
     </ul>
-    <p class="footer-copy">© {year} {site.name} · Built with Astro</p>
+    <p class="footer-copy">
+      © {year} {site.name} · Built with Astro
+    </p>
   </div>
 </footer>

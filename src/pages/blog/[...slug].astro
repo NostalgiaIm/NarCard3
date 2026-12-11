@@ -57,7 +57,9 @@ const calloutPayload = JSON.stringify({
   publishDate={pubDate}
   updatedDate={updatedDate}
 >
-  <div class="note-progress" aria-hidden="true"><span id="noteProgress"></span></div>
+  <div class="note-progress" aria-hidden="true">
+    <span id="noteProgress"></span>
+  </div>
 
   <main class="note-shell">
     <nav class="note-crumbs" aria-label="当前位置">
@@ -76,7 +78,16 @@ const calloutPayload = JSON.stringify({
       <div class="note-meta">
         <span>{dateStr}</span>
         <span>{readTime} min read</span>
-        {updatedDate && <span>Updated {updatedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>}
+        {updatedDate && (
+          <span>
+            Updated{' '}
+            {updatedDate.toLocaleDateString('en-US', {
+              month: 'short',
+              day: 'numeric',
+              year: 'numeric',
+            })}
+          </span>
+        )}
       </div>
 
       {tagList.length > 0 && (
@@ -100,7 +111,9 @@ const calloutPayload = JSON.stringify({
         <aside class="note-rail" aria-label="文章目录">
           <TableOfContents headings={headings} />
           <div class="note-rail-foot">
-            <a href="#top" class="note-rail-top">↑ 回到顶部</a>
+            <a href="#top" class="note-rail-top">
+              ↑ 回到顶部
+            </a>
           </div>
         </aside>
       )}
@@ -113,19 +126,27 @@ const calloutPayload = JSON.stringify({
         </div>
 
         <div class="note-actions">
-          <a class="note-action" href="/#archive">← Archive</a>
-          <a class="note-action" href="/#tags">Index of tags →</a>
+          <a class="note-action" href="/#archive">
+            ← Archive
+          </a>
+          <a class="note-action" href="/#tags">
+            Index of tags →
+          </a>
         </div>
       </article>
     </div>
 
     {related.length > 0 && (
       <section class="note-related-block note-appendix" aria-labelledby="relatedNotesTitle">
-        <div class="note-appendix-title" id="relatedNotesTitle">Related notes</div>
+        <div class="note-appendix-title" id="relatedNotesTitle">
+          Related notes
+        </div>
         <div class="note-related-grid">
           {related.map(({ post: item }) => (
             <a class="note-related-card" href={`/#article/${encodeURIComponent(item.slug)}`}>
-              <span class="note-related-meta">{item.display} · {item.category}</span>
+              <span class="note-related-meta">
+                {item.display} · {item.category}
+              </span>
               <span class="note-related-title">{item.title}</span>
               <span class="note-related-excerpt">{item.excerpt}</span>
               <span class="note-related-arrow">Read →</span>
@@ -136,14 +157,22 @@ const calloutPayload = JSON.stringify({
     )}
 
     <div class="note-tools" role="toolbar" aria-label="阅读工具">
-      <button class="note-tool" id="noteFocusBtn" type="button" aria-pressed="false" title="专注阅读">
-        <span aria-hidden="true">◐</span><span class="note-tool-label">专注</span>
+      <button
+        class="note-tool"
+        id="noteFocusBtn"
+        type="button"
+        aria-pressed="false"
+        title="专注阅读"
+      >
+        <span aria-hidden="true">◐</span>
+        <span class="note-tool-label">专注</span>
       </button>
       <button class="note-tool" id="noteSizeBtn" type="button" title="切换字号">
         <span aria-hidden="true">Aa</span>
       </button>
       <button class="note-tool" id="noteCopyBtn" type="button" title="复制链接">
-        <span aria-hidden="true">⧉</span><span class="note-tool-label">链接</span>
+        <span aria-hidden="true">⧉</span>
+        <span class="note-tool-label">链接</span>
       </button>
       <button class="note-tool" id="noteTopBtn" type="button" title="回到顶部">
         <span aria-hidden="true">↑</span>
@@ -151,8 +180,12 @@ const calloutPayload = JSON.stringify({
     </div>
 
     <footer class="note-footer">
-      <div class="note-footer-sigil" aria-hidden="true">❦</div>
-      <p>Published in <a href={`/#tags`}>{category}</a> · {site.name}</p>
+      <div class="note-footer-sigil" aria-hidden="true">
+        ❦
+      </div>
+      <p>
+        Published in <a href={`/#tags`}>{category}</a> · {site.name}
+      </p>
       <p class="note-footer-copy">If this page helped you, the archive is always open.</p>
     </footer>
   </main>
@@ -207,8 +240,12 @@ const calloutPayload = JSON.stringify({
     transition: color 0.3s;
   }
 
-  .note-crumbs a:hover { color: var(--gold); }
-  .note-crumb-current { color: var(--gold); }
+  .note-crumbs a:hover {
+    color: var(--gold);
+  }
+  .note-crumb-current {
+    color: var(--gold);
+  }
 
   .note-header {
     position: relative;
@@ -249,7 +286,14 @@ const calloutPayload = JSON.stringify({
     font-weight: 400;
     line-height: 1.02;
     color: transparent;
-    background-image: linear-gradient(180deg, #fff7e0 0%, #f0d79c 30%, #c9a05a 55%, #e9cf96 76%, #a57b36 100%);
+    background-image: linear-gradient(
+      180deg,
+      #fff7e0 0%,
+      #f0d79c 30%,
+      #c9a05a 55%,
+      #e9cf96 76%,
+      #a57b36 100%
+    );
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-stroke: 0.5px rgba(255, 241, 208, 0.22);
@@ -259,7 +303,9 @@ const calloutPayload = JSON.stringify({
   }
 
   @supports not (background-clip: text) {
-    .note-title { color: var(--gold-bright); }
+    .note-title {
+      color: var(--gold-bright);
+    }
   }
 
   .note-lede {
@@ -308,10 +354,15 @@ const calloutPayload = JSON.stringify({
     font-size: 10px;
     letter-spacing: 0.14em;
     text-decoration: none;
-    transition: color 0.3s, border-color 0.3s;
+    transition:
+      color 0.3s,
+      border-color 0.3s;
   }
 
-  .note-tags a:hover { color: var(--gold-bright); border-color: var(--gold); }
+  .note-tags a:hover {
+    color: var(--gold-bright);
+    border-color: var(--gold);
+  }
 
   .note-cover {
     max-width: 860px;
@@ -361,8 +412,13 @@ const calloutPayload = JSON.stringify({
     scrollbar-color: rgba(201, 169, 110, 0.3) transparent;
   }
 
-  .note-rail :global(.toc-title) { font-size: 9px; }
-  .note-rail :global(.toc a) { font-size: 11px; padding: 5px 8px; }
+  .note-rail :global(.toc-title) {
+    font-size: 9px;
+  }
+  .note-rail :global(.toc a) {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
 
   .note-rail-foot {
     margin-top: 14px;
@@ -378,7 +434,9 @@ const calloutPayload = JSON.stringify({
     text-decoration: none;
   }
 
-  .note-rail-top:hover { color: var(--gold); }
+  .note-rail-top:hover {
+    color: var(--gold);
+  }
 
   /* 正文阅读面板：让文字从粒子背景中脱离出来 */
   .note-body {
@@ -387,8 +445,7 @@ const calloutPayload = JSON.stringify({
     padding: 44px 48px 52px;
     border: 1px solid var(--border-deep);
     border-radius: 6px;
-    background:
-      linear-gradient(180deg, rgba(11, 8, 23, 0.78) 0%, rgba(9, 6, 18, 0.9) 100%);
+    background: linear-gradient(180deg, rgba(11, 8, 23, 0.78) 0%, rgba(9, 6, 18, 0.9) 100%);
     box-shadow:
       0 30px 80px rgba(0, 0, 0, 0.4),
       inset 0 1px 0 rgba(255, 255, 255, 0.03);
@@ -433,10 +490,15 @@ const calloutPayload = JSON.stringify({
     letter-spacing: 0.16em;
     text-transform: uppercase;
     text-decoration: none;
-    transition: color 0.3s, border-color 0.3s;
+    transition:
+      color 0.3s,
+      border-color 0.3s;
   }
 
-  .note-action:hover { color: var(--gold); border-color: var(--gold); }
+  .note-action:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+  }
 
   /* 悬浮工具栏 */
   .note-tools {
@@ -466,7 +528,11 @@ const calloutPayload = JSON.stringify({
     letter-spacing: 0.12em;
     cursor: pointer;
     backdrop-filter: blur(8px);
-    transition: color 0.3s, border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+    transition:
+      color 0.3s,
+      border-color 0.3s,
+      box-shadow 0.3s,
+      transform 0.3s;
   }
 
   .note-tool:hover,
@@ -477,10 +543,14 @@ const calloutPayload = JSON.stringify({
     transform: translateY(-2px);
   }
 
-  .note-tool-label { display: none; }
+  .note-tool-label {
+    display: none;
+  }
 
   @media (min-width: 1100px) {
-    .note-tool-label { display: inline; }
+    .note-tool-label {
+      display: inline;
+    }
   }
 
   .note-footer {
@@ -494,9 +564,23 @@ const calloutPayload = JSON.stringify({
     letter-spacing: 0.14em;
   }
 
-  .note-footer-sigil { margin-bottom: 12px; color: var(--gold); font-size: 18px; letter-spacing: 0; }
-  .note-footer a { color: var(--gold); text-decoration: none; }
-  .note-footer-copy { margin-top: 8px; color: var(--text-ghost); font-family: var(--font-serif); font-style: italic; letter-spacing: 0.02em; }
+  .note-footer-sigil {
+    margin-bottom: 12px;
+    color: var(--gold);
+    font-size: 18px;
+    letter-spacing: 0;
+  }
+  .note-footer a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .note-footer-copy {
+    margin-top: 8px;
+    color: var(--text-ghost);
+    font-family: var(--font-serif);
+    font-style: italic;
+    letter-spacing: 0.02em;
+  }
 
   .note-toast {
     position: fixed;
@@ -514,39 +598,91 @@ const calloutPayload = JSON.stringify({
     opacity: 0;
     transform: translate(-50%, 10px);
     pointer-events: none;
-    transition: opacity 0.3s, transform 0.3s;
+    transition:
+      opacity 0.3s,
+      transform 0.3s;
   }
 
-  .note-toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .note-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 
   /* 专注模式：隐藏周围的一切，只留文字 */
   :global(body.note-focus) .note-crumbs,
   :global(body.note-focus) .note-footer,
-  :global(body.note-focus) .note-rail { display: none; }
+  :global(body.note-focus) .note-rail {
+    display: none;
+  }
 
-  :global(body.note-focus) .note-shell { width: min(780px, calc(100% - 40px)); padding-top: 56px; }
-  :global(body.note-focus) .note-header { margin-bottom: 40px; }
-  :global(body.note-focus) .note-grid.has-rail { grid-template-columns: minmax(0, 1fr); }
-  :global(body.note-focus) .note-body { border-color: transparent; background: transparent; box-shadow: none; padding: 0; backdrop-filter: none; }
-  :global(body.note-focus) .note-body::before { display: none; }
-  :global(body.note-focus) .note-tools { opacity: 0.45; }
-  :global(body.note-focus) .note-tools:hover { opacity: 1; }
+  :global(body.note-focus) .note-shell {
+    width: min(780px, calc(100% - 40px));
+    padding-top: 56px;
+  }
+  :global(body.note-focus) .note-header {
+    margin-bottom: 40px;
+  }
+  :global(body.note-focus) .note-grid.has-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :global(body.note-focus) .note-body {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    backdrop-filter: none;
+  }
+  :global(body.note-focus) .note-body::before {
+    display: none;
+  }
+  :global(body.note-focus) .note-tools {
+    opacity: 0.45;
+  }
+  :global(body.note-focus) .note-tools:hover {
+    opacity: 1;
+  }
 
-  :global(body[data-reading-size='sm']) .note-body { font-size: 18px; }
-  :global(body[data-reading-size='lg']) .note-body { font-size: 22px; }
+  :global(body[data-reading-size='sm']) .note-body {
+    font-size: 18px;
+  }
+  :global(body[data-reading-size='lg']) .note-body {
+    font-size: 22px;
+  }
 
   @media (max-width: 1080px) {
-    .note-grid.has-rail { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-    .note-rail { position: static; order: -1; }
-    .note-rail :global(.toc) { max-height: none; }
+    .note-grid.has-rail {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+    .note-rail {
+      position: static;
+      order: -1;
+    }
+    .note-rail :global(.toc) {
+      max-height: none;
+    }
   }
 
   @media (max-width: 720px) {
-    .note-shell { width: calc(100% - 28px); padding: 72px 0 96px; }
-    .note-body { padding: 28px 20px 36px; font-size: 18px; border-radius: 4px; }
-    .note-title { font-size: clamp(38px, 10vw, 56px); }
-    .note-tools { right: 12px; bottom: 12px; }
-    .note-crumbs { margin-bottom: 28px; }
+    .note-shell {
+      width: calc(100% - 28px);
+      padding: 72px 0 96px;
+    }
+    .note-body {
+      padding: 28px 20px 36px;
+      font-size: 18px;
+      border-radius: 4px;
+    }
+    .note-title {
+      font-size: clamp(38px, 10vw, 56px);
+    }
+    .note-tools {
+      right: 12px;
+      bottom: 12px;
+    }
+    .note-crumbs {
+      margin-bottom: 28px;
+    }
   }
 </style>
 <script is:inline>
@@ -560,9 +696,16 @@ const calloutPayload = JSON.stringify({
       if (bar) bar.style.width = (height > 0 ? Math.min(scrollTop / height, 1) * 100 : 0) + '%';
       ticking = false;
     }
-    window.addEventListener('scroll', function () {
-      if (!ticking) { requestAnimationFrame(updateProgress); ticking = true; }
-    }, { passive: true });
+    window.addEventListener(
+      'scroll',
+      function () {
+        if (!ticking) {
+          requestAnimationFrame(updateProgress);
+          ticking = true;
+        }
+      },
+      { passive: true },
+    );
     updateProgress();
 
     /* 工具条 */
@@ -582,7 +725,9 @@ const calloutPayload = JSON.stringify({
       el.textContent = message;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1800);
+      toastTimer = setTimeout(function () {
+        el.classList.remove('show');
+      }, 1800);
     }
 
     if (focusBtn) {
@@ -616,8 +761,12 @@ const calloutPayload = JSON.stringify({
         var url = location.href;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(
-            function () { showToast('链接已复制'); },
-            function () { showToast('复制失败，请手动复制地址栏'); }
+            function () {
+              showToast('链接已复制');
+            },
+            function () {
+              showToast('复制失败，请手动复制地址栏');
+            },
           );
         } else {
           showToast('请手动复制地址栏');
@@ -625,7 +774,10 @@ const calloutPayload = JSON.stringify({
       });
     }
 
-    if (topBtn) topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    if (topBtn)
+      topBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
   })();
 </script>
 <script is:inline>
@@ -641,7 +793,9 @@ const calloutPayload = JSON.stringify({
       toastEl.textContent = message;
       toastEl.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+      toastTimer = setTimeout(function () {
+        toastEl.classList.remove('show');
+      }, 1800);
     }
 
     function copyText(text) {
@@ -660,7 +814,9 @@ const calloutPayload = JSON.stringify({
           document.execCommand('copy');
           area.remove();
           resolve();
-        } catch (err) { reject(err); }
+        } catch (err) {
+          reject(err);
+        }
       });
     }
 
@@ -678,12 +834,19 @@ const calloutPayload = JSON.stringify({
         event.preventDefault();
         event.stopPropagation();
         var url = window.location.origin + window.location.pathname + '#' + heading.id;
-        copyText(url).then(function () {
-          showToast('小节链接已复制');
-          try { history.replaceState(null, '', '#' + heading.id); } catch (err) { /* 忽略 */ }
-        }, function () {
-          showToast('复制失败，请手动复制地址栏');
-        });
+        copyText(url).then(
+          function () {
+            showToast('小节链接已复制');
+            try {
+              history.replaceState(null, '', '#' + heading.id);
+            } catch (err) {
+              /* 忽略 */
+            }
+          },
+          function () {
+            showToast('复制失败，请手动复制地址栏');
+          },
+        );
       });
       heading.appendChild(button);
     });
@@ -709,20 +872,27 @@ const calloutPayload = JSON.stringify({
         var value = code.textContent || '';
         if (!navigator.clipboard || !navigator.clipboard.writeText) {
           button.textContent = '请手动复制';
-          window.setTimeout(function () { button.textContent = '⧉ 复制'; }, 1400);
-          return;
-        }
-        navigator.clipboard.writeText(value).then(function () {
-          button.textContent = '✓ 已复制';
-          button.classList.add('is-copied');
           window.setTimeout(function () {
             button.textContent = '⧉ 复制';
-            button.classList.remove('is-copied');
           }, 1400);
-        }, function () {
-          button.textContent = '复制失败';
-          window.setTimeout(function () { button.textContent = '⧉ 复制'; }, 1400);
-        });
+          return;
+        }
+        navigator.clipboard.writeText(value).then(
+          function () {
+            button.textContent = '✓ 已复制';
+            button.classList.add('is-copied');
+            window.setTimeout(function () {
+              button.textContent = '⧉ 复制';
+              button.classList.remove('is-copied');
+            }, 1400);
+          },
+          function () {
+            button.textContent = '复制失败';
+            window.setTimeout(function () {
+              button.textContent = '⧉ 复制';
+            }, 1400);
+          },
+        );
       });
       pre.appendChild(button);
     });
@@ -737,9 +907,15 @@ const calloutPayload = JSON.stringify({
     if (!dataEl || !root) return;
 
     var data;
-    try { data = JSON.parse(dataEl.textContent || '{}'); } catch (err) { return; }
+    try {
+      data = JSON.parse(dataEl.textContent || '{}');
+    } catch (err) {
+      return;
+    }
     var types = {};
-    (data.types || []).forEach(function (item) { types[item.key] = item; });
+    (data.types || []).forEach(function (item) {
+      types[item.key] = item;
+    });
     var aliases = data.aliases || {};
 
     function esc(value) {
@@ -761,13 +937,19 @@ const calloutPayload = JSON.stringify({
       div.setAttribute('aria-label', display + (title ? ' · ' + title : ''));
       div.innerHTML =
         '<div class="nc-head">' +
-          '<span class="nc-sigil" aria-hidden="true"><svg viewBox="0 0 24 24">' + meta.icon + '</svg></span>' +
-          '<span class="nc-head-text">' +
-            '<span class="nc-kicker">' + esc(display) + '</span>' +
-            (title ? '<span class="nc-title">' + esc(title) + '</span>' : '') +
-          '</span>' +
+        '<span class="nc-sigil" aria-hidden="true"><svg viewBox="0 0 24 24">' +
+        meta.icon +
+        '</svg></span>' +
+        '<span class="nc-head-text">' +
+        '<span class="nc-kicker">' +
+        esc(display) +
+        '</span>' +
+        (title ? '<span class="nc-title">' + esc(title) + '</span>' : '') +
+        '</span>' +
         '</div>' +
-        '<div class="nc-body">' + bodyHtml + '</div>';
+        '<div class="nc-body">' +
+        bodyHtml +
+        '</div>';
       return div;
     }
 
@@ -792,7 +974,9 @@ const calloutPayload = JSON.stringify({
       if (titleEl) titleEl.remove();
 
       var display = meta.label;
-      var sameAsType = !oldTitle || oldTitle.toLowerCase() === display.toLowerCase() ||
+      var sameAsType =
+        !oldTitle ||
+        oldTitle.toLowerCase() === display.toLowerCase() ||
         (key === 'danger' && oldTitle.toLowerCase() === 'caution');
       var title = sameAsType ? '' : oldTitle;
       var div = buildCallout(meta, display, title, el.innerHTML);

@@ -6,12 +6,12 @@ NarCard3 是 Astro 静态站点。Beta 演示阶段建议部署到 Vercel、Netl
 
 ## Build settings / 构建设置
 
-| Setting | Value |
-| --- | --- |
-| Runtime | Node.js 22.23.4 or a compatible 24.12+ release |
-| Install command | `npm ci` |
-| Build command | `npm run build` |
-| Output directory | `dist` |
+| Setting          | Value                                          |
+| ---------------- | ---------------------------------------------- |
+| Runtime          | Node.js 22.23.4 or a compatible 24.12+ release |
+| Install command  | `npm ci`                                       |
+| Build command    | `npm run build`                                |
+| Output directory | `dist`                                         |
 
 ## Environment / 环境变量
 

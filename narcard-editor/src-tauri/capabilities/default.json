@@ -3,8 +3,5 @@
   "identifier": "default",
   "description": "NarCard Editor minimal desktop permissions",
   "windows": ["main"],
-  "permissions": [
-    "core:default",
-    "dialog:default"
-  ]
+  "permissions": ["core:default", "dialog:default"]
 }

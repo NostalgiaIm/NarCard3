@@ -64,7 +64,9 @@ for (const pair of bilingualPairs) {
       problems.push(`${pair.chinese} must link to ${pair.english}`);
     }
   } catch (error) {
-    problems.push(`Unable to read bilingual pair ${pair.english} / ${pair.chinese}: ${error.message}`);
+    problems.push(
+      `Unable to read bilingual pair ${pair.english} / ${pair.chinese}: ${error.message}`,
+    );
   }
 }
 
@@ -101,5 +103,7 @@ if (problems.length > 0) {
   for (const problem of problems) console.error(`- ${problem}`);
   process.exitCode = 1;
 } else {
-  console.log(`Documentation checks passed: ${requiredFiles.length} required files and ${bilingualPairs.length} bilingual pairs.`);
+  console.log(
+    `Documentation checks passed: ${requiredFiles.length} required files and ${bilingualPairs.length} bilingual pairs.`,
+  );
 }

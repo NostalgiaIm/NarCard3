@@ -78,11 +78,11 @@ NarCard3 将具有舞台感的视觉系统与实用的静态内容工作流结�
 
 添加 GIF 时，将文件放入 `docs/media/`，并把对应的隐藏注释替换为：
 
-~~~html
+```html
 <p align="center">
   <img src="./docs/media/showcase-example.gif" alt="对演示功能的简短说明" width="100%" />
 </p>
-~~~
+```
 
 建议每个 GIF 只聚焦一个功能，裁掉无关区域并适当压缩，避免仓库首页加载过慢。
 
@@ -96,29 +96,29 @@ NarCard3 将具有舞台感的视觉系统与实用的静态内容工作流结�
 
 ### 本地运行
 
-~~~bash
+```bash
 git clone https://github.com/NostalgiaIm/NarCard3.git
 cd NarCard3
 npm ci
 npm run dev
-~~~
+```
 
 常用本地入口：
 
-| 地址 | 用途 |
-| --- | --- |
-| `http://localhost:4321/` | 主网站 |
-| `http://localhost:4321/read-mode/` | 沉浸式阅览空间 |
+| 地址                                | 用途             |
+| ----------------------------------- | ---------------- |
+| `http://localhost:4321/`            | 主网站           |
+| `http://localhost:4321/read-mode/`  | 沉浸式阅览空间   |
 | `http://localhost:4321/editor.html` | 独立浏览器编辑器 |
 
 ### 检查与构建
 
-~~~bash
+```bash
 npm run check:docs
 npm run check
 npm run build
 npm run preview
-~~~
+```
 
 生产构建输出到 `dist/`，该目录已排除在 Git 提交之外。
 
@@ -126,17 +126,17 @@ npm run preview
 
 Markdown 是文章的唯一事实来源。
 
-~~~text
+```text
 src/content/blog/*.md
         │
         ├── Astro 内容集合 ──────────> 标准文章页面
         ├── 阅览模式渲染 ────────────> /read-mode/
         └── scripts/generate-posts.mjs ─> src/data/posts.ts
-~~~
+```
 
 在 `src/content/blog/` 中创建文章：
 
-~~~md
+```md
 ---
 title: A New Example Entry
 description: A short description for this article.
@@ -147,15 +147,15 @@ draft: false
 ---
 
 Write your article here.
-~~~
+```
 
 `src/data/posts.ts` 会在每次生产构建前自动生成，请勿手动修改。生成器读取 `title`、`description`、`pubDate`（或 `date`）、`tags`、`category`、`cover`、`coverAlt`、`coverPosition`、`variant` 和 `draft`；草稿文章不会进入公开数据。
 
 需要时可以手动运行：
 
-~~~bash
+```bash
 npm run generate:posts
-~~~
+```
 
 ## 阅览模式
 
@@ -199,19 +199,19 @@ File System Access API 始终要求用户主动选择目录并授予浏览器权
 
 安装并运行：
 
-~~~bash
+```bash
 cd narcard-editor
 npm ci
 npm run tauri:dev
-~~~
+```
 
 Windows 推荐配置方式：
 
-~~~powershell
+```powershell
 cd narcard-editor
 .\setup-windows.cmd
 .\start-editor-windows.cmd
-~~~
+```
 
 Windows 开发需要 Rust/Cargo、Microsoft C++ Build Tools 和 WebView2。第一次测试写入时，请先使用可丢弃的项目副本。
 
@@ -226,7 +226,7 @@ Windows 开发需要 Rust/Cargo、Microsoft C++ Build Tools 和 WebView2。第�
 
 ## 项目架构
 
-~~~text
+```text
 src/
 ├── components/              # 全局、博客和 UI 组件
 ├── content/blog/            # Markdown 文章
@@ -245,7 +245,7 @@ narcard-editor/
 ├── src-tauri/               # Rust 命令、权限和 Tauri 配置
 ├── scripts/                 # Windows 配置实现
 └── docs/                    # 桌面端配置文档
-~~~
+```
 
 职责边界：
 
@@ -261,9 +261,9 @@ narcard-editor/
 
 复制 `.env.example` 为 `.env`，填写用于 canonical、RSS、sitemap、robots.txt、JSON-LD 和 Open Graph 的正式地址：
 
-~~~dotenv
+```dotenv
 PUBLIC_SITE_URL=https://your-deployed-site.example
-~~~
+```
 
 本地默认值是 `http://localhost:4321`，因此新克隆不会生成虚假的 `example.com` 站点信息。`.env.example` 也提供了可选的 QQ 群号和加群链接配置；留空时网站不会显示 QQ 入口。
 
@@ -273,11 +273,11 @@ PUBLIC_SITE_URL=https://your-deployed-site.example
 
 增量 Sass 层位于：
 
-~~~text
+```text
 src/styles/_tokens.scss
 src/styles/_mixins.scss
 src/styles/scss-enhancements.scss
-~~~
+```
 
 可复用样式优先放入共享 SCSS；页面专属行为则保留在对应 Astro 页面或组件附近。
 
@@ -291,11 +291,11 @@ GitHub Actions 始终检查 Astro 主站。Pull Request 只有在相关路径发
 
 这样可以让网站和文档类 PR 更快，同时保留受保护分支的完整验证。编辑器或 Rust 任务显示为跳过，表示对应项目未受影响，并不代表 CI 失败。创建 Pull Request 前，请运行与改动相关的检查：
 
-~~~bash
+```bash
 npm run check:docs
 npm run check
 npm run build
-~~~
+```
 
 如果修改了 Tauri，还需要运行桌面编辑器指南中列出的 Rust 格式、lint 和测试命令。
 

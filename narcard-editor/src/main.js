@@ -1,4 +1,11 @@
+/**
+ * 文件职责：连接 Tauri 文件命令与桌面编辑器表单，并维护加载、保存和导出状态。
+ * 失败信息统一由 runOperation 呈现在状态区和日志区。
+ */
+
 import '../styles.css';
+
+/* ================= §1 状态与基础工具 ================= */
 
 const isTauri = '__TAURI_INTERNALS__' in window;
 const $ = (id) => document.getElementById(id);
@@ -16,6 +23,9 @@ const state = {
 };
 
 const messageOf = (error) => error?.message || String(error);
+const ignoreReportedOperationError = () => {
+  // runOperation 已将失败展示在界面中；调用方只需阻止已报告的错误继续冒泡。
+};
 const log = (message, error = false) => {
   $('log').textContent = `${new Date().toLocaleTimeString()} ${message}`;
   $('log').style.color = error ? '#eaa6a6' : '';
@@ -79,9 +89,14 @@ const runOperation = async (label, operation) => {
   }
 };
 
+/* ================= §2 表单状态与内容分析 ================= */
+
 const analyze = () => {
   const value = $('body').value;
-  const plain = value.replace(/```[\s\S]*?```/g, '').replace(/[#>*_`~\[\]()!-]/g, ' ').trim();
+  const plain = value
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/[#>*_`~\[\]()!-]/g, ' ')
+    .trim();
   $('analysis').textContent = `${[...plain].length} 字`;
 };
 const markDirty = () => {
@@ -120,24 +135,37 @@ const renderMarkdownFiles = () => {
 
 $('date').value = new Date().toISOString().slice(0, 10);
 $('runtimeBadge').textContent = isTauri ? 'Tauri 桌面版' : '浏览器模式';
-['title', 'slug', 'date', 'excerpt', 'body'].forEach((id) => $(id).addEventListener('input', markDirty));
+['title', 'slug', 'date', 'excerpt', 'body'].forEach((id) =>
+  $(id).addEventListener('input', markDirty),
+);
 $('body').addEventListener('input', analyze);
 $('markdownFiles').addEventListener('change', selectMarkdownFile);
 $('markdownFilename').addEventListener('input', updateControls);
 analyze();
+
+/* ================= §3 项目与 Markdown 文件操作 ================= */
 
 $('chooseProject').addEventListener('click', async () => {
   await runOperation('验证项目', async () => {
     const path = await chooseDirectory('选择 Astro 项目目录');
     if (!path) return;
     const result = await invoke('validate_project', { root: path });
-    Object.assign(state, { projectPath: result.root, project: null, markdownPath: '', markdownFiles: [], selectedMarkdown: '', selectedVersion: '', loaded: false, dirty: false });
+    Object.assign(state, {
+      projectPath: result.root,
+      project: null,
+      markdownPath: '',
+      markdownFiles: [],
+      selectedMarkdown: '',
+      selectedVersion: '',
+      loaded: false,
+      dirty: false,
+    });
     $('markdownFilename').value = '';
     renderMarkdownFiles();
     updateControls();
     setStatus('项目已验证', `找到 ${result.postsPath}、${result.indexPath} 和 Markdown 目录。`);
     log(`已选择项目：${result.root}`);
-  }).catch(() => {});
+  }).catch(ignoreReportedOperationError);
 });
 
 $('loadProject').addEventListener('click', async () => {
@@ -148,54 +176,67 @@ $('loadProject').addEventListener('click', async () => {
     state.dirty = false;
     setStatus('项目读取完成', `已读取 ${result.project.postsCount} 篇文章，并建立版本快照。`);
     log(`项目读取完成，posts.ts 版本 ${result.postsVersion}`);
-  }).catch(() => {});
+  }).catch(ignoreReportedOperationError);
 });
 
 $('savePost').addEventListener('click', async () => {
   await runOperation('写入主框架', async () => {
     const post = metadata();
-    if (!post.slug || !/^[a-z0-9][a-z0-9-]*$/i.test(post.slug)) throw new Error('Slug 只能包含字母、数字和连字符。');
+    if (!post.slug || !/^[a-z0-9][a-z0-9-]*$/i.test(post.slug))
+      throw new Error('Slug 只能包含字母、数字和连字符。');
     const result = await invoke('save_post', { root: state.projectPath, post });
     state.dirty = false;
     state.loaded = false;
     state.project = null;
     setStatus('文章写入成功', '原文件已备份；请重新读取项目后再进行下一次主框架写入。');
     log(`已写入 ${post.slug}；备份：${result.backups.join('、')}`);
-  }).catch(() => {});
+  }).catch(ignoreReportedOperationError);
 });
 
 $('chooseMarkdown').addEventListener('click', async () => {
   await runOperation('验证 Markdown 目录', async () => {
     const path = await chooseDirectory('选择项目内的 src/content/blog 目录');
     if (!path) return;
-    const validated = await invoke('validate_markdown_dir', { root: state.projectPath, markdownDir: path });
+    const validated = await invoke('validate_markdown_dir', {
+      root: state.projectPath,
+      markdownDir: path,
+    });
     state.markdownPath = validated;
     state.selectedMarkdown = '';
     state.selectedVersion = '';
     await refreshMarkdownFiles();
     setStatus('Markdown 目录已验证', '现在可以读取、新建或覆盖 Markdown 文件。');
     log(`已选择 Markdown 目录：${validated}`);
-  }).catch(() => {});
+  }).catch(ignoreReportedOperationError);
 });
 const refreshMarkdownFiles = async () => {
   if (!state.markdownPath) return;
-  state.markdownFiles = await invoke('list_markdown', { root: state.projectPath, markdownDir: state.markdownPath });
+  state.markdownFiles = await invoke('list_markdown', {
+    root: state.projectPath,
+    markdownDir: state.markdownPath,
+  });
   renderMarkdownFiles();
   log(`已发现 ${state.markdownFiles.length} 个 Markdown 文件。`);
 };
 $('refreshMarkdown').addEventListener('click', async () => {
-  await runOperation('刷新 Markdown 文件', refreshMarkdownFiles).catch(() => {});
+  await runOperation('刷新 Markdown 文件', refreshMarkdownFiles).catch(
+    ignoreReportedOperationError,
+  );
 });
 $('loadMarkdown').addEventListener('click', async () => {
   await runOperation('读取 Markdown', async () => {
-    const document = await invoke('read_markdown', { root: state.projectPath, markdownDir: state.markdownPath, filename: state.selectedMarkdown });
+    const document = await invoke('read_markdown', {
+      root: state.projectPath,
+      markdownDir: state.markdownPath,
+      filename: state.selectedMarkdown,
+    });
     $('body').value = document.content;
     state.selectedVersion = document.version;
     state.dirty = false;
     analyze();
     updateControls();
     setStatus('Markdown 读取完成', `${document.filename} · ${document.size} bytes`);
-  }).catch(() => {});
+  }).catch(ignoreReportedOperationError);
 });
 $('saveMarkdown').addEventListener('click', async () => {
   await runOperation('保存 Markdown', async () => {
@@ -210,8 +251,11 @@ $('saveMarkdown').addEventListener('click', async () => {
     state.selectedVersion = document.version;
     state.dirty = false;
     await refreshMarkdownFiles();
-    setStatus('Markdown 保存成功', document.backup ? `已创建备份：${document.backup}` : '文件已安全写入。');
-  }).catch(() => {});
+    setStatus(
+      'Markdown 保存成功',
+      document.backup ? `已创建备份：${document.backup}` : '文件已安全写入。',
+    );
+  }).catch(ignoreReportedOperationError);
 });
 $('createMarkdown').addEventListener('click', async () => {
   await runOperation('新建 Markdown', async () => {
@@ -229,12 +273,23 @@ $('createMarkdown').addEventListener('click', async () => {
     await refreshMarkdownFiles();
     $('markdownFiles').value = document.filename;
     setStatus('Markdown 创建成功', `${document.filename} 已写入项目内容集合。`);
-  }).catch(() => {});
+  }).catch(ignoreReportedOperationError);
 });
+
+/* ================= §4 浏览器导出与初始化 ================= */
 
 $('exportMarkdown').addEventListener('click', () => {
   const post = metadata();
-  const content = `---\ntitle: ${JSON.stringify(post.title)}\ndescription: ${JSON.stringify(post.excerpt)}\npubDate: ${post.date}\n---\n\n${post.body}\n`;
+  const content = [
+    '---',
+    `title: ${JSON.stringify(post.title)}`,
+    `description: ${JSON.stringify(post.excerpt)}`,
+    `pubDate: ${post.date}`,
+    '---',
+    '',
+    post.body,
+    '',
+  ].join('\n');
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([content], { type: 'text/markdown;charset=utf-8' }));
   link.download = `${post.slug || 'untitled'}.md`;
@@ -244,10 +299,12 @@ $('exportMarkdown').addEventListener('click', () => {
 });
 
 if (isTauri) {
-  invoke('get_app_info').then((info) => {
-    setStatus('Rust 已连接', `${info.name} ${info.version} · 文件操作由 Rust 执行。`);
-    log('Tauri 通信测试通过。');
-  }).catch((error) => setStatus('Rust 连接失败', messageOf(error), true));
+  invoke('get_app_info')
+    .then((info) => {
+      setStatus('Rust 已连接', `${info.name} ${info.version} · 文件操作由 Rust 执行。`);
+      log('Tauri 通信测试通过。');
+    })
+    .catch((error) => setStatus('Rust 连接失败', messageOf(error), true));
 } else {
   setStatus('浏览器预览模式', '导出功能可用；请在 Tauri 桌面版中选择目录并执行文件操作。');
   log('当前未检测到 Tauri 运行时。');

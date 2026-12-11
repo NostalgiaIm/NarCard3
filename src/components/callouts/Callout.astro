@@ -33,22 +33,26 @@ const variantAttr = variant === 'default' ? undefined : variant;
   >
     <summary class="nc-head">
       <span class="nc-sigil" aria-hidden="true">
-        <svg viewBox="0 0 24 24" set:html={type.icon}></svg>
+        <svg viewBox="0 0 24 24" set:html={type.icon} />
       </span>
       <span class="nc-head-text">
         <span class="nc-kicker">{type.label}</span>
         {title && <span class="nc-title">{title}</span>}
       </span>
       <span class="nc-fold" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg>
+        <svg viewBox="0 0 24 24">
+          <path d="M5 9l7 7 7-7" />
+        </svg>
       </span>
     </summary>
     {body ? (
-      <div class="nc-body" set:html={body}></div>
+      <div class="nc-body" set:html={body} />
     ) : hasSlot ? (
-      <div class="nc-body"><slot /></div>
+      <div class="nc-body">
+        <slot />
+      </div>
     ) : (
-      <div class="nc-body" set:html={type.body}></div>
+      <div class="nc-body" set:html={type.body} />
     )}
   </details>
 ) : (
@@ -60,7 +64,7 @@ const variantAttr = variant === 'default' ? undefined : variant;
   >
     <div class="nc-head">
       <span class="nc-sigil" aria-hidden="true">
-        <svg viewBox="0 0 24 24" set:html={type.icon}></svg>
+        <svg viewBox="0 0 24 24" set:html={type.icon} />
       </span>
       <span class="nc-head-text">
         <span class="nc-kicker">{type.label}</span>
@@ -68,11 +72,13 @@ const variantAttr = variant === 'default' ? undefined : variant;
       </span>
     </div>
     {body ? (
-      <div class="nc-body" set:html={body}></div>
+      <div class="nc-body" set:html={body} />
     ) : hasSlot ? (
-      <div class="nc-body"><slot /></div>
+      <div class="nc-body">
+        <slot />
+      </div>
     ) : (
-      <div class="nc-body" set:html={type.body}></div>
+      <div class="nc-body" set:html={type.body} />
     )}
   </div>
 )}
