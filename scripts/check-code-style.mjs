@@ -101,6 +101,8 @@ function normalizePath(filePath) {
 function checkFile(file, source) {
   const problems = [];
   const lines = source.split(/\r?\n/);
+  let isStrictRegion = false;
+  let strictRegionStart = null;
 
   if (!source.endsWith('\n')) {
     problems.push('文件末尾缺少换行。');
@@ -108,6 +110,15 @@ function checkFile(file, source) {
 
   lines.forEach((line, index) => {
     const lineNumber = index + 1;
+
+    if (line.includes('code-style: strict-start')) {
+      if (isStrictRegion) {
+        problems.push(`第 ${lineNumber} 行重复开始严格检查区域。`);
+      }
+
+      isStrictRegion = true;
+      strictRegionStart = lineNumber;
+    }
 
     if (/[ \t]+$/.test(line)) {
       problems.push(`第 ${lineNumber} 行包含尾随空白。`);
@@ -118,7 +129,7 @@ function checkFile(file, source) {
     }
 
     if (
-      STRICT_LINE_LENGTH_FILES.has(file.relativePath) &&
+      (STRICT_LINE_LENGTH_FILES.has(file.relativePath) || isStrictRegion) &&
       line.length > MAX_LINE_LENGTH &&
       !isAllowedLongLine(line)
     ) {
@@ -126,7 +137,20 @@ function checkFile(file, source) {
         `第 ${lineNumber} 行为 ${line.length} 字符，超过 ${MAX_LINE_LENGTH} 字符硬上限。`,
       );
     }
+
+    if (line.includes('code-style: strict-end')) {
+      if (!isStrictRegion) {
+        problems.push(`第 ${lineNumber} 行结束了一个未开始的严格检查区域。`);
+      }
+
+      isStrictRegion = false;
+      strictRegionStart = null;
+    }
   });
+
+  if (isStrictRegion) {
+    problems.push(`第 ${strictRegionStart} 行开始的严格检查区域缺少结束标记。`);
+  }
 
   return problems;
 }
