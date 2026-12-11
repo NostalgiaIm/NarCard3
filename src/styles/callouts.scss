@@ -29,18 +29,19 @@
   font-family: var(--font-body, 'Grenze', serif);
   overflow: hidden;
   isolation: isolate;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 @supports (color: color-mix(in srgb, red, blue)) {
   .nc-callout {
     --nc-border: color-mix(in srgb, var(--nc-accent) 42%, transparent);
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--nc-accent) 11%, var(--nc-ink)) 0%,
-        var(--nc-ink) 72%
-      );
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--nc-accent) 11%, var(--nc-ink)) 0%,
+      var(--nc-ink) 72%
+    );
   }
 }
 
@@ -174,7 +175,9 @@
   margin-left: auto;
   color: var(--nc-accent);
   opacity: 0.8;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
 }
 
 .nc-fold svg {
@@ -219,8 +222,12 @@ details.nc-callout > summary.nc-head:focus-visible {
   color: var(--text, #f5f1fb);
 }
 
-.nc-callout .nc-body > :first-child { margin-top: 0; }
-.nc-callout .nc-body > :last-child { margin-bottom: 0; }
+.nc-callout .nc-body > :first-child {
+  margin-top: 0;
+}
+.nc-callout .nc-body > :last-child {
+  margin-bottom: 0;
+}
 
 .nc-callout .nc-body p {
   margin: 0 0 0.72em;
@@ -490,28 +497,83 @@ details.nc-callout > summary.nc-head:focus-visible {
 }
 
 /* ---------- 13 种类型色 ---------- */
-.nc--note { --nc-accent: #9382cf; --nc-glow: rgba(147, 130, 207, 0.18); }
-.nc--abstract { --nc-accent: #78b8b0; --nc-glow: rgba(120, 184, 176, 0.16); }
-.nc--info { --nc-accent: #6f9fc4; --nc-glow: rgba(111, 159, 196, 0.16); }
-.nc--todo { --nc-accent: #8c9fd6; --nc-glow: rgba(140, 159, 214, 0.16); }
-.nc--tip { --nc-accent: #d6b678; --nc-glow: rgba(214, 182, 120, 0.2); }
-.nc--success { --nc-accent: #7fae87; --nc-glow: rgba(127, 174, 135, 0.16); }
-.nc--question { --nc-accent: #c9a45a; --nc-glow: rgba(201, 164, 90, 0.18); }
-.nc--warning { --nc-accent: #d08a4a; --nc-glow: rgba(208, 138, 74, 0.2); }
-.nc--failure { --nc-accent: #c96a5a; --nc-glow: rgba(201, 106, 90, 0.18); }
-.nc--danger { --nc-accent: #b84a4a; --nc-glow: rgba(184, 74, 74, 0.22); }
-.nc--bug { --nc-accent: #b05a7a; --nc-glow: rgba(176, 90, 122, 0.18); }
-.nc--example { --nc-accent: #9b7fc0; --nc-glow: rgba(155, 127, 192, 0.18); }
-.nc--quote { --nc-accent: #a89a86; --nc-glow: rgba(168, 154, 134, 0.16); }
+.nc--note {
+  --nc-accent: #9382cf;
+  --nc-glow: rgba(147, 130, 207, 0.18);
+}
+.nc--abstract {
+  --nc-accent: #78b8b0;
+  --nc-glow: rgba(120, 184, 176, 0.16);
+}
+.nc--info {
+  --nc-accent: #6f9fc4;
+  --nc-glow: rgba(111, 159, 196, 0.16);
+}
+.nc--todo {
+  --nc-accent: #8c9fd6;
+  --nc-glow: rgba(140, 159, 214, 0.16);
+}
+.nc--tip {
+  --nc-accent: #d6b678;
+  --nc-glow: rgba(214, 182, 120, 0.2);
+}
+.nc--success {
+  --nc-accent: #7fae87;
+  --nc-glow: rgba(127, 174, 135, 0.16);
+}
+.nc--question {
+  --nc-accent: #c9a45a;
+  --nc-glow: rgba(201, 164, 90, 0.18);
+}
+.nc--warning {
+  --nc-accent: #d08a4a;
+  --nc-glow: rgba(208, 138, 74, 0.2);
+}
+.nc--failure {
+  --nc-accent: #c96a5a;
+  --nc-glow: rgba(201, 106, 90, 0.18);
+}
+.nc--danger {
+  --nc-accent: #b84a4a;
+  --nc-glow: rgba(184, 74, 74, 0.22);
+}
+.nc--bug {
+  --nc-accent: #b05a7a;
+  --nc-glow: rgba(176, 90, 122, 0.18);
+}
+.nc--example {
+  --nc-accent: #9b7fc0;
+  --nc-glow: rgba(155, 127, 192, 0.18);
+}
+.nc--quote {
+  --nc-accent: #a89a86;
+  --nc-glow: rgba(168, 154, 134, 0.16);
+}
 
 /* 血月主题：只把金 / 橙 / 红往暖处推一点 */
-body[data-theme='bloodmoon'] .nc-callout { --nc-ink: #140807; }
-body[data-theme='gold'] .nc-callout { --nc-ink: #140e06; }
-body[data-theme='bloodmoon'] .nc--tip { --nc-accent: #e8a040; --nc-glow: rgba(232, 160, 64, 0.22); }
-body[data-theme='bloodmoon'] .nc--question { --nc-accent: #e0a85a; }
-body[data-theme='bloodmoon'] .nc--warning { --nc-accent: #e89a50; --nc-glow: rgba(232, 154, 80, 0.24); }
-body[data-theme='bloodmoon'] .nc--danger { --nc-accent: #d04a4a; }
-body[data-theme='bloodmoon'] .nc--failure { --nc-accent: #d97565; }
+body[data-theme='bloodmoon'] .nc-callout {
+  --nc-ink: #140807;
+}
+body[data-theme='gold'] .nc-callout {
+  --nc-ink: #140e06;
+}
+body[data-theme='bloodmoon'] .nc--tip {
+  --nc-accent: #e8a040;
+  --nc-glow: rgba(232, 160, 64, 0.22);
+}
+body[data-theme='bloodmoon'] .nc--question {
+  --nc-accent: #e0a85a;
+}
+body[data-theme='bloodmoon'] .nc--warning {
+  --nc-accent: #e89a50;
+  --nc-glow: rgba(232, 154, 80, 0.24);
+}
+body[data-theme='bloodmoon'] .nc--danger {
+  --nc-accent: #d04a4a;
+}
+body[data-theme='bloodmoon'] .nc--failure {
+  --nc-accent: #d97565;
+}
 
 /* ---------- 减少动态 ---------- */
 @media (prefers-reduced-motion: reduce) {

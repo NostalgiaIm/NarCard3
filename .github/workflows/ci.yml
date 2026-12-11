@@ -65,6 +65,11 @@ jobs:
       - name: Check community and bilingual documentation
         run: npm run check:docs
 
+      - name: Check code formatting and readability rules
+        run: |
+          npm run format:check
+          npm run check:style
+
       - name: Check Astro and TypeScript
         run: npm run check
 

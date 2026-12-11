@@ -78,11 +78,15 @@ This section is intentionally organized as a sequence of small demonstrations. G
 
 When adding a GIF, store it in `docs/media/` and replace the corresponding hidden comment with:
 
-~~~html
+```html
 <p align="center">
-  <img src="./docs/media/showcase-example.gif" alt="Short description of the demonstrated feature" width="100%" />
+  <img
+    src="./docs/media/showcase-example.gif"
+    alt="Short description of the demonstrated feature"
+    width="100%"
+  />
 </p>
-~~~
+```
 
 Keep GIFs focused, cropped, and reasonably compressed so the repository page remains quick to load.
 
@@ -96,29 +100,29 @@ Keep GIFs focused, cropped, and reasonably compressed so the repository page rem
 
 ### Run locally
 
-~~~bash
+```bash
 git clone https://github.com/NostalgiaIm/NarCard3.git
 cd NarCard3
 npm ci
 npm run dev
-~~~
+```
 
 Useful local routes:
 
-| Route | Purpose |
-| --- | --- |
-| `http://localhost:4321/` | Main website |
-| `http://localhost:4321/read-mode/` | Immersive reading room |
+| Route                               | Purpose                   |
+| ----------------------------------- | ------------------------- |
+| `http://localhost:4321/`            | Main website              |
+| `http://localhost:4321/read-mode/`  | Immersive reading room    |
 | `http://localhost:4321/editor.html` | Standalone browser editor |
 
 ### Validate and build
 
-~~~bash
+```bash
 npm run check:docs
 npm run check
 npm run build
 npm run preview
-~~~
+```
 
 The production output is written to `dist/` and is intentionally excluded from Git.
 
@@ -126,17 +130,17 @@ The production output is written to `dist/` and is intentionally excluded from G
 
 Markdown is the single source of truth for articles.
 
-~~~text
+```text
 src/content/blog/*.md
         │
         ├── Astro content collection ──> standard article pages
         ├── reading mode rendering ────> /read-mode/
         └── scripts/generate-posts.mjs ─> src/data/posts.ts
-~~~
+```
 
 Create an article in `src/content/blog/`:
 
-~~~md
+```md
 ---
 title: A New Example Entry
 description: A short description for this article.
@@ -147,15 +151,15 @@ draft: false
 ---
 
 Write your article here.
-~~~
+```
 
 `src/data/posts.ts` is generated before each production build. Do not edit it manually. The generator reads `title`, `description`, `pubDate` (or `date`), `tags`, `category`, `cover`, `coverAlt`, `coverPosition`, `variant`, and `draft`. Draft articles are excluded.
 
 Run the generator manually when needed:
 
-~~~bash
+```bash
 npm run generate:posts
-~~~
+```
 
 ## Reading mode
 
@@ -199,19 +203,19 @@ The prototype supports project validation, safe slug and date checks, duplicate 
 
 Install and run:
 
-~~~bash
+```bash
 cd narcard-editor
 npm ci
 npm run tauri:dev
-~~~
+```
 
 Recommended Windows setup:
 
-~~~powershell
+```powershell
 cd narcard-editor
 .\setup-windows.cmd
 .\start-editor-windows.cmd
-~~~
+```
 
 Windows development requires Rust/Cargo, Microsoft C++ Build Tools, and WebView2. Test write operations against a disposable project copy first.
 
@@ -226,7 +230,7 @@ Documentation:
 
 ## Architecture
 
-~~~text
+```text
 src/
 ├── components/              # Global, blog, and UI components
 ├── content/blog/            # Markdown articles
@@ -245,7 +249,7 @@ narcard-editor/
 ├── src-tauri/               # Rust commands, permissions, and Tauri config
 ├── scripts/                 # Windows setup implementation
 └── docs/                    # Desktop setup documentation
-~~~
+```
 
 Responsibilities:
 
@@ -261,9 +265,9 @@ Responsibilities:
 
 Copy `.env.example` to `.env` and set the public URL used for canonical links, RSS, sitemap, robots.txt, JSON-LD, and Open Graph metadata:
 
-~~~dotenv
+```dotenv
 PUBLIC_SITE_URL=https://your-deployed-site.example
-~~~
+```
 
 The local fallback is `http://localhost:4321`, so a fresh clone never publishes fake `example.com` metadata. Optional QQ community fields are also documented in `.env.example`; when they are empty, the public site hides the QQ entry.
 
@@ -273,11 +277,11 @@ For deployment instructions, see [DEPLOYMENT.md](./DEPLOYMENT.md).
 
 The incremental Sass layer lives in:
 
-~~~text
+```text
 src/styles/_tokens.scss
 src/styles/_mixins.scss
 src/styles/scss-enhancements.scss
-~~~
+```
 
 Prefer shared SCSS for reusable styles and keep page-specific behavior close to its Astro page or component.
 
@@ -291,11 +295,11 @@ GitHub Actions always validates the Astro site. Pull requests run the editor fro
 
 This keeps website and documentation pull requests fast while preserving full verification on the protected branch. A skipped editor or Rust job means that its project was not affected, not that CI failed. Before opening a pull request, run the checks relevant to your changes:
 
-~~~bash
+```bash
 npm run check:docs
 npm run check
 npm run build
-~~~
+```
 
 For Tauri changes, also run the Rust formatting, linting, and test commands described in the desktop editor guide.
 

@@ -1,341 +1,580 @@
-<!DOCTYPE html>
-<html lang="zh-CN" style="background:#0B0817;color-scheme:dark;">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#0B0817" />
-<title>Editor</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Grenze:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
-<link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css" rel="stylesheet" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
-<script defer id="katexLib" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<link rel="stylesheet" href="/src/editor.css" />
-</head>
-<body>
+<!doctype html>
+<html lang="zh-CN" style="background: #0b0817; color-scheme: dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0B0817" />
+    <title>Editor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Grenze:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+    <script
+      defer
+      id="katexLib"
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    ></script>
+    <link rel="stylesheet" href="/src/editor.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-bar">
+        <span class="app-mark">Editor</span>
+        <span class="spacer"></span>
+        <div class="save-indicator" id="saveIndicator">
+          <span class="save-dot"></span>
+          <span class="save-text" id="saveText">已保存</span>
+        </div>
+        <div class="menu-wrap">
+          <button class="new-post-btn" id="btnCurrentPost" title="切换或新建文章">
+            <span class="np-plus">＋</span>
+            <span class="np-title" id="currentPostLabel">新建文章</span>
+            <span class="np-caret">▾</span>
+          </button>
+          <div class="menu" id="postMenu">
+            <div class="menu-label">文章</div>
+            <div id="postMenuList"></div>
+            <div class="menu-sep"></div>
+            <button class="menu-item" data-action="new">
+              <span>新建文章</span><span class="mi-key">Ctrl+N</span>
+            </button>
+            <button class="menu-item" data-action="reload-site">
+              <span>刷新站点数据</span><span class="mi-key">F5</span>
+            </button>
+          </div>
+        </div>
+        <button class="bar-btn" id="btnEditMeta" title="编辑文章信息">
+          <span style="font-family: var(--font-mono); margin-right: 5px">✎</span>编辑文章
+        </button>
+        <button class="bar-btn primary" id="btnSave" title="保存草稿 (Ctrl+S)">保存</button>
+        <button class="bar-btn" id="btnPublishGit" type="button" title="提交并推送当前项目到 Git">
+          发布
+        </button>
+        <div class="menu-wrap">
+          <button class="bar-btn ghost" id="btnMore" title="更多操作">⋯</button>
+          <div class="menu" id="moreMenu">
+            <button class="menu-item" data-action="open">
+              <span>打开本地 .md</span><span class="mi-key">Ctrl+O</span>
+            </button>
+            <button class="menu-item" data-action="edit-meta">
+              <span>编辑文章信息</span><span class="mi-key">Ctrl+M</span>
+            </button>
+            <button class="menu-item" data-action="toggle-view">
+              <span>切换视图</span><span class="mi-key">Ctrl+1</span>
+            </button>
+            <div class="menu-sep"></div>
+            <button class="menu-item" data-action="export">
+              <span>导出 .md</span><span class="mi-key">Ctrl+E</span>
+            </button>
+            <button class="menu-item" data-action="import">
+              <span>导入到主站</span><span class="mi-key">Ctrl+Enter</span>
+            </button>
+            <div class="menu-sep"></div>
+            <button class="menu-item danger" data-action="clear"><span>清空当前内容</span></button>
+          </div>
+        </div>
+      </header>
 
-<div class="app">
-  <header class="app-bar">
-    <span class="app-mark">Editor</span>
-    <span class="spacer"></span>
-    <div class="save-indicator" id="saveIndicator">
-      <span class="save-dot"></span>
-      <span class="save-text" id="saveText">已保存</span>
-    </div>
-    <div class="menu-wrap">
-      <button class="new-post-btn" id="btnCurrentPost" title="切换或新建文章">
-        <span class="np-plus">＋</span>
-        <span class="np-title" id="currentPostLabel">新建文章</span>
-        <span class="np-caret">▾</span>
-      </button>
-      <div class="menu" id="postMenu">
-        <div class="menu-label">文章</div>
-        <div id="postMenuList"></div>
-        <div class="menu-sep"></div>
-        <button class="menu-item" data-action="new"><span>新建文章</span><span class="mi-key">Ctrl+N</span></button>
-        <button class="menu-item" data-action="reload-site"><span>刷新站点数据</span><span class="mi-key">F5</span></button>
+      <div class="workspace" id="workspace">
+        <section class="pane pane-editor" id="paneEditor">
+          <div class="pane-head">
+            <span class="pane-name">Markdown</span><span class="grow"></span
+            ><span class="pane-meta" id="paneFile">untitled.md</span>
+          </div>
+          <div class="toolbar" id="toolbar">
+            <div class="tool-group">
+              <div class="menu-wrap" style="position: relative">
+                <button class="tool-btn wide" data-menu="headingMenu" title="标题">
+                  H<span class="caret">▾</span>
+                </button>
+                <div class="mini-menu" id="headingMenu" style="min-width: 110px">
+                  <button data-act="h1">标题 1</button><button data-act="h2">标题 2</button
+                  ><button data-act="h3">标题 3</button><button data-act="h4">标题 4</button>
+                </div>
+              </div>
+            </div>
+            <div class="tool-group">
+              <button class="tool-btn" data-act="bold" title="加粗 Ctrl+B"><b>B</b></button>
+              <button class="tool-btn" data-act="italic" title="斜体 Ctrl+I"><i>I</i></button>
+              <button class="tool-btn" data-act="strike" title="删除线"><s>S</s></button>
+              <button class="tool-btn" data-act="mark" title="高亮">==</button>
+              <button class="tool-btn" data-act="code" title="行内代码">&lt;/&gt;</button>
+            </div>
+            <div class="tool-group">
+              <button class="tool-btn" data-act="ul" title="无序列表">•</button>
+              <button class="tool-btn" data-act="ol" title="有序列表">1.</button>
+              <button class="tool-btn" data-act="task" title="待办">☐</button>
+              <button class="tool-btn" data-act="quote" title="引用">❝</button>
+            </div>
+            <div class="tool-group">
+              <button class="tool-btn" data-act="codeblock" title="代码块">⌨</button>
+              <button class="tool-btn" data-act="table" title="表格">▦</button>
+              <button class="tool-btn" data-act="callout" title="提示块">❖</button>
+              <button class="tool-btn" data-act="hr" title="分隔线">—</button>
+            </div>
+            <div class="tool-group">
+              <button class="tool-btn" data-act="formula" title="公式编辑器">∑</button>
+              <button class="tool-btn" data-act="link" title="链接">🔗</button>
+              <button class="tool-btn" data-act="image" title="图片">🖼</button>
+            </div>
+            <div class="tool-group">
+              <button class="tool-btn wide" data-act="sample" title="载入示例">示例</button>
+            </div>
+          </div>
+          <div class="editor-wrap">
+            <textarea
+              id="src"
+              spellcheck="false"
+              placeholder="在这里用 Markdown 写作……&#10;&#10;需要设定标题、封面、标签时，点顶栏的「编辑文章」按钮。"
+            ></textarea>
+          </div>
+        </section>
+        <div class="divider" id="divider" title="拖拽调整比例，双击复位">
+          <div class="handle"><span></span><span></span><span></span></div>
+        </div>
+        <section class="pane pane-preview" id="panePreview">
+          <div class="pane-head">
+            <span class="pane-name">预览</span><span class="grow"></span
+            ><span class="pane-meta" id="statRead">约 1 分钟</span>
+          </div>
+          <div class="preview-scroll"><article class="md-body" id="preview"></article></div>
+        </section>
       </div>
-    </div>
-    <button class="bar-btn" id="btnEditMeta" title="编辑文章信息"><span style="font-family:var(--font-mono);margin-right:5px">✎</span>编辑文章</button>
-    <button class="bar-btn primary" id="btnSave" title="保存草稿 (Ctrl+S)">保存</button>
-    <button class="bar-btn" id="btnPublishGit" type="button" title="提交并推送当前项目到 Git">发布</button>
-    <div class="menu-wrap">
-      <button class="bar-btn ghost" id="btnMore" title="更多操作">⋯</button>
-      <div class="menu" id="moreMenu">
-        <button class="menu-item" data-action="open"><span>打开本地 .md</span><span class="mi-key">Ctrl+O</span></button>
-        <button class="menu-item" data-action="edit-meta"><span>编辑文章信息</span><span class="mi-key">Ctrl+M</span></button>
-        <button class="menu-item" data-action="toggle-view"><span>切换视图</span><span class="mi-key">Ctrl+1</span></button>
-        <div class="menu-sep"></div>
-        <button class="menu-item" data-action="export"><span>导出 .md</span><span class="mi-key">Ctrl+E</span></button>
-        <button class="menu-item" data-action="import"><span>导入到主站</span><span class="mi-key">Ctrl+Enter</span></button>
-        <div class="menu-sep"></div>
-        <button class="menu-item danger" data-action="clear"><span>清空当前内容</span></button>
-      </div>
-    </div>
-  </header>
 
-  <div class="workspace" id="workspace">
-    <section class="pane pane-editor" id="paneEditor">
-      <div class="pane-head"><span class="pane-name">Markdown</span><span class="grow"></span><span class="pane-meta" id="paneFile">untitled.md</span></div>
-      <div class="toolbar" id="toolbar">
-        <div class="tool-group">
-          <div class="menu-wrap" style="position:relative">
-            <button class="tool-btn wide" data-menu="headingMenu" title="标题">H<span class="caret">▾</span></button>
-            <div class="mini-menu" id="headingMenu" style="min-width:110px">
-              <button data-act="h1">标题 1</button><button data-act="h2">标题 2</button><button data-act="h3">标题 3</button><button data-act="h4">标题 4</button>
+      <footer class="status-bar">
+        <span class="sb-item">字数 <b id="statCount">0</b></span>
+        <span class="sb-sep"></span>
+        <span class="sb-item">字符 <b id="statChars">0</b></span>
+        <span class="sb-sep"></span>
+        <span class="sb-item">行 <b id="statLines">0</b></span>
+        <span class="sb-sep"></span>
+        <span class="sb-item">代码块 <b id="statCodes">0</b></span>
+        <span class="sb-item">语言 <b id="statLangs">0</b></span>
+        <span class="grow"></span>
+        <span class="sb-item sb-indicator" id="sbIndicator"
+          ><span class="dot"></span><span id="sbIndicatorText">已保存</span></span
+        >
+        <button class="help-btn" id="btnHelp" title="快捷键">?</button>
+        <div class="help-pop" id="helpPop">
+          <h4>快捷键</h4>
+          <dl>
+            <dt>Ctrl+S</dt>
+            <dd>保存草稿</dd>
+            <dt>Ctrl+B</dt>
+            <dd>加粗</dd>
+            <dt>Ctrl+I</dt>
+            <dd>斜体</dd>
+            <dt>Ctrl+K</dt>
+            <dd>插入链接</dd>
+            <dt>Ctrl+M</dt>
+            <dd>编辑文章信息</dd>
+            <dt>Ctrl+E</dt>
+            <dd>导出 .md</dd>
+            <dt>Ctrl+Enter</dt>
+            <dd>导入到主站</dd>
+            <dt>Ctrl+1</dt>
+            <dd>视图切换</dd>
+            <dt>Tab</dt>
+            <dd>插入两个空格</dd>
+          </dl>
+        </div>
+      </footer>
+    </div>
+
+    <!-- 编辑文章信息 弹窗 -->
+    <div class="modal" id="metaModal">
+      <div class="modal-box wide">
+        <div class="modal-head">
+          <h2>编辑文章信息</h2>
+          <span class="grow"></span><button class="bar-btn" data-close type="button">关闭</button>
+        </div>
+        <div class="modal-body">
+          <div class="meta-grid">
+            <div>
+              <div class="field">
+                <label>封面图</label>
+                <div class="cover-preview" id="coverPreview" title="点击或拖拽上传封面图">
+                  <span class="cover-empty-ico">＋</span
+                  ><span class="cover-empty-hint">点击 / 拖拽上传</span>
+                </div>
+                <div class="cover-actions">
+                  <button class="bar-btn" id="btnCoverUpload" type="button">上传图片</button>
+                  <button class="bar-btn" id="btnCoverRemove" type="button" disabled>
+                    移除封面
+                  </button>
+                </div>
+                <span class="hint">建议 16:9，如 1200×675。会保存到 public/images/covers/。</span>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px">
+              <div class="field">
+                <label for="fTitle">标题</label
+                ><input id="fTitle" type="text" placeholder="文章标题" />
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="fSlug">Slug（地址标识）</label
+                  ><input id="fSlug" type="text" placeholder="my-first-post" />
+                </div>
+                <div class="field">
+                  <label for="fDate">日期</label><input id="fDate" type="date" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="fCategory">分类</label>
+                  <input id="fCategory" type="text" placeholder="Tutorial" list="categoryList" />
+                  <datalist id="categoryList">
+                    <option value="Tutorial"></option>
+                    <option value="Essays"></option>
+                    <option value="Notes"></option>
+                    <option value="Design"></option>
+                    <option value="Typography"></option>
+                    <option value="Craft"></option>
+                    <option value="Journal"></option>
+                  </datalist>
+                </div>
+                <div class="field">
+                  <label for="fCoverPosition">裁剪焦点</label>
+                  <select id="fCoverPosition">
+                    <option value="center">居中</option>
+                    <option value="top">顶部</option>
+                    <option value="bottom">底部</option>
+                    <option value="left">左侧</option>
+                    <option value="right">右侧</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="fCoverAlt">封面图 Alt 文本</label
+                ><input id="fCoverAlt" type="text" placeholder="封面图的描述文字（无障碍 + SEO）" />
+              </div>
+            </div>
+            <div class="meta-full field">
+              <label for="fTags">标签（可多选 / 可新建）</label>
+              <input id="fTags" type="text" placeholder="用逗号分隔" />
+              <div class="tag-picker" id="tagPicker"></div>
+              <div class="tag-create">
+                <input id="newTagName" type="text" placeholder="新标签名称，回车创建" />
+                <button class="bar-btn" id="btnAddTag" type="button">新增</button>
+              </div>
+            </div>
+            <div class="meta-full field">
+              <label for="fDesc">摘要</label
+              ><textarea id="fDesc" placeholder="一句话摘要，用于列表和 SEO"></textarea>
             </div>
           </div>
         </div>
-        <div class="tool-group">
-          <button class="tool-btn" data-act="bold" title="加粗 Ctrl+B"><b>B</b></button>
-          <button class="tool-btn" data-act="italic" title="斜体 Ctrl+I"><i>I</i></button>
-          <button class="tool-btn" data-act="strike" title="删除线"><s>S</s></button>
-          <button class="tool-btn" data-act="mark" title="高亮">==</button>
-          <button class="tool-btn" data-act="code" title="行内代码">&lt;/&gt;</button>
+        <div class="modal-foot">
+          <button class="bar-btn" id="btnMetaCancel" type="button">取消</button>
+          <button class="bar-btn primary" id="btnMetaSave" type="button">保存</button>
         </div>
-        <div class="tool-group">
-          <button class="tool-btn" data-act="ul" title="无序列表">•</button>
-          <button class="tool-btn" data-act="ol" title="有序列表">1.</button>
-          <button class="tool-btn" data-act="task" title="待办">☐</button>
-          <button class="tool-btn" data-act="quote" title="引用">❝</button>
-        </div>
-        <div class="tool-group">
-          <button class="tool-btn" data-act="codeblock" title="代码块">⌨</button>
-          <button class="tool-btn" data-act="table" title="表格">▦</button>
-          <button class="tool-btn" data-act="callout" title="提示块">❖</button>
-          <button class="tool-btn" data-act="hr" title="分隔线">—</button>
-        </div>
-        <div class="tool-group">
-          <button class="tool-btn" data-act="formula" title="公式编辑器">∑</button>
-          <button class="tool-btn" data-act="link" title="链接">🔗</button>
-          <button class="tool-btn" data-act="image" title="图片">🖼</button>
-        </div>
-        <div class="tool-group"><button class="tool-btn wide" data-act="sample" title="载入示例">示例</button></div>
       </div>
-      <div class="editor-wrap">
-        <textarea id="src" spellcheck="false" placeholder="在这里用 Markdown 写作……&#10;&#10;需要设定标题、封面、标签时，点顶栏的「编辑文章」按钮。"></textarea>
-      </div>
-    </section>
-    <div class="divider" id="divider" title="拖拽调整比例，双击复位"><div class="handle"><span></span><span></span><span></span></div></div>
-    <section class="pane pane-preview" id="panePreview">
-      <div class="pane-head"><span class="pane-name">预览</span><span class="grow"></span><span class="pane-meta" id="statRead">约 1 分钟</span></div>
-      <div class="preview-scroll"><article class="md-body" id="preview"></article></div>
-    </section>
-  </div>
-
-  <footer class="status-bar">
-    <span class="sb-item">字数 <b id="statCount">0</b></span>
-    <span class="sb-sep"></span>
-    <span class="sb-item">字符 <b id="statChars">0</b></span>
-    <span class="sb-sep"></span>
-    <span class="sb-item">行 <b id="statLines">0</b></span>
-    <span class="sb-sep"></span>
-    <span class="sb-item">代码块 <b id="statCodes">0</b></span>
-    <span class="sb-item">语言 <b id="statLangs">0</b></span>
-    <span class="grow"></span>
-    <span class="sb-item sb-indicator" id="sbIndicator"><span class="dot"></span><span id="sbIndicatorText">已保存</span></span>
-    <button class="help-btn" id="btnHelp" title="快捷键">?</button>
-    <div class="help-pop" id="helpPop">
-      <h4>快捷键</h4>
-      <dl>
-        <dt>Ctrl+S</dt><dd>保存草稿</dd>
-        <dt>Ctrl+B</dt><dd>加粗</dd>
-        <dt>Ctrl+I</dt><dd>斜体</dd>
-        <dt>Ctrl+K</dt><dd>插入链接</dd>
-        <dt>Ctrl+M</dt><dd>编辑文章信息</dd>
-        <dt>Ctrl+E</dt><dd>导出 .md</dd>
-        <dt>Ctrl+Enter</dt><dd>导入到主站</dd>
-        <dt>Ctrl+1</dt><dd>视图切换</dd>
-        <dt>Tab</dt><dd>插入两个空格</dd>
-      </dl>
     </div>
-  </footer>
-</div>
 
-<!-- 编辑文章信息 弹窗 -->
-<div class="modal" id="metaModal">
-  <div class="modal-box wide">
-    <div class="modal-head"><h2>编辑文章信息</h2><span class="grow"></span><button class="bar-btn" data-close type="button">关闭</button></div>
-    <div class="modal-body">
-      <div class="meta-grid">
-        <div>
-          <div class="field">
-            <label>封面图</label>
-            <div class="cover-preview" id="coverPreview" title="点击或拖拽上传封面图">
-              <span class="cover-empty-ico">＋</span><span class="cover-empty-hint">点击 / 拖拽上传</span>
-            </div>
-            <div class="cover-actions">
-              <button class="bar-btn" id="btnCoverUpload" type="button">上传图片</button>
-              <button class="bar-btn" id="btnCoverRemove" type="button" disabled>移除封面</button>
-            </div>
-            <span class="hint">建议 16:9，如 1200×675。会保存到 public/images/covers/。</span>
-          </div>
+    <!-- 导入到主站 -->
+    <div class="modal" id="importModal">
+      <div class="modal-box">
+        <div class="modal-head">
+          <h2>导入到主站</h2>
+          <span class="grow"></span><button class="bar-btn" data-close>关闭</button>
         </div>
-        <div style="display:flex;flex-direction:column;gap:12px;">
-          <div class="field"><label for="fTitle">标题</label><input id="fTitle" type="text" placeholder="文章标题" /></div>
-          <div class="field-row">
-            <div class="field"><label for="fSlug">Slug（地址标识）</label><input id="fSlug" type="text" placeholder="my-first-post" /></div>
-            <div class="field"><label for="fDate">日期</label><input id="fDate" type="date" /></div>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="fCategory">分类</label>
-              <input id="fCategory" type="text" placeholder="Tutorial" list="categoryList" />
-              <datalist id="categoryList">
-                <option value="Tutorial"></option><option value="Essays"></option><option value="Notes"></option>
-                <option value="Design"></option><option value="Typography"></option><option value="Craft"></option><option value="Journal"></option>
-              </datalist>
+        <div class="modal-body">
+          <p>主站文章存放在 <b>src/pages/index.astro</b> 里。三种方式任选其一。</p>
+          <div class="step-card">
+            <div class="step-head">
+              <h3>方式一 · 直接写入（推荐）</h3>
+              <button
+                class="bar-btn primary step-quick-action"
+                id="btnQuickWriteAstro"
+                type="button"
+              >
+                一键导入主站
+              </button>
             </div>
-            <div class="field">
-              <label for="fCoverPosition">裁剪焦点</label>
-              <select id="fCoverPosition">
-                <option value="center">居中</option><option value="top">顶部</option><option value="bottom">底部</option>
-                <option value="left">左侧</option><option value="right">右侧</option>
-              </select>
+            <p>先设置项目根目录；设置一次后会记住路径，后续点击“一键导入主站”无需重复选择。</p>
+            <div class="row-actions">
+              <button class="bar-btn" id="btnWriteAstro" type="button">选择/设置项目目录</button
+              ><span class="import-path" id="astroDirStatus">尚未设置目录</span>
             </div>
           </div>
-          <div class="field"><label for="fCoverAlt">封面图 Alt 文本</label><input id="fCoverAlt" type="text" placeholder="封面图的描述文字（无障碍 + SEO）" /></div>
-        </div>
-        <div class="meta-full field">
-          <label for="fTags">标签（可多选 / 可新建）</label>
-          <input id="fTags" type="text" placeholder="用逗号分隔" />
-          <div class="tag-picker" id="tagPicker"></div>
-          <div class="tag-create">
-            <input id="newTagName" type="text" placeholder="新标签名称，回车创建" />
-            <button class="bar-btn" id="btnAddTag" type="button">新增</button>
-          </div>
-        </div>
-        <div class="meta-full field"><label for="fDesc">摘要</label><textarea id="fDesc" placeholder="一句话摘要，用于列表和 SEO"></textarea></div>
-      </div>
-    </div>
-    <div class="modal-foot">
-      <button class="bar-btn" id="btnMetaCancel" type="button">取消</button>
-      <button class="bar-btn primary" id="btnMetaSave" type="button">保存</button>
-    </div>
-  </div>
-</div>
-
-<!-- 导入到主站 -->
-<div class="modal" id="importModal">
-  <div class="modal-box">
-    <div class="modal-head"><h2>导入到主站</h2><span class="grow"></span><button class="bar-btn" data-close>关闭</button></div>
-    <div class="modal-body">
-      <p>主站文章存放在 <b>src/pages/index.astro</b> 里。三种方式任选其一。</p>
-      <div class="step-card">
-        <div class="step-head"><h3>方式一 · 直接写入（推荐）</h3><button class="bar-btn primary step-quick-action" id="btnQuickWriteAstro" type="button">一键导入主站</button></div>
-        <p>先设置项目根目录；设置一次后会记住路径，后续点击“一键导入主站”无需重复选择。</p>
-        <div class="row-actions"><button class="bar-btn" id="btnWriteAstro" type="button">选择/设置项目目录</button><span class="import-path" id="astroDirStatus">尚未设置目录</span></div>
-      </div>
-      <div class="step-card">
-        <div class="step-head"><h3>方式二 · 复制代码</h3><button class="bar-btn step-quick-action" id="btnQuickCopyCode" type="button">一键复制代码</button></div>
-        <div class="snippet"><button class="copy-inline" data-copy="codePosts">复制</button><pre id="codePosts"></pre></div>
-        <div style="height:12px"></div>
-        <div class="snippet"><button class="copy-inline" data-copy="codeBody">复制</button><pre id="codeBody"></pre></div>
-      </div>
-      <div class="step-card">
-        <div class="step-head"><h3>方式三 · 存成 Markdown</h3><button class="bar-btn step-quick-action" id="btnQuickWriteMd" type="button">一键保存 Markdown</button></div>
-        <p>先设置 <code>src/content/blog/</code> 目录；设置一次后会记住路径。</p>
-        <div class="row-actions"><button class="bar-btn" id="btnWriteMd" type="button">选择/设置 blog 目录</button><span class="import-path" id="blogDirStatus">尚未设置目录</span></div>
-      </div>
-      <p id="importNote" style="font-size:12px;color:var(--text-ghost);"></p>
-    </div>
-  </div>
-</div>
-
-<!-- 语言 -->
-<div class="modal" id="langModal">
-  <div class="modal-box" style="width:min(560px,100%)">
-    <div class="modal-head"><h2>代码块语言</h2><span class="grow"></span><button class="bar-btn" data-close>关闭</button></div>
-    <div class="modal-body">
-      <p>任意语言都可以填。</p>
-      <input id="langInput" list="langList" placeholder="例如 bash / python / rust" style="width:100%;font-family:var(--font-mono);font-size:13px;color:var(--text);background:rgba(8,5,18,0.65);border:1px solid var(--border);border-radius:8px;padding:10px 12px;outline:none" />
-      <datalist id="langList"></datalist>
-      <div class="lang-list" id="langPills"></div>
-      <div class="row-actions"><button class="bar-btn primary" id="btnLangOk">插入代码块</button></div>
-    </div>
-  </div>
-</div>
-
-<!-- 提示块 -->
-<div class="modal" id="calloutModal">
-  <div class="modal-box" style="width:min(560px,100%)">
-    <div class="modal-head"><h2>提示块类型</h2><span class="grow"></span><button class="bar-btn" data-close>关闭</button></div>
-    <div class="modal-body">
-      <p class="hint" style="margin-bottom:10px">13 种类型与主站完整版一致；插入后会生成 <code>::: 类型 标题</code> 语法。</p>
-      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
-        <button class="bar-btn" data-callout="note" title="阅读笔记">NOTE</button>
-        <button class="bar-btn" data-callout="abstract" title="三句话摘要">ABSTRACT</button>
-        <button class="bar-btn" data-callout="info" title="版本信息">INFO</button>
-        <button class="bar-btn" data-callout="todo" title="今日校订">TODO</button>
-        <button class="bar-btn" data-callout="tip" title="快捷键">TIP</button>
-        <button class="bar-btn" data-callout="success" title="构建通过">SUCCESS</button>
-        <button class="bar-btn" data-callout="question" title="为什么是 3px">QUESTION</button>
-        <button class="bar-btn" data-callout="warning" title="易错点">WARNING</button>
-        <button class="bar-btn" data-callout="failure" title="渲染失败">FAILURE</button>
-        <button class="bar-btn" data-callout="danger" title="危险操作">DANGER</button>
-        <button class="bar-btn" data-callout="bug" title="已知问题">BUG</button>
-        <button class="bar-btn" data-callout="example" title="留数定理">EXAMPLE</button>
-        <button class="bar-btn" data-callout="quote" title="夜曲">QUOTE</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- 公式编辑器 -->
-<div class="modal" id="mathModal">
-  <div class="modal-box wide math-modal-box">
-    <div class="modal-head"><h2>公式编辑器 · LaTeX</h2><span class="grow"></span><button class="bar-btn" data-close>关闭</button></div>
-    <div class="modal-body">
-      <div class="tex-section">
-        <div class="tex-section-head">
-          <span class="tsh-icon">✎</span><span class="tsh-title">输入区域 <em>Input</em></span><span class="grow"></span>
-          <button class="tsh-icon-btn" type="button" id="btnTexSettings" title="查看编辑器设置">⚙ 设置</button>
-        </div>
-        <div class="tex-tabbar" id="texTabbar">
-          <button class="tex-tabbtn on" data-tab="tools">快捷工具</button>
-          <button class="tex-tabbtn" data-tab="templates">公式模板</button>
-          <button class="tex-tabbtn" data-tab="image">图片识别</button>
-          <button class="tex-tabbtn" data-tab="document">文档识别</button>
-          <button class="tex-tabbtn" data-tab="favs">收藏夹</button>
-        </div>
-        <div id="texTabTools">
-          <div class="tex-catbar" id="texCatbar"></div>
-          <div class="tex-toolrow" id="texToolrow">
-            <div class="tex-menu-wrap"><button class="tex-pill" type="button" data-math-action="menu" data-menu="color">🎨 颜色⌄</button><div class="tex-popover" data-popover="color"></div></div>
-            <div class="tex-menu-wrap"><button class="tex-pill" type="button" data-math-action="menu" data-menu="font">A 字体⌄</button><div class="tex-popover" data-popover="font"></div></div>
-            <div class="tex-menu-wrap"><button class="tex-pill" type="button" data-math-action="menu" data-menu="size">T₁ 字号⌄</button><div class="tex-popover" data-popover="size"></div></div>
-            <div class="tex-menu-wrap"><button class="tex-pill" type="button" data-math-action="menu" data-menu="environment">(1) 环境⌄</button><div class="tex-popover" data-popover="environment"></div></div>
-            <button class="tex-pill" type="button" id="btnTexClear" title="清空">▦ 清空</button>
-            <span class="grow" style="flex:1"></span>
-            <button class="bar-btn primary" type="button" id="btnTexRender">渲染</button>
-            <button class="tex-pill" type="button" id="btnTexMode" data-math-action="mode">可视化</button>
-            <button class="tex-pill" type="button" id="btnTexAutoSize" data-math-action="auto-size">↕ 自动拉伸</button>
-            <button class="tex-pill" type="button" id="btnTexResetSize" data-math-action="reset-size">↺ 重置大小</button>
-            <div class="tex-size">
-              <button type="button" id="btnTexSizeMinus">−</button>
-              <span class="tex-size-val" id="texSizeVal">15</span>
-              <button type="button" id="btnTexSizePlus">+</button>
+          <div class="step-card">
+            <div class="step-head">
+              <h3>方式二 · 复制代码</h3>
+              <button class="bar-btn step-quick-action" id="btnQuickCopyCode" type="button">
+                一键复制代码
+              </button>
+            </div>
+            <div class="snippet">
+              <button class="copy-inline" data-copy="codePosts">复制</button>
+              <pre id="codePosts"></pre>
+            </div>
+            <div style="height: 12px"></div>
+            <div class="snippet">
+              <button class="copy-inline" data-copy="codeBody">复制</button>
+              <pre id="codeBody"></pre>
             </div>
           </div>
-          <div class="tex-editor-mode source-mode" id="texEditorMode">
-            <textarea id="texInput" spellcheck="false" placeholder="请输入您的 LaTeX 表达式"></textarea>
-            <div id="texVisual" class="tex-visual" hidden></div>
+          <div class="step-card">
+            <div class="step-head">
+              <h3>方式三 · 存成 Markdown</h3>
+              <button class="bar-btn step-quick-action" id="btnQuickWriteMd" type="button">
+                一键保存 Markdown
+              </button>
+            </div>
+            <p>先设置 <code>src/content/blog/</code> 目录；设置一次后会记住路径。</p>
+            <div class="row-actions">
+              <button class="bar-btn" id="btnWriteMd" type="button">选择/设置 blog 目录</button
+              ><span class="import-path" id="blogDirStatus">尚未设置目录</span>
+            </div>
           </div>
-          <div class="tex-import-status" id="texReferenceStatus">可从分类、模板或本地文件导入公式</div>
+          <p id="importNote" style="font-size: 12px; color: var(--text-ghost)"></p>
         </div>
-        <div id="texTabTemplates" style="display:none"><div class="tex-tpl-grid" id="texTplGrid"></div></div>
-        <div id="texTabImage" style="display:none" class="tex-import-panel">
-          <div class="tex-dropzone" id="texImageDropzone"><strong>图片识别</strong><span>选择或拖入公式截图，图片只在本地预览</span><button class="bar-btn" type="button" id="btnTexChooseImage">选择图片</button><input id="texImageFile" type="file" accept="image/*" hidden></div>
-          <div id="texImagePreview" class="tex-file-preview" hidden></div>
-          <textarea id="texImageResult" class="tex-import-result" placeholder="OCR 结果会显示在这里；当前可手动粘贴或编辑 LaTeX"></textarea>
-          <div class="row-actions"><button class="bar-btn primary" type="button" id="btnTexUseImageResult">插入到编辑器</button><span class="tex-hint">未配置 OCR 时不会上传文件，可手动输入识别结果。</span></div>
-        </div>
-        <div id="texTabDocument" style="display:none" class="tex-import-panel">
-          <div class="tex-dropzone"><strong>文档识别</strong><span>支持 TXT、Markdown、LaTeX 文本文件，自动提取公式候选</span><button class="bar-btn" type="button" id="btnTexChooseDocument">选择文档</button><input id="texDocumentFile" type="file" accept=".txt,.md,.markdown,.tex,.latex" hidden></div>
-          <div id="texDocumentCandidates" class="tex-document-candidates"><div class="tex-empty-hint">尚未选择文档</div></div>
-        </div>
-        <div id="texTabFavs" style="display:none"><div class="tex-fav-toolbar"><strong>已收藏公式</strong><button class="bar-btn" type="button" id="btnTexClearFavs">清空收藏</button></div><div id="texFavList"></div><div id="texFavEmpty" class="tex-empty-hint">暂无收藏公式。点击输出区的“收藏”保存当前公式。</div></div>
-      </div>
-      <div class="tex-section">
-        <div class="tex-section-head">
-          <span class="tsh-icon">↓</span><span class="tsh-title">输出区域 <em>Output</em></span><span class="grow"></span>
-          <button class="tsh-icon-btn" type="button" id="btnTexFavorite" title="收藏当前公式">☆ 收藏</button>
-          <div class="tex-size"><button type="button" id="btnOutScaleMinus">−</button><span class="tex-size-val" id="outScaleVal">100%</span><button type="button" id="btnOutScalePlus">+</button></div>
-        </div>
-        <div class="tex-live" id="texLive"><span class="tex-live-empty">输入公式开始预览</span></div>
-      </div>
-      <div class="row-actions" style="margin-top:16px">
-        <button class="bar-btn" id="btnTexCopy">复制 LaTeX</button>
-        <button class="bar-btn" id="btnTexInline">插入行内公式 $...$</button>
-        <button class="bar-btn primary" id="btnTexBlock">插入块级公式 $$...$$</button>
       </div>
     </div>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
 
-<script type="module" src="/src/editor.js"></script>
-</body>
+    <!-- 语言 -->
+    <div class="modal" id="langModal">
+      <div class="modal-box" style="width: min(560px, 100%)">
+        <div class="modal-head">
+          <h2>代码块语言</h2>
+          <span class="grow"></span><button class="bar-btn" data-close>关闭</button>
+        </div>
+        <div class="modal-body">
+          <p>任意语言都可以填。</p>
+          <input
+            id="langInput"
+            list="langList"
+            placeholder="例如 bash / python / rust"
+            style="
+              width: 100%;
+              font-family: var(--font-mono);
+              font-size: 13px;
+              color: var(--text);
+              background: rgba(8, 5, 18, 0.65);
+              border: 1px solid var(--border);
+              border-radius: 8px;
+              padding: 10px 12px;
+              outline: none;
+            "
+          />
+          <datalist id="langList"></datalist>
+          <div class="lang-list" id="langPills"></div>
+          <div class="row-actions">
+            <button class="bar-btn primary" id="btnLangOk">插入代码块</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 提示块 -->
+    <div class="modal" id="calloutModal">
+      <div class="modal-box" style="width: min(560px, 100%)">
+        <div class="modal-head">
+          <h2>提示块类型</h2>
+          <span class="grow"></span><button class="bar-btn" data-close>关闭</button>
+        </div>
+        <div class="modal-body">
+          <p class="hint" style="margin-bottom: 10px">
+            13 种类型与主站完整版一致；插入后会生成 <code>::: 类型 标题</code> 语法。
+          </p>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+            <button class="bar-btn" data-callout="note" title="阅读笔记">NOTE</button>
+            <button class="bar-btn" data-callout="abstract" title="三句话摘要">ABSTRACT</button>
+            <button class="bar-btn" data-callout="info" title="版本信息">INFO</button>
+            <button class="bar-btn" data-callout="todo" title="今日校订">TODO</button>
+            <button class="bar-btn" data-callout="tip" title="快捷键">TIP</button>
+            <button class="bar-btn" data-callout="success" title="构建通过">SUCCESS</button>
+            <button class="bar-btn" data-callout="question" title="为什么是 3px">QUESTION</button>
+            <button class="bar-btn" data-callout="warning" title="易错点">WARNING</button>
+            <button class="bar-btn" data-callout="failure" title="渲染失败">FAILURE</button>
+            <button class="bar-btn" data-callout="danger" title="危险操作">DANGER</button>
+            <button class="bar-btn" data-callout="bug" title="已知问题">BUG</button>
+            <button class="bar-btn" data-callout="example" title="留数定理">EXAMPLE</button>
+            <button class="bar-btn" data-callout="quote" title="夜曲">QUOTE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 公式编辑器 -->
+    <div class="modal" id="mathModal">
+      <div class="modal-box wide math-modal-box">
+        <div class="modal-head">
+          <h2>公式编辑器 · LaTeX</h2>
+          <span class="grow"></span><button class="bar-btn" data-close>关闭</button>
+        </div>
+        <div class="modal-body">
+          <div class="tex-section">
+            <div class="tex-section-head">
+              <span class="tsh-icon">✎</span><span class="tsh-title">输入区域 <em>Input</em></span
+              ><span class="grow"></span>
+              <button class="tsh-icon-btn" type="button" id="btnTexSettings" title="查看编辑器设置">
+                ⚙ 设置
+              </button>
+            </div>
+            <div class="tex-tabbar" id="texTabbar">
+              <button class="tex-tabbtn on" data-tab="tools">快捷工具</button>
+              <button class="tex-tabbtn" data-tab="templates">公式模板</button>
+              <button class="tex-tabbtn" data-tab="image">图片识别</button>
+              <button class="tex-tabbtn" data-tab="document">文档识别</button>
+              <button class="tex-tabbtn" data-tab="favs">收藏夹</button>
+            </div>
+            <div id="texTabTools">
+              <div class="tex-catbar" id="texCatbar"></div>
+              <div class="tex-toolrow" id="texToolrow">
+                <div class="tex-menu-wrap">
+                  <button class="tex-pill" type="button" data-math-action="menu" data-menu="color">
+                    🎨 颜色⌄
+                  </button>
+                  <div class="tex-popover" data-popover="color"></div>
+                </div>
+                <div class="tex-menu-wrap">
+                  <button class="tex-pill" type="button" data-math-action="menu" data-menu="font">
+                    A 字体⌄
+                  </button>
+                  <div class="tex-popover" data-popover="font"></div>
+                </div>
+                <div class="tex-menu-wrap">
+                  <button class="tex-pill" type="button" data-math-action="menu" data-menu="size">
+                    T₁ 字号⌄
+                  </button>
+                  <div class="tex-popover" data-popover="size"></div>
+                </div>
+                <div class="tex-menu-wrap">
+                  <button
+                    class="tex-pill"
+                    type="button"
+                    data-math-action="menu"
+                    data-menu="environment"
+                  >
+                    (1) 环境⌄
+                  </button>
+                  <div class="tex-popover" data-popover="environment"></div>
+                </div>
+                <button class="tex-pill" type="button" id="btnTexClear" title="清空">▦ 清空</button>
+                <span class="grow" style="flex: 1"></span>
+                <button class="bar-btn primary" type="button" id="btnTexRender">渲染</button>
+                <button class="tex-pill" type="button" id="btnTexMode" data-math-action="mode">
+                  可视化
+                </button>
+                <button
+                  class="tex-pill"
+                  type="button"
+                  id="btnTexAutoSize"
+                  data-math-action="auto-size"
+                >
+                  ↕ 自动拉伸
+                </button>
+                <button
+                  class="tex-pill"
+                  type="button"
+                  id="btnTexResetSize"
+                  data-math-action="reset-size"
+                >
+                  ↺ 重置大小
+                </button>
+                <div class="tex-size">
+                  <button type="button" id="btnTexSizeMinus">−</button>
+                  <span class="tex-size-val" id="texSizeVal">15</span>
+                  <button type="button" id="btnTexSizePlus">+</button>
+                </div>
+              </div>
+              <div class="tex-editor-mode source-mode" id="texEditorMode">
+                <textarea
+                  id="texInput"
+                  spellcheck="false"
+                  placeholder="请输入您的 LaTeX 表达式"
+                ></textarea>
+                <div id="texVisual" class="tex-visual" hidden></div>
+              </div>
+              <div class="tex-import-status" id="texReferenceStatus">
+                可从分类、模板或本地文件导入公式
+              </div>
+            </div>
+            <div id="texTabTemplates" style="display: none">
+              <div class="tex-tpl-grid" id="texTplGrid"></div>
+            </div>
+            <div id="texTabImage" style="display: none" class="tex-import-panel">
+              <div class="tex-dropzone" id="texImageDropzone">
+                <strong>图片识别</strong><span>选择或拖入公式截图，图片只在本地预览</span
+                ><button class="bar-btn" type="button" id="btnTexChooseImage">选择图片</button
+                ><input id="texImageFile" type="file" accept="image/*" hidden />
+              </div>
+              <div id="texImagePreview" class="tex-file-preview" hidden></div>
+              <textarea
+                id="texImageResult"
+                class="tex-import-result"
+                placeholder="OCR 结果会显示在这里；当前可手动粘贴或编辑 LaTeX"
+              ></textarea>
+              <div class="row-actions">
+                <button class="bar-btn primary" type="button" id="btnTexUseImageResult">
+                  插入到编辑器</button
+                ><span class="tex-hint">未配置 OCR 时不会上传文件，可手动输入识别结果。</span>
+              </div>
+            </div>
+            <div id="texTabDocument" style="display: none" class="tex-import-panel">
+              <div class="tex-dropzone">
+                <strong>文档识别</strong
+                ><span>支持 TXT、Markdown、LaTeX 文本文件，自动提取公式候选</span
+                ><button class="bar-btn" type="button" id="btnTexChooseDocument">选择文档</button
+                ><input
+                  id="texDocumentFile"
+                  type="file"
+                  accept=".txt,.md,.markdown,.tex,.latex"
+                  hidden
+                />
+              </div>
+              <div id="texDocumentCandidates" class="tex-document-candidates">
+                <div class="tex-empty-hint">尚未选择文档</div>
+              </div>
+            </div>
+            <div id="texTabFavs" style="display: none">
+              <div class="tex-fav-toolbar">
+                <strong>已收藏公式</strong
+                ><button class="bar-btn" type="button" id="btnTexClearFavs">清空收藏</button>
+              </div>
+              <div id="texFavList"></div>
+              <div id="texFavEmpty" class="tex-empty-hint">
+                暂无收藏公式。点击输出区的“收藏”保存当前公式。
+              </div>
+            </div>
+          </div>
+          <div class="tex-section">
+            <div class="tex-section-head">
+              <span class="tsh-icon">↓</span><span class="tsh-title">输出区域 <em>Output</em></span
+              ><span class="grow"></span>
+              <button class="tsh-icon-btn" type="button" id="btnTexFavorite" title="收藏当前公式">
+                ☆ 收藏
+              </button>
+              <div class="tex-size">
+                <button type="button" id="btnOutScaleMinus">−</button
+                ><span class="tex-size-val" id="outScaleVal">100%</span
+                ><button type="button" id="btnOutScalePlus">+</button>
+              </div>
+            </div>
+            <div class="tex-live" id="texLive">
+              <span class="tex-live-empty">输入公式开始预览</span>
+            </div>
+          </div>
+          <div class="row-actions" style="margin-top: 16px">
+            <button class="bar-btn" id="btnTexCopy">复制 LaTeX</button>
+            <button class="bar-btn" id="btnTexInline">插入行内公式 $...$</button>
+            <button class="bar-btn primary" id="btnTexBlock">插入块级公式 $$...$$</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <script type="module" src="/src/editor.js"></script>
+  </body>
 </html>

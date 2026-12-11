@@ -20,7 +20,9 @@ const dateStr = pubDate.toLocaleDateString('en-US', {
   <div class="post-meta">
     <span>{dateStr}</span>
     {tags.map((tag: string) => (
-      <a href={`/tags/${tag}/`} class="tag">{tag}</a>
+      <a href={`/tags/${tag}/`} class="tag">
+        {tag}
+      </a>
     ))}
   </div>
   <h2 class="post-title">

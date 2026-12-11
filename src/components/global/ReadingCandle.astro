@@ -3,7 +3,9 @@
   <div class="candle-smoke"></div>
   <div class="candle-wax" id="candleWax"></div>
   <div class="candle-base"></div>
-  <div class="candle-percent" id="candlePercent">0%</div>
+  <div class="candle-percent" id="candlePercent">
+    0%
+  </div>
 </div>
 
 <script>
@@ -28,12 +30,16 @@
       ticking = false;
     }
 
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        requestAnimationFrame(update);
-        ticking = true;
-      }
-    }, { passive: true });
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(update);
+          ticking = true;
+        }
+      },
+      { passive: true },
+    );
 
     update();
   })();

@@ -13,12 +13,7 @@ const { width = 132, height = 34 } = Astro.props;
 ---
 
 <!-- 与背景音乐按钮同层固定，暂停时由脚本移除 active 类淡出，不占用点击区域。 -->
-<canvas
-  class="audio-wave"
-  id="audioWave"
-  width={width}
-  height={height}
-  aria-hidden="true"></canvas>
+<canvas class="audio-wave" id="audioWave" width={width} height={height} aria-hidden="true"></canvas>
 
 <style>
   /* ================= 波形画布样式 ================= */
@@ -72,7 +67,8 @@ const { width = 132, height = 34 } = Astro.props;
 
     // 兼容旧版 Safari 的 webkit 前缀构造器。
     const AudioCtor: typeof AudioContext | undefined =
-      window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtor) return;
 
     let audioCtx: AudioContext | null = null;
@@ -153,7 +149,9 @@ const { width = 132, height = 34 } = Astro.props;
 
     function start() {
       // 每次播放重新读取主题色，切换昼夜主题后波形会跟着变。
-      ink = getComputedStyle(document.documentElement).getPropertyValue('--accent-gold').trim() || '#c9a96e';
+      ink =
+        getComputedStyle(document.documentElement).getPropertyValue('--accent-gold').trim() ||
+        '#c9a96e';
       fit();
       canvas!.classList.add('active');
       if (!frame) frame = requestAnimationFrame(paint);
@@ -171,13 +169,17 @@ const { width = 132, height = 34 } = Astro.props;
     document.addEventListener(
       'pointerdown',
       () => {
-        ensure()?.resume().catch(() => {});
+        ensure()
+          ?.resume()
+          .catch(() => {});
       },
-      { once: true }
+      { once: true },
     );
 
     audio.addEventListener('play', () => {
-      ensure()?.resume().catch(() => {});
+      ensure()
+        ?.resume()
+        .catch(() => {});
       start();
     });
     audio.addEventListener('pause', stop);

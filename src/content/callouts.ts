@@ -110,8 +110,7 @@ export const calloutTypes: CalloutType[] = [
     aliases: ['caution', 'attention'],
     note: '最容易出错的地方；暖橙，不刺眼。',
     icon: '<path d="M12 3.6L21 19.4H3Z"/><path d="M12 9.2v4.4"/><circle cx="12" cy="16.4" r=".85" fill="currentColor" stroke="none"/>',
-    body:
-      '<p><span class="nc-math" data-tex="\\frac{\\partial F_x}{\\partial x}"></span> 是 “<strong><span class="nc-math" data-tex="F_x"></span> 对 <span class="nc-math" data-tex="x"></span> 求偏导</strong>”。如果 <span class="nc-math" data-tex="F_x"></span> 里没有 <span class="nc-math" data-tex="x"></span>（比如 <span class="nc-math" data-tex="F_x = -y"></span>），那对 <span class="nc-math" data-tex="x"></span> 求偏导就是 <strong>0</strong>。</p>',
+    body: '<p><span class="nc-math" data-tex="\\frac{\\partial F_x}{\\partial x}"></span> 是 “<strong><span class="nc-math" data-tex="F_x"></span> 对 <span class="nc-math" data-tex="x"></span> 求偏导</strong>”。如果 <span class="nc-math" data-tex="F_x"></span> 里没有 <span class="nc-math" data-tex="x"></span>（比如 <span class="nc-math" data-tex="F_x = -y"></span>），那对 <span class="nc-math" data-tex="x"></span> 求偏导就是 <strong>0</strong>。</p>',
   },
   {
     key: 'failure',

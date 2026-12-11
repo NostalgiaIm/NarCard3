@@ -4,10 +4,7 @@ interface Props {
   label?: string;
 }
 
-const {
-  src = '/audio/heibai2-backgroundmusic.mp3',
-  label = 'Music',
-} = Astro.props;
+const { src = '/audio/heibai2-backgroundmusic.mp3', label = 'Music' } = Astro.props;
 ---
 
 <audio id="bgm" src={src} loop preload="auto"></audio>
@@ -54,9 +51,15 @@ const {
     display: block;
   }
 
-  .bgm-icon-pause { display: none; }
-  .bgm-toggle.playing .bgm-icon-play { display: none; }
-  .bgm-toggle.playing .bgm-icon-pause { display: block; }
+  .bgm-icon-pause {
+    display: none;
+  }
+  .bgm-toggle.playing .bgm-icon-play {
+    display: none;
+  }
+  .bgm-toggle.playing .bgm-icon-pause {
+    display: block;
+  }
 
   .bgm-toggle:hover {
     border-color: var(--accent-gold);
@@ -70,8 +73,13 @@ const {
   }
 
   @keyframes bgm-breathe {
-    0%, 100% { box-shadow: 0 0 14px rgba(201, 169, 110, 0.28); }
-    50% { box-shadow: 0 0 26px rgba(201, 169, 110, 0.55); }
+    0%,
+    100% {
+      box-shadow: 0 0 14px rgba(201, 169, 110, 0.28);
+    }
+    50% {
+      box-shadow: 0 0 26px rgba(201, 169, 110, 0.55);
+    }
   }
 
   .bgm-toggle::after {
@@ -92,7 +100,9 @@ const {
     white-space: nowrap;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
   }
 
   .bgm-toggle:hover::after {
@@ -115,7 +125,9 @@ const {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bgm-toggle.playing { animation: none; }
+    .bgm-toggle.playing {
+      animation: none;
+    }
   }
 </style>
 
