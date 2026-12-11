@@ -1100,6 +1100,7 @@ const LS_DRAFT = 'nocturne-editor-draft-v5';
 const LS_META = 'nocturne-editor-meta-v5';
 const LS_TAGS = 'nocturne-editor-tags-v5';
 const LS_LAYOUT = 'nocturne-editor-layout-v1';
+const LS_DISABLE_STARTUP_SAMPLE = 'nocturne-editor-disable-startup-sample-v1';
 const srcEl = $('#src');
 const previewEl = $('#preview');
 let renderTimer = null;
@@ -1365,6 +1366,43 @@ function updateCurrentPostLabel() {
   else label.textContent = '新建文章';
   $('#paneFile').textContent = ($('#fSlug').value.trim() || 'untitled') + '.md';
 }
+
+function isStartupSampleDisabled() {
+  try {
+    return localStorage.getItem(LS_DISABLE_STARTUP_SAMPLE) === '1';
+  } catch (error) {
+    reportOptionalFailure('无法读取示例文章显示设置。', error);
+    return false;
+  }
+}
+
+function setStartupSampleDisabled(disabled) {
+  try {
+    if (disabled) {
+      localStorage.setItem(LS_DISABLE_STARTUP_SAMPLE, '1');
+    } else {
+      localStorage.removeItem(LS_DISABLE_STARTUP_SAMPLE);
+    }
+  } catch (error) {
+    reportOptionalFailure('无法保存示例文章显示设置。', error);
+  }
+}
+
+function initialDocumentBody() {
+  return isStartupSampleDisabled() ? '' : sampleDoc();
+}
+
+function initializeSamplePreference() {
+  const checkbox = $('#disableStartupSample');
+  if (!checkbox) return;
+
+  checkbox.checked = isStartupSampleDisabled();
+  checkbox.addEventListener('change', function () {
+    setStartupSampleDisabled(checkbox.checked);
+    toast(checkbox.checked ? '下次启动将保持空白' : '下次无草稿时显示示例');
+  });
+}
+
 function applyPost(post) {
   const slug = (post && post.slug) || '__new__';
   const saved = readSavedDraft(slug);
@@ -1381,7 +1419,7 @@ function applyPost(post) {
     currentCover = '';
     setTags([]);
     renderCover();
-    srcEl.value = saved.body || sampleDoc();
+    srcEl.value = saved.body !== null ? saved.body : initialDocumentBody();
     lastSaved = srcEl.value;
     lastSavedMeta = JSON.stringify(meta());
     render();
@@ -1641,11 +1679,11 @@ function loadDraft() {
     $('#fDesc').value = x.desc || $('#fDesc').value;
     currentCover = x.cover || currentCover;
   }
-  if (draft) {
+  if (draft !== null) {
     srcEl.value = draft;
     lastSaved = draft;
   } else {
-    srcEl.value = sampleDoc();
+    srcEl.value = initialDocumentBody();
     lastSaved = srcEl.value;
   }
   if (!$('#fDate').value) $('#fDate').value = new Date().toISOString().slice(0, 10);
@@ -4262,6 +4300,7 @@ function sampleDoc() {
 }
 
 loadLocalTagLibrary();
+initializeSamplePreference();
 loadDraft();
 renderPostMenu();
 renderTagPicker(meta().tags);
