@@ -10,6 +10,7 @@ import remarkRehype from 'remark-rehype';
 import BackgroundMusic from '../components/global/BackgroundMusic.astro';
 import { posts, tagCounts } from '../data/posts';
 import { site } from '../config/site';
+import { friendLinks } from '../content/friends';
 import { calloutAliases, calloutTypes } from '../content/callouts';
 import '../styles/note-mode.scss';
 import '../styles/callouts.scss';
@@ -3648,6 +3649,354 @@ body.lightbox-open { overflow: hidden; }
   .search-filter { padding: 6px 11px; font-size: 9px; }
 }
 </style>
+<style is:global>
+/* Friends */
+.friends-body {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.friends-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  justify-content: center;
+  gap: 20px;
+}
+
+.friend-card {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: 188px;
+  isolation: isolate;
+  color: #f1e9f4;
+  text-decoration: none;
+  transition: transform 0.3s var(--ease-soft);
+}
+
+.friend-card::before {
+  content: '';
+  position: absolute;
+  inset: 1px 0;
+  z-index: -1;
+  border: 1px solid color-mix(in srgb, var(--friend-color) 22%, transparent);
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0.78;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.friend-card:hover {
+  transform: translateY(-3px);
+}
+
+.friend-card:hover::before {
+  border-color: color-mix(in srgb, var(--friend-color) 48%, transparent);
+  box-shadow: 0 16px 42px color-mix(in srgb, var(--friend-color) 12%, transparent);
+}
+
+.friend-window {
+  position: relative;
+  flex: 0 0 188px;
+  width: 188px;
+  height: 188px;
+  min-height: 0;
+  align-self: center;
+  color: var(--friend-color);
+  filter: drop-shadow(0 0 9px color-mix(in srgb, var(--friend-color) 16%, transparent));
+  transition: filter 0.3s;
+}
+
+.friend-card:hover .friend-window {
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--friend-color) 38%, transparent));
+}
+
+.friend-diamond {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  animation: friend-diamond-spin 12s linear infinite;
+  will-change: transform;
+}
+
+@keyframes friend-diamond-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .friend-diamond {
+    animation: none;
+  }
+}
+
+.friend-diamond-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.9;
+}
+
+.friend-avatar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 78px;
+  height: 78px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--friend-color);
+  border-color: color-mix(in srgb, var(--friend-color) 70%, #f2ece0);
+  border-radius: 2px;
+  background: rgba(8, 7, 13, 0.6);
+  color: var(--friend-color);
+  font-family: var(--font-gothic);
+  font-size: 28px;
+  line-height: 1;
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.38);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.friend-card:hover .friend-avatar {
+  border-color: color-mix(in srgb, var(--friend-color) 80%, #ffffff);
+  box-shadow:
+    inset 0 0 16px rgba(0, 0, 0, 0.38),
+    0 0 16px color-mix(in srgb, var(--friend-color) 32%, transparent);
+}
+
+.friend-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.friend-panel {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 12px 10px 12px -8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 26px 28px 24px 34px;
+  border: 1px solid var(--friend-color);
+  border-color: color-mix(in srgb, var(--friend-color) 55%, transparent);
+  border-radius: 2px;
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--friend-color) 18%, rgba(14, 7, 18, 0.72)),
+      color-mix(in srgb, var(--friend-color) 8%, rgba(9, 4, 12, 0.64))
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 16px 36px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.friend-card:hover .friend-panel {
+  border-color: var(--friend-color);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 16px 36px rgba(0, 0, 0, 0.35),
+    0 0 20px color-mix(in srgb, var(--friend-color) 28%, transparent);
+}
+
+.friend-name {
+  color: #f4ecf7;
+  color: color-mix(in srgb, var(--friend-color) 32%, #f4ecf7);
+  font-family: var(--font-sharp);
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  padding-right: 24px;
+}
+
+.friend-name::after {
+  content: '';
+  display: block;
+  width: 38px;
+  height: 1px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, var(--friend-color), transparent);
+  opacity: 0.8;
+}
+
+.friend-desc {
+  margin-top: 11px;
+  color: #d9d1e0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.friend-arrow {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  color: var(--friend-color);
+  font-family: var(--font-sharp);
+  font-size: 12px;
+  line-height: 1;
+  opacity: 0.55;
+  transition: color 0.3s, opacity 0.3s, transform 0.3s;
+}
+
+.friend-card:hover .friend-arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+.friend-card--placeholder {
+  cursor: default;
+}
+
+.friend-card--placeholder:hover {
+  transform: none;
+}
+
+.friend-card--placeholder:hover .friend-window {
+  filter: none;
+}
+
+.friend-card--placeholder:hover .friend-panel {
+  border-color: color-mix(in srgb, var(--friend-color) 55%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 16px 36px rgba(0, 0, 0, 0.35);
+}
+
+.friend-card--placeholder:hover .friend-avatar {
+  border-color: color-mix(in srgb, var(--friend-color) 70%, #f2ece0);
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.38);
+}
+
+.friends-apply {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.friends-apply-kicker {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--accent-gold);
+  font-family: var(--font-sharp);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.friends-apply-title {
+  margin: 0 0 10px;
+  color: var(--accent-gold);
+  font-family: var(--font-sharp);
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.friends-apply p {
+  margin: 0 0 16px;
+  color: var(--text-dim);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.friends-apply-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.35);
+  color: var(--accent-gold);
+  font-family: var(--font-sharp);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.friends-apply-link:hover {
+  color: var(--text);
+  border-color: var(--accent-gold);
+}
+
+@media (max-width: 768px) {
+  .friends-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .friend-card {
+    min-height: 164px;
+  }
+
+  .friend-window {
+    flex: 0 0 164px;
+    width: 164px;
+    height: 164px;
+    min-height: 0;
+  }
+
+  .friend-avatar {
+    width: 58px;
+    height: 58px;
+    font-size: 24px;
+  }
+
+  .friend-panel {
+    margin: 10px 7px 10px -6px;
+    padding: 18px 18px 16px 22px;
+  }
+
+  .friend-name {
+    font-size: 16px;
+  }
+
+  .friend-desc {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .friends-apply {
+    max-width: none;
+    padding: 0;
+  }
+}
+
+/* Friends page uses six buttons in the left orb. */
+.left-orb { --orb-radius: 112px; }
+@media (max-width: 1024px) {
+  .left-orb { --orb-radius: 100px; }
+}
+</style>
 </head>
 <body>
 
@@ -3719,6 +4068,7 @@ body.lightbox-open { overflow: hidden; }
       <a href="#gallery" data-view-link="gallery"><span>04</span>Gallery</a>
       <a href="#search" data-view-link="search"><span>05</span>Search</a>
       <a href="#about" data-view-link="about"><span>06</span>About</a>
+      <a href="#friends" data-view-link="friends"><span>07</span>Friends</a>
     </nav>
     <div class="mobile-menu-foot">
       <a href={site.rss}>RSS</a>
@@ -4093,6 +4443,67 @@ body.lightbox-open { overflow: hidden; }
   </section>
 
   <!-- ============================================
+       Friends
+       ============================================ -->
+  <section class="view" data-view="friends" hidden>
+    <div class="page">
+      <div class="container-narrow">
+        <header class="page-header">
+          <h1 class="page-title">Friends</h1>
+          <p class="page-subtitle">A constellation of sites I keep close</p>
+        </header>
+
+        <div class="friends-body">
+          <section class="friends-apply" aria-labelledby="friendsApplyTitle">
+            <span class="friends-apply-kicker">LINK EXCHANGE</span>
+            <h2 class="friends-apply-title" id="friendsApplyTitle">交换友链</h2>
+            <p>欢迎交换友链。请提供站点名称、链接、一句简介和头像。</p>
+            <a class="friends-apply-link" href={site.github} target="_blank" rel="noreferrer">在 GitHub 上联系我 ↗</a>
+          </section>
+          {friendLinks.length > 0 ? (
+            <div class="friends-grid">
+              {friendLinks.map((friend) => (
+                <a class="friend-card" href={friend.url} target="_blank" rel="noreferrer" style={`--friend-color: ${friend.color || '#9b8bcb'}`}>
+                  <span class="friend-window" aria-hidden="true">
+                    <svg class="friend-diamond" viewBox="0 0 160 160" fill="none">
+                      <path class="friend-diamond-line" d="M 80 8 L 152 80 L 80 152 L 8 80 Z" />
+                    </svg>
+                    <span class="friend-avatar">
+                      {friend.avatar ? <img src={friend.avatar} alt="" loading="lazy" /> : friend.name.slice(0, 1)}
+                    </span>
+                  </span>
+                  <span class="friend-panel">
+                    <span class="friend-arrow" aria-hidden="true">↗</span>
+                    <span class="friend-name">{friend.name}</span>
+                    <span class="friend-desc">{friend.description}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          ) : (
+            <div class="friends-grid">
+              <div class="friend-card friend-card--placeholder" style="--friend-color: #9b8bcb">
+                <span class="friend-window" aria-hidden="true">
+                  <svg class="friend-diamond" viewBox="0 0 160 160" fill="none">
+                    <path class="friend-diamond-line" d="M 80 8 L 152 80 L 80 152 L 8 80 Z" />
+                  </svg>
+                  <span class="friend-avatar" aria-hidden="true">✦</span>
+                </span>
+                <span class="friend-panel">
+                  <span class="friend-name">友链位</span>
+                  <span class="friend-desc">友链位正在整理中，欢迎来交换友链。</span>
+                </span>
+              </div>
+            </div>
+          )}
+
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
        Search
        ============================================ -->
   <section class="view" data-view="search" hidden>
@@ -4273,6 +4684,13 @@ body.lightbox-open { overflow: hidden; }
     </svg>
   </a>
 
+  <a class="orb-btn" data-label="Friends" data-view-link="friends" href="#friends" aria-label="Friends">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 10 13 A 5 5 0 0 0 17.54 13.54 L 20.54 10.54 A 5 5 0 0 0 13.47 3.47 L 11.75 5.19"/>
+      <path d="M 14 11 A 5 5 0 0 0 6.46 10.46 L 3.46 13.46 A 5 5 0 0 0 10.53 20.53 L 12.25 18.81"/>
+    </svg>
+  </a>
+
   <a class="orb-btn" data-label="RSS" href={site.rss} target="_blank" rel="noreferrer" aria-label="RSS 订阅">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M 4 11 A 9 9 0 0 1 13 20"/>
@@ -4407,6 +4825,7 @@ body.lightbox-open { overflow: hidden; }
       <a href="#tags" data-view-link="tags">Index</a>
       <a href="#gallery" data-view-link="gallery">Gallery</a>
       <a href="#about" data-view-link="about">About</a>
+      <a href="#friends" data-view-link="friends">Friends</a>
       <a href={site.rss}>RSS</a>
     </nav>
     <p class="footer-copy">© {new Date().getFullYear()} {site.name} · Built with Astro</p>
@@ -4770,7 +5189,7 @@ body.lightbox-open { overflow: hidden; }
 
   const VIEW_LABELS = {
     home: 'Home', archive: 'Archive', tags: 'Tags', gallery: 'Gallery',
-    about: 'About', search: 'Search', article: 'Article', 'tag-detail': 'Tag',
+    about: 'About', friends: 'Friends', search: 'Search', article: 'Article', 'tag-detail': 'Tag',
     collection: 'Collection',
   };
 
@@ -5410,12 +5829,13 @@ body.lightbox-open { overflow: hidden; }
 /* ================= 侧边导航 ================= */
 
 (function initSideOrbs() {
-  const radius = window.innerWidth <= 1024 ? 78 : 90;
+  const fallbackRadius = window.innerWidth <= 1024 ? 78 : 90;
   const stepDelay = 50;
   document.querySelectorAll('.side-orb').forEach(orb => {
     const side = orb.dataset.side;
     const buttons = orb.querySelectorAll('.orb-btn');
     const total = buttons.length;
+    const radius = parseFloat(getComputedStyle(orb).getPropertyValue('--orb-radius')) || fallbackRadius;
     buttons.forEach((btn, i) => {
       const t = total > 1 ? i / (total - 1) : 0.5;
       let angle = side === 'left' ? -60 + 120 * t : 240 - 120 * t;
