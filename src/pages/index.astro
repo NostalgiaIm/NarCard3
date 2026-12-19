@@ -11,6 +11,7 @@ import BackgroundMusic from '../components/global/BackgroundMusic.astro';
 import { posts, tagCounts } from '../data/posts';
 import { site } from '../config/site';
 import { friendLinks } from '../content/friends';
+import { categoryMeta } from '../content/categories';
 import { calloutAliases, calloutTypes } from '../content/callouts';
 import '../styles/note-mode.scss';
 import '../styles/callouts.scss';
@@ -68,12 +69,18 @@ const collectionGlyphs = ['✦', '❦', '✎', '⌘', '∮', '𝔄'];
 const categories = [...new Set(posts.map((post) => post.category || 'Notes'))];
 const collectionPosts = categories.map((category, index) => {
   const items = posts.filter((post) => (post.category || 'Notes') === category);
+  const meta = categoryMeta[category] || {};
+  const fallbackTags = Array.from(new Set(items.flatMap((post) => post.tags || []))).slice(0, 7);
   return {
     id: slugify(category),
     name: category,
-    en: category,
-    subtitle: `${items.length} ${items.length === 1 ? 'entry' : 'entries'}`,
-    glyph: collectionGlyphs[index % collectionGlyphs.length],
+    en: meta.en || category,
+    subtitle: meta.subtitle || `${items.length} ${items.length === 1 ? 'entry' : 'entries'}`,
+    glyph: meta.glyph || collectionGlyphs[index % collectionGlyphs.length],
+    cover: meta.cover,
+    coverAlt: meta.coverAlt,
+    coverPosition: meta.coverPosition,
+    cardTags: (meta.cardTags || fallbackTags).slice(0, 7),
     posts: items,
   };
 });
@@ -3991,6 +3998,227 @@ body.lightbox-open { overflow: hidden; }
   }
 }
 
+/* ---------- 分类：单行满宽封面卡片 ---------- */
+.entry-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.entry-card {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--rule-dim);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+  transition: transform 0.35s var(--ease-soft), border-color 0.35s, box-shadow 0.35s;
+}
+
+.entry-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--rule);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.34);
+}
+
+.entry-card:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.entry-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 5;
+  overflow: hidden;
+  background: rgba(var(--deep-rgb), 0.8);
+}
+
+.entry-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-soft);
+}
+
+.entry-card:hover .entry-cover img {
+  transform: scale(1.04);
+}
+
+.cover-placeholder {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 22%, rgba(var(--wine-rgb), 0.2), transparent 33%),
+    radial-gradient(circle at 15% 80%, rgba(255, 255, 255, 0.06), transparent 40%),
+    linear-gradient(145deg, rgba(var(--panel-hi-rgb), 0.94), rgba(var(--deep-rgb), 0.98));
+}
+
+.cover-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.4) 0.6px, transparent 0.7px),
+    radial-gradient(rgba(var(--wine-rgb), 0.3) 0.7px, transparent 0.8px);
+  background-position: 0 0, 18px 22px;
+  background-size: 36px 42px, 58px 64px;
+  opacity: 0.3;
+  mix-blend-mode: screen;
+}
+
+.cover-placeholder::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 48%, rgba(var(--shade-rgb), 0.35));
+}
+
+.cover-glyph {
+  position: absolute;
+  right: 28px;
+  bottom: -40px;
+  z-index: 1;
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', 'Segoe UI Symbol', serif;
+  font-size: clamp(120px, 19vw, 190px);
+  line-height: 1;
+  opacity: 0.2;
+  text-shadow: 0 0 30px rgba(201, 169, 110, 0.3);
+}
+
+.cover-mark {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  z-index: 1;
+  color: var(--text-dim);
+  font-family: var(--font-sharp);
+  font-size: 7px;
+  letter-spacing: 0.2em;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+.entry-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 112px;
+  padding: 18px 22px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(180deg, rgba(var(--panel-hi-rgb), 0.64), rgba(var(--deep-rgb), 0.84));
+  backdrop-filter: blur(14px) saturate(115%);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+}
+
+.entry-title {
+  display: block;
+  margin: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.32;
+  text-overflow: ellipsis;
+  transition: color 0.3s;
+}
+
+.entry-card:hover .entry-title {
+  color: var(--gold-bright);
+}
+
+.category-kicker {
+  display: block;
+  margin-bottom: 5px;
+  overflow: hidden;
+  color: var(--gold);
+  font-family: var(--font-sharp);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+  opacity: 0.75;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.category-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 11px;
+}
+
+.category-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+
+.category-tag {
+  padding: 3px 8px 2px;
+  border: 1px solid var(--rule-dim);
+  border-radius: 999px;
+  background: rgba(var(--deep-rgb), 0.35);
+  color: var(--text-dim);
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.category-count {
+  flex: none;
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .entry-grid {
+    gap: 16px;
+  }
+
+  .entry-cover {
+    aspect-ratio: 16 / 7;
+  }
+
+  .entry-info {
+    min-height: 0;
+    padding: 15px 16px 16px;
+  }
+
+  .entry-title {
+    font-size: 20px;
+  }
+
+  .category-tag {
+    font-size: 10px;
+  }
+
+  .cover-glyph {
+    right: 14px;
+    bottom: -28px;
+    font-size: clamp(92px, 28vw, 130px);
+  }
+}
+
 /* Friends page uses six buttons in the left orb. */
 .left-orb { --orb-radius: 112px; }
 @media (max-width: 1024px) {
@@ -4139,25 +4367,45 @@ body.lightbox-open { overflow: hidden; }
           <h2 class="collections-title" id="collectionsTitle">Rooms of the archive</h2>
           <p class="collections-lede">文章不再按零散的标签堆叠，而是收进几个主题房间。每一间都有自己的入口、说明与阅读顺序。</p>
         </header>
-        <div class="collection-grid">
+        <div class="entry-grid">
           {collectionPosts.map((collection) => (
             <a
-              class="collection-card"
+              class="entry-card"
               href={`#collection/${collection.id}`}
               data-view-link="collection"
               data-param={collection.id}
             >
-              <span class="collection-glyph" aria-hidden="true">{collection.glyph}</span>
-              <span class="collection-en">{collection.en}</span>
-              <span class="collection-name">{collection.name}</span>
-              <span class="collection-sub">{collection.subtitle}</span>
-              <span class="collection-foot">
-                <span class="collection-count">{String(collection.posts.length).padStart(2, '0')} entries</span>
-                <span class="collection-arrow">→</span>
+              <span class="entry-cover">
+                {collection.cover ? (
+                  <img
+                    src={collection.cover}
+                    alt={collection.coverAlt || collection.name}
+                    style={`object-position: ${collection.coverPosition || 'center'}`}
+                    loading="lazy"
+                  />
+                ) : (
+                  <span class="cover-placeholder" aria-hidden="true">
+                    <span class="cover-mark">Cover pending</span>
+                    <span class="cover-glyph">{collection.glyph}</span>
+                  </span>
+                )}
+              </span>
+              <span class="entry-info">
+                <span class="category-kicker">{collection.en}</span>
+                <span class="entry-title">{collection.name}</span>
+                <span class="category-bottom">
+                  <span class="category-tags" aria-label={`${collection.name} tags`}>
+                    {collection.cardTags.slice(0, 7).map((tag) => (
+                      <span class="category-tag">{tag}</span>
+                    ))}
+                  </span>
+                  <span class="category-count">{String(collection.posts.length).padStart(2, '0')} entries</span>
+                </span>
               </span>
             </a>
           ))}
         </div>
+
         {loosePosts.length > 0 && (
           <p class="collections-loose">
             另有 {loosePosts.length} 篇未归入房间的散记，可在

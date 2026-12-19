@@ -161,6 +161,21 @@ Run the generator manually when needed:
 npm run generate:posts
 ```
 
+## Category covers and tags
+
+The home page categories are generated from each article's `category` value. To customise a category card, add an entry in `src/content/categories.ts`:
+
+```ts
+Guide: {
+  cover: '/images/categories/guide.webp',
+  coverAlt: 'Cover description',
+  coverPosition: 'center 50%',
+  cardTags: ['Markdown', 'Editor', 'Formula', 'Showcase', 'Guide'],
+}
+```
+
+Place cover files under `public/images/categories/`. If `cover` is empty, the card uses a themed placeholder. If `cardTags` is omitted, the card falls back to the unique article tags in that category (up to seven). The same file can also set `en`, `subtitle`, and `glyph`.
+
 ## Reading mode
 
 Open `/read-mode/` directly or use the open-book button in the main site's right orb menu.
