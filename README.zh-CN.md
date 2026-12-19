@@ -157,6 +157,21 @@ Write your article here.
 npm run generate:posts
 ```
 
+## 分类封面与标签
+
+首页分类由文章 frontmatter 的 `category` 自动生成。要自定义分类卡片，可在 `src/content/categories.ts` 中添加对应条目：
+
+```ts
+Guide: {
+  cover: '/images/categories/guide.webp',
+  coverAlt: '封面说明',
+  coverPosition: 'center 50%',
+  cardTags: ['Markdown', 'Editor', 'Formula', 'Showcase', 'Guide'],
+}
+```
+
+封面文件放在 `public/images/categories/`。未设置 `cover` 时，卡片会使用主题化占位封面；未设置 `cardTags` 时，会自动使用该分类下文章的唯一标签（最多 7 个）。同一文件还可以设置 `en`、`subtitle` 和 `glyph`。
+
 ## 阅览模式
 
 直接访问 `/read-mode/`，或从主站右侧圆形工具菜单点击打开书籍图标进入。
